@@ -26,17 +26,19 @@ class const _SummonApp() extends StatelessWidget {
           dispose: (database) => database.close(),
         ),
         RepositoryProvider<ShortcutSyncRepository>(
+          lazy: false,
           create: (context) {
             return ShortcutSyncRepositoryImpl(
               LocalShortcutSyncDatasource(RepositoryProvider.of(context)),
               PlatformShortcutSyncDatasource(),
-            );
+            )..startSync();
           },
           dispose: (repository) => repository.close(),
         ),
       ],
       child: MaterialApp(
         title: 'Summon',
+        debugShowCheckedModeBanner: false,
         onGenerateRoute: (settings) {
           if (settings.name == SummonRoutes.dashboard.path) {
             return MaterialPageRoute(

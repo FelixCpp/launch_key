@@ -1,8 +1,12 @@
+import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:use_in_case/use_in_case.dart';
 
 import '../../../domain_models/shortcut.dart';
 import '../../domain/repositories/dashboard_repository.dart';
+import '../../domain/usecases/remove_shortcut_interactor.dart';
+import '../../domain/usecases/toggle_shortcut_interactor.dart';
 
 part 'dashboard_bloc.freezed.dart';
 part 'dashboard_state.dart';
@@ -10,6 +14,9 @@ part 'dashboard_event.dart';
 
 class DashboardBloc(final DashboardRepository repository)
     extends Bloc<DashboardEvent, DashboardState> {
+  final remove = RemoveShortcutInteractor(repository);
+  final toggle = ToggleShortcutInteractor(repository);
+
   this : super(.initial()) {
     on<_OnSetup>((event, emit) {
       return emit.forEach(
@@ -19,5 +26,13 @@ class DashboardBloc(final DashboardRepository repository)
         },
       );
     });
+
+    on<_OnToggle>((event, emit) {
+      return toggle.run(event.shortcut);
+    }, transformer: restartable());
+
+    on<_OnRemove>((event, emit) {
+      return remove.run(event.shortcut);
+    }, transformer: droppable());
   }
 }

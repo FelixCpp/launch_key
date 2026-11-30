@@ -67,13 +67,23 @@ class const _ShortcutRow({
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return ListTile(
-      leading: Icon(CupertinoIcons.app),
-      title: Text(shortcut.name),
-      subtitle: Text(shortcut.applicationPath),
-      trailing: Switch(
-        value: shortcut.isActive,
-        onChanged: (_) {},
+    return Dismissible(
+      key: ValueKey(shortcut.id),
+      onDismissed: (direction) {
+        if (direction == .endToStart) {
+          BlocProvider.of<DashboardBloc>(context).add(.onRemove(shortcut));
+        }
+      },
+      child: ListTile(
+        leading: Icon(CupertinoIcons.app),
+        title: Text(shortcut.name),
+        subtitle: Text(shortcut.applicationPath),
+        trailing: Switch(
+          value: shortcut.isActive,
+          onChanged: (_) {
+            BlocProvider.of<DashboardBloc>(context).add(.onToggle(shortcut));
+          },
+        ),
       ),
     );
   }

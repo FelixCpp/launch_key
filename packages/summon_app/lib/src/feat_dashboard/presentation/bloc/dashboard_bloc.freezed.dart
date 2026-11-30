@@ -246,11 +246,13 @@ extension DashboardEventPatterns on DashboardEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _OnSetup value)?  onSetup,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _OnSetup value)?  onSetup,TResult Function( _OnToggle value)?  onToggle,TResult Function( _OnRemove value)?  onRemove,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case _OnSetup() when onSetup != null:
-return onSetup(_that);case _:
+return onSetup(_that);case _OnToggle() when onToggle != null:
+return onToggle(_that);case _OnRemove() when onRemove != null:
+return onRemove(_that);case _:
   return orElse();
 
 }
@@ -268,11 +270,13 @@ return onSetup(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _OnSetup value)  onSetup,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _OnSetup value)  onSetup,required TResult Function( _OnToggle value)  onToggle,required TResult Function( _OnRemove value)  onRemove,}){
 final _that = this;
 switch (_that) {
 case _OnSetup():
-return onSetup(_that);}
+return onSetup(_that);case _OnToggle():
+return onToggle(_that);case _OnRemove():
+return onRemove(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -286,11 +290,13 @@ return onSetup(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _OnSetup value)?  onSetup,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _OnSetup value)?  onSetup,TResult? Function( _OnToggle value)?  onToggle,TResult? Function( _OnRemove value)?  onRemove,}){
 final _that = this;
 switch (_that) {
 case _OnSetup() when onSetup != null:
-return onSetup(_that);case _:
+return onSetup(_that);case _OnToggle() when onToggle != null:
+return onToggle(_that);case _OnRemove() when onRemove != null:
+return onRemove(_that);case _:
   return null;
 
 }
@@ -307,10 +313,12 @@ return onSetup(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  onSetup,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  onSetup,TResult Function( Shortcut shortcut)?  onToggle,TResult Function( Shortcut shortcut)?  onRemove,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _OnSetup() when onSetup != null:
-return onSetup();case _:
+return onSetup();case _OnToggle() when onToggle != null:
+return onToggle(_that.shortcut);case _OnRemove() when onRemove != null:
+return onRemove(_that.shortcut);case _:
   return orElse();
 
 }
@@ -328,10 +336,12 @@ return onSetup();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  onSetup,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  onSetup,required TResult Function( Shortcut shortcut)  onToggle,required TResult Function( Shortcut shortcut)  onRemove,}) {final _that = this;
 switch (_that) {
 case _OnSetup():
-return onSetup();}
+return onSetup();case _OnToggle():
+return onToggle(_that.shortcut);case _OnRemove():
+return onRemove(_that.shortcut);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -345,10 +355,12 @@ return onSetup();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  onSetup,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  onSetup,TResult? Function( Shortcut shortcut)?  onToggle,TResult? Function( Shortcut shortcut)?  onRemove,}) {final _that = this;
 switch (_that) {
 case _OnSetup() when onSetup != null:
-return onSetup();case _:
+return onSetup();case _OnToggle() when onToggle != null:
+return onToggle(_that.shortcut);case _OnRemove() when onRemove != null:
+return onRemove(_that.shortcut);case _:
   return null;
 
 }
@@ -387,5 +399,159 @@ String toString() {
 
 
 
+
+/// @nodoc
+
+
+class _OnToggle implements DashboardEvent {
+  const _OnToggle(this.shortcut);
+  
+
+ final  Shortcut shortcut;
+
+/// Create a copy of DashboardEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$OnToggleCopyWith<_OnToggle> get copyWith => __$OnToggleCopyWithImpl<_OnToggle>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OnToggle&&(identical(other.shortcut, shortcut) || other.shortcut == shortcut));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,shortcut);
+}
+
+@override
+String toString() {
+    return 'DashboardEvent.onToggle(shortcut: $shortcut)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$OnToggleCopyWith<$Res> implements $DashboardEventCopyWith<$Res> {
+  factory _$OnToggleCopyWith(_OnToggle value, $Res Function(_OnToggle) _then) = __$OnToggleCopyWithImpl;
+@useResult
+$Res call({
+ Shortcut shortcut
+});
+
+
+$ShortcutCopyWith<$Res> get shortcut;
+
+}
+/// @nodoc
+class __$OnToggleCopyWithImpl<$Res>
+    implements _$OnToggleCopyWith<$Res> {
+  __$OnToggleCopyWithImpl(this._self, this._then);
+
+  final _OnToggle _self;
+  final $Res Function(_OnToggle) _then;
+
+/// Create a copy of DashboardEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? shortcut = null,}) {
+  return _then(_OnToggle(
+null == shortcut ? _self.shortcut : shortcut // ignore: cast_nullable_to_non_nullable
+as Shortcut,
+  ));
+}
+
+/// Create a copy of DashboardEvent
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$ShortcutCopyWith<$Res> get shortcut {
+  
+  return $ShortcutCopyWith<$Res>(_self.shortcut, (value) {
+    return _then(_self.copyWith(shortcut: value));
+  });
+}
+}
+
+/// @nodoc
+
+
+class _OnRemove implements DashboardEvent {
+  const _OnRemove(this.shortcut);
+  
+
+ final  Shortcut shortcut;
+
+/// Create a copy of DashboardEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$OnRemoveCopyWith<_OnRemove> get copyWith => __$OnRemoveCopyWithImpl<_OnRemove>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OnRemove&&(identical(other.shortcut, shortcut) || other.shortcut == shortcut));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,shortcut);
+}
+
+@override
+String toString() {
+    return 'DashboardEvent.onRemove(shortcut: $shortcut)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$OnRemoveCopyWith<$Res> implements $DashboardEventCopyWith<$Res> {
+  factory _$OnRemoveCopyWith(_OnRemove value, $Res Function(_OnRemove) _then) = __$OnRemoveCopyWithImpl;
+@useResult
+$Res call({
+ Shortcut shortcut
+});
+
+
+$ShortcutCopyWith<$Res> get shortcut;
+
+}
+/// @nodoc
+class __$OnRemoveCopyWithImpl<$Res>
+    implements _$OnRemoveCopyWith<$Res> {
+  __$OnRemoveCopyWithImpl(this._self, this._then);
+
+  final _OnRemove _self;
+  final $Res Function(_OnRemove) _then;
+
+/// Create a copy of DashboardEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? shortcut = null,}) {
+  return _then(_OnRemove(
+null == shortcut ? _self.shortcut : shortcut // ignore: cast_nullable_to_non_nullable
+as Shortcut,
+  ));
+}
+
+/// Create a copy of DashboardEvent
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$ShortcutCopyWith<$Res> get shortcut {
+  
+  return $ShortcutCopyWith<$Res>(_self.shortcut, (value) {
+    return _then(_self.copyWith(shortcut: value));
+  });
+}
+}
 
 // dart format on

@@ -3,6 +3,7 @@ import FlutterMacOS
 
 class MainFlutterWindow: NSWindow {
   private var hotKeyChannel: HotKeyChannel?
+  private var installedAppsChannel: InstalledAppsChannel?
 
   override func awakeFromNib() {
     let flutterViewController = FlutterViewController()
@@ -12,6 +13,8 @@ class MainFlutterWindow: NSWindow {
 
     RegisterGeneratedPlugins(registry: flutterViewController)
     hotKeyChannel = HotKeyChannel(binaryMessenger: flutterViewController.engine.binaryMessenger)
+    installedAppsChannel = InstalledAppsChannel(
+      binaryMessenger: flutterViewController.engine.binaryMessenger)
 
     super.awakeFromNib()
   }

@@ -27,20 +27,20 @@ $AddShortcutStateCopyWith<AddShortcutState> get copyWith => _$AddShortcutStateCo
 @override
 bool operator ==(Object other) {
   final _this = this as AddShortcutState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AddShortcutState&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.applicationPath, _this.applicationPath) || other.applicationPath == _this.applicationPath)&&(identical(other.key, _this.key) || other.key == _this.key)&&(identical(other.status, _this.status) || other.status == _this.status));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AddShortcutState&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.applicationPath, _this.applicationPath) || other.applicationPath == _this.applicationPath)&&(identical(other.key, _this.key) || other.key == _this.key)&&(identical(other.isSaving, _this.isSaving) || other.isSaving == _this.isSaving));
 }
 
 
 @override
 int get hashCode {
   final _this = this as AddShortcutState;
-  return Object.hash(runtimeType,_this.name,_this.applicationPath,_this.key,_this.status);
+  return Object.hash(runtimeType,_this.name,_this.applicationPath,_this.key,_this.isSaving);
 }
 
 @override
 String toString() {
   final _this = this as AddShortcutState;
-  return 'AddShortcutState(name: ${_this.name}, applicationPath: ${_this.applicationPath}, key: ${_this.key}, status: ${_this.status})';
+  return 'AddShortcutState(name: ${_this.name}, applicationPath: ${_this.applicationPath}, key: ${_this.key}, isSaving: ${_this.isSaving})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $AddShortcutStateCopyWith<$Res>  {
   factory $AddShortcutStateCopyWith(AddShortcutState value, $Res Function(AddShortcutState) _then) = _$AddShortcutStateCopyWithImpl;
 @useResult
 $Res call({
- String name, String applicationPath, ShortcutKey? key, AddShortcutStatus status
+ String name, String applicationPath, ShortcutKey? key, bool isSaving
 });
 
 
@@ -68,13 +68,13 @@ class _$AddShortcutStateCopyWithImpl<$Res>
 
 /// Create a copy of AddShortcutState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? applicationPath = null,Object? key = freezed,Object? status = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? applicationPath = null,Object? key = freezed,Object? isSaving = null,}) {
   return _then(AddShortcutState(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,applicationPath: null == applicationPath ? _self.applicationPath : applicationPath // ignore: cast_nullable_to_non_nullable
 as String,key: freezed == key ? _self.key : key // ignore: cast_nullable_to_non_nullable
-as ShortcutKey?,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as AddShortcutStatus,
+as ShortcutKey?,isSaving: null == isSaving ? _self.isSaving : isSaving // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 /// Create a copy of AddShortcutState
@@ -499,7 +499,7 @@ as String,
 
 
 class _OnApplicationPathChanged implements AddShortcutEvent {
-  const _OnApplicationPathChanged({required this.applicationPath});
+  const _OnApplicationPathChanged(this.applicationPath);
   
 
  final  String applicationPath;
@@ -555,7 +555,7 @@ class __$OnApplicationPathChangedCopyWithImpl<$Res>
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') $Res call({Object? applicationPath = null,}) {
   return _then(_OnApplicationPathChanged(
-applicationPath: null == applicationPath ? _self.applicationPath : applicationPath // ignore: cast_nullable_to_non_nullable
+null == applicationPath ? _self.applicationPath : applicationPath // ignore: cast_nullable_to_non_nullable
 as String,
   ));
 }
@@ -567,7 +567,7 @@ as String,
 
 
 class _OnKeyRecorded implements AddShortcutEvent {
-  const _OnKeyRecorded({required this.key});
+  const _OnKeyRecorded(this.key);
   
 
  final  ShortcutKey key;
@@ -623,7 +623,7 @@ class __$OnKeyRecordedCopyWithImpl<$Res>
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') $Res call({Object? key = null,}) {
   return _then(_OnKeyRecorded(
-key: null == key ? _self.key : key // ignore: cast_nullable_to_non_nullable
+null == key ? _self.key : key // ignore: cast_nullable_to_non_nullable
 as ShortcutKey,
   ));
 }
@@ -664,6 +664,192 @@ int get hashCode => runtimeType.hashCode;
 @override
 String toString() {
     return 'AddShortcutEvent.onSave()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+mixin _$AddShortcutUiEvent {
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is AddShortcutUiEvent);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'AddShortcutUiEvent()';
+}
+
+
+}
+
+/// @nodoc
+class $AddShortcutUiEventCopyWith<$Res>  {
+$AddShortcutUiEventCopyWith(AddShortcutUiEvent _, $Res Function(AddShortcutUiEvent) __);
+}
+
+
+/// Adds pattern-matching-related methods to [AddShortcutUiEvent].
+extension AddShortcutUiEventPatterns on AddShortcutUiEvent {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _OnNavigateBack value)?  onNavigateBack,required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _OnNavigateBack() when onNavigateBack != null:
+return onNavigateBack(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _OnNavigateBack value)  onNavigateBack,}){
+final _that = this;
+switch (_that) {
+case _OnNavigateBack():
+return onNavigateBack(_that);}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _OnNavigateBack value)?  onNavigateBack,}){
+final _that = this;
+switch (_that) {
+case _OnNavigateBack() when onNavigateBack != null:
+return onNavigateBack(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  onNavigateBack,required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _OnNavigateBack() when onNavigateBack != null:
+return onNavigateBack();case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  onNavigateBack,}) {final _that = this;
+switch (_that) {
+case _OnNavigateBack():
+return onNavigateBack();}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  onNavigateBack,}) {final _that = this;
+switch (_that) {
+case _OnNavigateBack() when onNavigateBack != null:
+return onNavigateBack();case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class _OnNavigateBack implements AddShortcutUiEvent {
+  const _OnNavigateBack();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OnNavigateBack);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'AddShortcutUiEvent.onNavigateBack()';
 }
 
 

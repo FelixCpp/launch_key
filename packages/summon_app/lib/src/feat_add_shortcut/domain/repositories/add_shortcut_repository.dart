@@ -1,5 +1,9 @@
-import '../../../domain_models/shortcut.dart';
+import '../../../domain_models/shortcut_key.dart';
 
 abstract interface class AddShortcutRepository {
-  Future<void> addShortcut(Shortcut shortcut);
+  Future<void> addShortcut({
+    required String name,
+    required String applicationPath,
+    required ShortcutKey key,
+  });
 }

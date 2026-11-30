@@ -6,6 +6,7 @@ part 'shortcut.freezed.dart';
 
 @freezed
 class const Shortcut({
+  required final int id,
   required final String name,
   required final String applicationPath,
   required final bool isActive,
