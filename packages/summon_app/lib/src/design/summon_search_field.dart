@@ -1,0 +1,44 @@
+import 'package:flutter/cupertino.dart';
+import 'package:material_ui/material_ui.dart';
+
+class const SummonSearchField({
+  required final String hintText,
+  final TextEditingController? controller,
+  final bool autofocus = false,
+  final ValueChanged<String>? onChanged,
+  final Widget? trailing,
+  super.key,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return TextField(
+      controller: controller,
+      autofocus: autofocus,
+      onChanged: onChanged,
+      textAlignVertical: .center,
+      decoration: InputDecoration(
+        isDense: true,
+        hintText: hintText,
+        contentPadding: const EdgeInsets.symmetric(vertical: 9),
+        prefixIconConstraints: const BoxConstraints(),
+        prefixIcon: const Padding(
+          padding: EdgeInsets.only(left: 8, right: 6),
+          child: Icon(CupertinoIcons.search, size: 18),
+        ),
+        suffixIconConstraints: const BoxConstraints(maxHeight: 28),
+        suffixIcon: Row(
+          mainAxisSize: .min,
+          children: [
+            if (trailing case final trailing?)
+              Padding(
+                padding: const EdgeInsets.only(left: 4, right: 6),
+                child: trailing,
+              )
+            else
+              const SizedBox(width: 8),
+          ],
+        ),
+      ),
+    );
+  }
+}

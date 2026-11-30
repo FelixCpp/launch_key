@@ -1,12 +1,13 @@
 import 'dart:async';
 
+import 'package:bloc_presentation/bloc_presentation.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../design/summon_search_field.dart';
 import '../../navigation/summon_routes.dart';
 import '../data/repositories/app_library_repository_impl.dart';
-import '../domain/models/installed_app.dart';
 import '../domain/repositories/app_library_repository.dart';
 import 'app_library_list.dart';
 import 'bloc/app_library_bloc.dart';
@@ -24,10 +25,24 @@ class const AppLibraryScreen({
         create: (context) {
           return .new(RepositoryProvider.of(context))..add(const .onRefresh());
         },
-        child: BlocBuilder<AppLibraryBloc, AppLibraryState>(
-          builder: (context, state) {
-            return _Content(state: state);
+        child: BlocPresentationListener<AppLibraryBloc, AppLibraryUiEvent>(
+          listener: (context, event) {
+            event.when(
+              onNavigateForward: (app) {
+                unawaited(
+                  Navigator.of(context).pushNamed(
+                    SummonRoutes.recordShortcut.path,
+                    arguments: app,
+                  ),
+                );
+              },
+            );
           },
+          child: BlocBuilder<AppLibraryBloc, AppLibraryState>(
+            builder: (context, state) {
+              return _Content(state: state);
+            },
+          ),
         ),
       ),
     );
@@ -57,12 +72,9 @@ class const _Content({
               style: textTheme.bodyMedium,
             ),
             const SizedBox(height: 16),
-            TextField(
+            SummonSearchField(
               autofocus: true,
-              decoration: const InputDecoration(
-                prefixIcon: Icon(CupertinoIcons.search),
-                hintText: 'Programme durchsuchen',
-              ),
+              hintText: 'Programme durchsuchen',
               onChanged: (filter) {
                 BlocProvider.of<AppLibraryBloc>(context)
                     .add(.onFilterChanged(filter));
@@ -74,7 +86,7 @@ class const _Content({
                   ? const _EmptyPlaceholder()
                   : AppLibraryList(
                       apps: apps,
-                      selectedPath: state.selectedAppPath,
+                      selectedApp: state.selectedApp,
                     ),
             ),
           ],
@@ -90,8 +102,6 @@ class const _Actions({
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final selectedApp = state.selectedApp;
-
     return Padding(
       padding: const EdgeInsets.all(16),
       child: Row(
@@ -106,15 +116,10 @@ class const _Actions({
             },
           ),
           FilledButton(
-            onPressed: selectedApp == null
+            onPressed: state.selectedApp == null
                 ? null
                 : () {
-                    unawaited(
-                      Navigator.of(context).pushNamed(
-                        SummonRoutes.recordShortcut.path,
-                        arguments: selectedApp,
-                      ),
-                    );
+                    BlocProvider.of<AppLibraryBloc>(context).add(.onConfirm());
                   },
             child: const Text('Weiter'),
           ),
@@ -133,27 +138,5 @@ class const _EmptyPlaceholder() extends StatelessWidget {
         style: TextTheme.of(context).bodyMedium,
       ),
     );
-  }
-}
-
-extension on AppLibraryState {
-  List<InstalledApp> get filteredApps {
-    final filter = filterText.trim().toLowerCase();
-    if (filter.isEmpty) {
-      return installedApps;
-    }
-
-    return installedApps
-        .where((app) => app.name.toLowerCase().contains(filter))
-        .toList();
-  }
-
-  InstalledApp? get selectedApp {
-    final path = selectedAppPath;
-    if (path == null) {
-      return null;
-    }
-
-    return installedApps.where((app) => app.path == path).firstOrNull;
   }
 }

@@ -9,7 +9,7 @@ import 'bloc/app_library_bloc.dart';
 class const AppLibraryList({
   super.key,
   required final List<InstalledApp> apps,
-  required final String? selectedPath,
+  required final InstalledApp? selectedApp,
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -20,7 +20,7 @@ class const AppLibraryList({
 
         return _AppRow(
           app: app,
-          isSelected: app.path == selectedPath,
+          isSelected: app == selectedApp,
         );
       },
     );

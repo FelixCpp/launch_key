@@ -25,5 +25,11 @@ class InstalledAppDto {
 abstract class InstalledAppsHostApi {
   @async
   List<InstalledAppDto> getInstalledApps();
+
+  /// Öffnet einen Dateidialog zur Auswahl eines App-Bundles.
+  ///
+  /// Null, wenn der Dialog abgebrochen wurde.
+  @async
+  InstalledAppDto? pickApp();
 }
 

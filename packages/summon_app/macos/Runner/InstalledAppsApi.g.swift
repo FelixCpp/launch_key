@@ -251,6 +251,10 @@ class InstalledAppsApiPigeonCodec: FlutterStandardMessageCodec, @unchecked Senda
 /// Generated protocol from Pigeon that represents a handler of messages from Flutter.
 protocol InstalledAppsHostApi {
   func getInstalledApps() async throws -> [InstalledAppDto]
+  /// Öffnet einen Dateidialog zur Auswahl eines App-Bundles.
+  ///
+  /// Null, wenn der Dialog abgebrochen wurde.
+  func pickApp() async throws -> InstalledAppDto?
 }
 
 /// Generated setup class from Pigeon to handle messages through the `binaryMessenger`.
@@ -273,6 +277,24 @@ class InstalledAppsHostApiSetup {
       }
     } else {
       getInstalledAppsChannel.setMessageHandler(nil)
+    }
+    /// Öffnet einen Dateidialog zur Auswahl eines App-Bundles.
+    ///
+    /// Null, wenn der Dialog abgebrochen wurde.
+    let pickAppChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.summon.InstalledAppsHostApi.pickApp\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
+    if let api = api {
+      pickAppChannel.setMessageHandler { _, reply in
+        Task { @MainActor in
+          do {
+            let result = try await api.pickApp()
+            reply(wrapResult(result))
+          } catch {
+            reply(wrapError(error))
+          }
+        }
+      }
+    } else {
+      pickAppChannel.setMessageHandler(nil)
     }
   }
 }

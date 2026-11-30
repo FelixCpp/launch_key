@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'src/data_database/summon_database.dart';
+import 'src/design/summon_theme.dart';
 import 'src/feat_app_icon/data/datasources/platform_app_icon_datasource.dart';
 import 'src/feat_app_icon/data/repositories/app_icon_repository_impl.dart';
 import 'src/feat_app_icon/domain/repositories/app_icon_repository.dart';
@@ -49,6 +50,8 @@ class const _SummonApp() extends StatelessWidget {
       child: MaterialApp(
         title: 'Summon',
         debugShowCheckedModeBanner: false,
+        theme: SummonTheme.light,
+        darkTheme: SummonTheme.dark,
         onGenerateRoute: (settings) {
           if (settings.name == SummonRoutes.dashboard.path) {
             return MaterialPageRoute(

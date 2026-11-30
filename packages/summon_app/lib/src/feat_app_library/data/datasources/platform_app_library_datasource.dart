@@ -6,4 +6,9 @@ class PlatformAppLibraryDatasource() {
   Future<List<InstalledAppDto>> fetchInstalledApps() {
     return _api.getInstalledApps();
   }
+
+  /// Null, wenn der Dateidialog abgebrochen wurde.
+  Future<InstalledAppDto?> pickApp() {
+    return _api.pickApp();
+  }
 }

@@ -11,6 +11,12 @@ final class const AppLibraryRepositoryImpl(
     final dtos = await platformDatasource.fetchInstalledApps();
     return dtos.map((dto) => dto.toDomain()).toList();
   }
+
+  @override
+  Future<InstalledApp?> pickAppFromDisk() async {
+    final dto = await platformDatasource.pickApp();
+    return dto?.toDomain();
+  }
 }
 
 extension on InstalledAppDto {

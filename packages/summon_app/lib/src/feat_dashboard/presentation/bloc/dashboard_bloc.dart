@@ -1,4 +1,5 @@
 import 'package:bloc_concurrency/bloc_concurrency.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:use_in_case/use_in_case.dart';
@@ -33,6 +34,10 @@ class DashboardBloc(final DashboardRepository repository)
 
     on<_OnRemove>((event, emit) {
       return remove.run(event.shortcut);
+    }, transformer: droppable());
+
+    on<_OnClose>((event, emit) {
+      return SystemNavigator.pop();
     }, transformer: droppable());
   }
 }

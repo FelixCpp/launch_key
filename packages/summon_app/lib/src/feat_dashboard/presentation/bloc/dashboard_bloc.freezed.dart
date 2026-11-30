@@ -246,13 +246,14 @@ extension DashboardEventPatterns on DashboardEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _OnSetup value)?  onSetup,TResult Function( _OnToggle value)?  onToggle,TResult Function( _OnRemove value)?  onRemove,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _OnSetup value)?  onSetup,TResult Function( _OnToggle value)?  onToggle,TResult Function( _OnRemove value)?  onRemove,TResult Function( _OnClose value)?  onClose,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case _OnSetup() when onSetup != null:
 return onSetup(_that);case _OnToggle() when onToggle != null:
 return onToggle(_that);case _OnRemove() when onRemove != null:
-return onRemove(_that);case _:
+return onRemove(_that);case _OnClose() when onClose != null:
+return onClose(_that);case _:
   return orElse();
 
 }
@@ -270,13 +271,14 @@ return onRemove(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _OnSetup value)  onSetup,required TResult Function( _OnToggle value)  onToggle,required TResult Function( _OnRemove value)  onRemove,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _OnSetup value)  onSetup,required TResult Function( _OnToggle value)  onToggle,required TResult Function( _OnRemove value)  onRemove,required TResult Function( _OnClose value)  onClose,}){
 final _that = this;
 switch (_that) {
 case _OnSetup():
 return onSetup(_that);case _OnToggle():
 return onToggle(_that);case _OnRemove():
-return onRemove(_that);}
+return onRemove(_that);case _OnClose():
+return onClose(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -290,13 +292,14 @@ return onRemove(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _OnSetup value)?  onSetup,TResult? Function( _OnToggle value)?  onToggle,TResult? Function( _OnRemove value)?  onRemove,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _OnSetup value)?  onSetup,TResult? Function( _OnToggle value)?  onToggle,TResult? Function( _OnRemove value)?  onRemove,TResult? Function( _OnClose value)?  onClose,}){
 final _that = this;
 switch (_that) {
 case _OnSetup() when onSetup != null:
 return onSetup(_that);case _OnToggle() when onToggle != null:
 return onToggle(_that);case _OnRemove() when onRemove != null:
-return onRemove(_that);case _:
+return onRemove(_that);case _OnClose() when onClose != null:
+return onClose(_that);case _:
   return null;
 
 }
@@ -313,12 +316,13 @@ return onRemove(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  onSetup,TResult Function( Shortcut shortcut)?  onToggle,TResult Function( Shortcut shortcut)?  onRemove,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  onSetup,TResult Function( Shortcut shortcut)?  onToggle,TResult Function( Shortcut shortcut)?  onRemove,TResult Function()?  onClose,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _OnSetup() when onSetup != null:
 return onSetup();case _OnToggle() when onToggle != null:
 return onToggle(_that.shortcut);case _OnRemove() when onRemove != null:
-return onRemove(_that.shortcut);case _:
+return onRemove(_that.shortcut);case _OnClose() when onClose != null:
+return onClose();case _:
   return orElse();
 
 }
@@ -336,12 +340,13 @@ return onRemove(_that.shortcut);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  onSetup,required TResult Function( Shortcut shortcut)  onToggle,required TResult Function( Shortcut shortcut)  onRemove,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  onSetup,required TResult Function( Shortcut shortcut)  onToggle,required TResult Function( Shortcut shortcut)  onRemove,required TResult Function()  onClose,}) {final _that = this;
 switch (_that) {
 case _OnSetup():
 return onSetup();case _OnToggle():
 return onToggle(_that.shortcut);case _OnRemove():
-return onRemove(_that.shortcut);}
+return onRemove(_that.shortcut);case _OnClose():
+return onClose();}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -355,12 +360,13 @@ return onRemove(_that.shortcut);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  onSetup,TResult? Function( Shortcut shortcut)?  onToggle,TResult? Function( Shortcut shortcut)?  onRemove,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  onSetup,TResult? Function( Shortcut shortcut)?  onToggle,TResult? Function( Shortcut shortcut)?  onRemove,TResult? Function()?  onClose,}) {final _that = this;
 switch (_that) {
 case _OnSetup() when onSetup != null:
 return onSetup();case _OnToggle() when onToggle != null:
 return onToggle(_that.shortcut);case _OnRemove() when onRemove != null:
-return onRemove(_that.shortcut);case _:
+return onRemove(_that.shortcut);case _OnClose() when onClose != null:
+return onClose();case _:
   return null;
 
 }
@@ -553,5 +559,37 @@ $ShortcutCopyWith<$Res> get shortcut {
   });
 }
 }
+
+/// @nodoc
+
+
+class _OnClose implements DashboardEvent {
+  const _OnClose();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OnClose);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'DashboardEvent.onClose()';
+}
+
+
+}
+
+
+
 
 // dart format on

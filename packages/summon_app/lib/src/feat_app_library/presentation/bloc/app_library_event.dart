@@ -6,4 +6,10 @@ sealed class AppLibraryEvent with _$AppLibraryEvent {
   const factory onAppClicked(InstalledApp app) = _OnAppClicked;
   const factory onFilterChanged(String filter) = _OnFilterChanged;
   const factory onPickFromFiles() = _OnPickFromFiles;
+  const factory onConfirm() = _OnConfirm;
+}
+
+@freezed
+sealed class AppLibraryUiEvent with _$AppLibraryUiEvent {
+  const factory onNavigateForward(InstalledApp app) = _OnNavigateForward;
 }
