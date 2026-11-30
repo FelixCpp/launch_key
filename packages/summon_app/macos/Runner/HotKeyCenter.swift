@@ -1,0 +1,177 @@
+import Carbon.HIToolbox
+import Cocoa
+
+/// Ein gewünschter Shortcut, so wie er aus Dart kommt.
+struct HotKeySpec: Equatable {
+  let letter: String
+  let modifiers: UInt32  // Carbon-Modifier: cmdKey | shiftKey | controlKey | optionKey
+  let applicationPath: String
+}
+
+enum HotKeyError: Equatable {
+  /// Für den Buchstaben gibt es im aktuellen Tastaturlayout keine Taste.
+  case unknownKey
+  /// Die Kombination ist bereits belegt (andere App oder doppelt in Summon).
+  case alreadyTaken
+  case osStatus(OSStatus)
+}
+
+/// Registriert systemweite Hotkeys über Carbon `RegisterEventHotKey` und startet beim
+/// Auslösen die hinterlegte App. Funktioniert ohne Bedienungshilfen-Freigabe und in der Sandbox.
+/// Alle Methoden müssen auf dem Main-Thread aufgerufen werden.
+final class HotKeyCenter {
+  static let shared = HotKeyCenter()
+
+  /// Wird nach jedem ausgelösten Hotkey aufgerufen (z.B. um Dart zu informieren).
+  var onHotKeyPressed: ((Int) -> Void)?
+
+  private struct Registration {
+    let spec: HotKeySpec
+    let keyCode: UInt32
+    let ref: EventHotKeyRef
+  }
+
+  private static let signature: OSType = 0x534D_4E4E  // 'SMNN'
+
+  private var desired: [UInt32: HotKeySpec] = [:]
+  private var registered: [UInt32: Registration] = [:]
+  private var handlerRef: EventHandlerRef?
+
+  private init() {
+    // Wechselt der Nutzer das Tastaturlayout (z.B. DE <-> US), liegen Buchstaben auf anderen
+    // Tasten. Dann alles mit den neuen Keycodes neu abgleichen.
+    DistributedNotificationCenter.default().addObserver(
+      forName: NSNotification.Name(kTISNotifySelectedKeyboardInputSourceChanged as String),
+      object: nil, queue: .main
+    ) { [weak self] _ in
+      guard let self else { return }
+      _ = self.sync(self.desired)
+    }
+  }
+
+  // MARK: - Sync
+
+  /// Gleicht die registrierten Hotkeys mit `specs` ab. Unveränderte bleiben registriert,
+  /// entfernte/geänderte werden abgemeldet, neue registriert.
+  /// - Returns: Fehler pro Shortcut-ID; leer, wenn alles geklappt hat.
+  func sync(_ specs: [UInt32: HotKeySpec]) -> [UInt32: HotKeyError] {
+    installHandlerIfNeeded()
+    desired = specs
+
+    let resolvedKeyCodes = specs.mapValues { KeyCodeResolver.keyCode(for: $0.letter) }
+
+    // 1. Abmelden, was weg ist oder sich geändert hat (inkl. geändertem Keycode durch Layoutwechsel).
+    for (id, registration) in registered {
+      let stillValid =
+        specs[id] == registration.spec
+        && resolvedKeyCodes[id] == registration.keyCode
+      if !stillValid {
+        UnregisterEventHotKey(registration.ref)
+        registered[id] = nil
+      }
+    }
+
+    // 2. Registrieren, was neu ist. Sortiert, damit bei Duplikaten deterministisch
+    //    der Shortcut mit der kleineren ID gewinnt.
+    var errors: [UInt32: HotKeyError] = [:]
+    for id in specs.keys.sorted() where registered[id] == nil {
+      let spec = specs[id]!
+      guard let keyCode = resolvedKeyCodes[id] ?? nil else {
+        errors[id] = .unknownKey
+        continue
+      }
+
+      var ref: EventHotKeyRef?
+      let status = RegisterEventHotKey(
+        keyCode, spec.modifiers,
+        EventHotKeyID(signature: Self.signature, id: id),
+        GetApplicationEventTarget(), 0, &ref)
+
+      if status == noErr, let ref {
+        registered[id] = Registration(spec: spec, keyCode: keyCode, ref: ref)
+      } else if status == eventHotKeyExistsErr {
+        errors[id] = .alreadyTaken
+      } else {
+        errors[id] = .osStatus(status)
+      }
+    }
+    return errors
+  }
+
+  // MARK: - Event handling
+
+  private func installHandlerIfNeeded() {
+    guard handlerRef == nil else { return }
+    var spec = EventTypeSpec(
+      eventClass: OSType(kEventClassKeyboard),
+      eventKind: UInt32(kEventHotKeyPressed))
+
+    InstallEventHandler(
+      GetApplicationEventTarget(),
+      { _, event, _ in
+        var hotKeyID = EventHotKeyID()
+        let status = GetEventParameter(
+          event, EventParamName(kEventParamDirectObject), EventParamType(typeEventHotKeyID),
+          nil, MemoryLayout<EventHotKeyID>.size, nil, &hotKeyID)
+        guard status == noErr, hotKeyID.signature == HotKeyCenter.signature else {
+          return OSStatus(eventNotHandledErr)
+        }
+        HotKeyCenter.shared.handleHotKey(id: hotKeyID.id)
+        return noErr
+      },
+      1, &spec, nil, &handlerRef)
+  }
+
+  private func handleHotKey(id: UInt32) {
+    guard let spec = registered[id]?.spec else { return }
+    launchApplication(atPath: spec.applicationPath)
+    onHotKeyPressed?(Int(id))
+  }
+
+  private func launchApplication(atPath path: String) {
+    let url = URL(fileURLWithPath: path)
+    let configuration = NSWorkspace.OpenConfiguration()
+    configuration.activates = true
+    NSWorkspace.shared.openApplication(at: url, configuration: configuration) { _, error in
+      if let error {
+        NSLog("Summon: Konnte \(path) nicht starten: \(error.localizedDescription)")
+      }
+    }
+  }
+}
+
+// MARK: - Buchstabe -> Keycode
+
+/// Carbon-Hotkeys arbeiten mit *physischen* Keycodes (`kVK_ANSI_Z` ist die Taste, auf der bei
+/// US-Layout „Z“ steht — auf QWERTZ also „Y“). Damit „⌘Z“ auf jedem Layout die Taste mit dem
+/// „Z“-Aufdruck meint, wird der Keycode über das aktuelle Tastaturlayout gesucht.
+enum KeyCodeResolver {
+  static func keyCode(for letter: String) -> UInt32? {
+    let target = letter.lowercased()
+    guard !target.isEmpty,
+      let source = TISCopyCurrentASCIICapableKeyboardLayoutInputSource()?.takeRetainedValue(),
+      let rawLayoutData = TISGetInputSourceProperty(source, kTISPropertyUnicodeKeyLayoutData)
+    else { return nil }
+
+    let layoutData = Unmanaged<CFData>.fromOpaque(rawLayoutData).takeUnretainedValue() as Data
+    return layoutData.withUnsafeBytes { buffer -> UInt32? in
+      guard let layout = buffer.baseAddress?.assumingMemoryBound(to: UCKeyboardLayout.self)
+      else { return nil }
+
+      for keyCode in UInt16(0)..<128 {
+        var deadKeyState: UInt32 = 0
+        var chars = [UniChar](repeating: 0, count: 4)
+        var length = 0
+        let status = UCKeyTranslate(
+          layout, keyCode, UInt16(kUCKeyActionDown), 0, UInt32(LMGetKbdType()),
+          OptionBits(kUCKeyTranslateNoDeadKeysBit), &deadKeyState, chars.count, &length, &chars)
+        if status == noErr, length > 0,
+          String(utf16CodeUnits: chars, count: length).lowercased() == target
+        {
+          return UInt32(keyCode)
+        }
+      }
+      return nil
+    }
+  }
+}

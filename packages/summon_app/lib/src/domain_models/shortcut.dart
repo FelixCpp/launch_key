@@ -1,5 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:summon/src/domain_models/shortcut_key.dart';
+
+import 'shortcut_key.dart';
 
 part 'shortcut.freezed.dart';
 

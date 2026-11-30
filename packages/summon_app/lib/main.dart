@@ -1,4 +1,14 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+
+import 'src/data_database/summon_database.dart';
+import 'src/feat_add_shortcut/presentation/add_shortcut_screen.dart';
+import 'src/feat_dashboard/presentation/dashboard_screen.dart';
+import 'src/feat_shortcut_sync/data/datasources/local_shortcut_sync_datasource.dart';
+import 'src/feat_shortcut_sync/data/datasources/platform_shortcut_sync_datasource.dart';
+import 'src/feat_shortcut_sync/data/repositories/shortcut_sync_repository_impl.dart';
+import 'src/feat_shortcut_sync/domain/repositories/shortcut_sync_repository.dart';
+import 'src/navigation/summon_routes.dart';
 
 void main() {
   runApp(const _SummonApp());
@@ -7,8 +17,48 @@ void main() {
 class const _SummonApp() extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Summon',
+    return MultiRepositoryProvider(
+      providers: [
+        RepositoryProvider(
+          create: (context) {
+            return SummonDatabase.open();
+          },
+          dispose: (database) => database.close(),
+        ),
+        RepositoryProvider<ShortcutSyncRepository>(
+          create: (context) {
+            return ShortcutSyncRepositoryImpl(
+              LocalShortcutSyncDatasource(RepositoryProvider.of(context)),
+              PlatformShortcutSyncDatasource(),
+            );
+          },
+          dispose: (repository) => repository.close(),
+        ),
+      ],
+      child: MaterialApp(
+        title: 'Summon',
+        onGenerateRoute: (settings) {
+          if (settings.name == SummonRoutes.dashboard.path) {
+            return MaterialPageRoute(
+              settings: settings,
+              builder: (context) {
+                return const DashboardScreen();
+              },
+            );
+          }
+
+          if (settings.name == SummonRoutes.addShortcut.path) {
+            return MaterialPageRoute(
+              settings: settings,
+              builder: (context) {
+                return const AddShortcutScreen();
+              },
+            );
+          }
+
+          return null;
+        },
+      ),
     );
   }
 }
