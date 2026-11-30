@@ -6,9 +6,6 @@ sealed class AddShortcutEvent with _$AddShortcutEvent {
   const factory onNameChanged({
     required String name,
   }) = _OnNameChanged;
-  const factory onApplicationPathChanged(
-    String applicationPath,
-  ) = _OnApplicationPathChanged;
   const factory onKeyRecorded(
     ShortcutKey key,
   ) = _OnKeyRecorded;

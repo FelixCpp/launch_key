@@ -56,11 +56,14 @@ extension AppLibraryEventPatterns on AppLibraryEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _OnRefresh value)?  onRefresh,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _OnRefresh value)?  onRefresh,TResult Function( _OnAppClicked value)?  onAppClicked,TResult Function( _OnFilterChanged value)?  onFilterChanged,TResult Function( _OnPickFromFiles value)?  onPickFromFiles,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case _OnRefresh() when onRefresh != null:
-return onRefresh(_that);case _:
+return onRefresh(_that);case _OnAppClicked() when onAppClicked != null:
+return onAppClicked(_that);case _OnFilterChanged() when onFilterChanged != null:
+return onFilterChanged(_that);case _OnPickFromFiles() when onPickFromFiles != null:
+return onPickFromFiles(_that);case _:
   return orElse();
 
 }
@@ -78,11 +81,14 @@ return onRefresh(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _OnRefresh value)  onRefresh,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _OnRefresh value)  onRefresh,required TResult Function( _OnAppClicked value)  onAppClicked,required TResult Function( _OnFilterChanged value)  onFilterChanged,required TResult Function( _OnPickFromFiles value)  onPickFromFiles,}){
 final _that = this;
 switch (_that) {
 case _OnRefresh():
-return onRefresh(_that);}
+return onRefresh(_that);case _OnAppClicked():
+return onAppClicked(_that);case _OnFilterChanged():
+return onFilterChanged(_that);case _OnPickFromFiles():
+return onPickFromFiles(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -96,11 +102,14 @@ return onRefresh(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _OnRefresh value)?  onRefresh,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _OnRefresh value)?  onRefresh,TResult? Function( _OnAppClicked value)?  onAppClicked,TResult? Function( _OnFilterChanged value)?  onFilterChanged,TResult? Function( _OnPickFromFiles value)?  onPickFromFiles,}){
 final _that = this;
 switch (_that) {
 case _OnRefresh() when onRefresh != null:
-return onRefresh(_that);case _:
+return onRefresh(_that);case _OnAppClicked() when onAppClicked != null:
+return onAppClicked(_that);case _OnFilterChanged() when onFilterChanged != null:
+return onFilterChanged(_that);case _OnPickFromFiles() when onPickFromFiles != null:
+return onPickFromFiles(_that);case _:
   return null;
 
 }
@@ -117,10 +126,13 @@ return onRefresh(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  onRefresh,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  onRefresh,TResult Function( InstalledApp app)?  onAppClicked,TResult Function( String filter)?  onFilterChanged,TResult Function()?  onPickFromFiles,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _OnRefresh() when onRefresh != null:
-return onRefresh();case _:
+return onRefresh();case _OnAppClicked() when onAppClicked != null:
+return onAppClicked(_that.app);case _OnFilterChanged() when onFilterChanged != null:
+return onFilterChanged(_that.filter);case _OnPickFromFiles() when onPickFromFiles != null:
+return onPickFromFiles();case _:
   return orElse();
 
 }
@@ -138,10 +150,13 @@ return onRefresh();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  onRefresh,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  onRefresh,required TResult Function( InstalledApp app)  onAppClicked,required TResult Function( String filter)  onFilterChanged,required TResult Function()  onPickFromFiles,}) {final _that = this;
 switch (_that) {
 case _OnRefresh():
-return onRefresh();}
+return onRefresh();case _OnAppClicked():
+return onAppClicked(_that.app);case _OnFilterChanged():
+return onFilterChanged(_that.filter);case _OnPickFromFiles():
+return onPickFromFiles();}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -155,10 +170,13 @@ return onRefresh();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  onRefresh,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  onRefresh,TResult? Function( InstalledApp app)?  onAppClicked,TResult? Function( String filter)?  onFilterChanged,TResult? Function()?  onPickFromFiles,}) {final _that = this;
 switch (_that) {
 case _OnRefresh() when onRefresh != null:
-return onRefresh();case _:
+return onRefresh();case _OnAppClicked() when onAppClicked != null:
+return onAppClicked(_that.app);case _OnFilterChanged() when onFilterChanged != null:
+return onFilterChanged(_that.filter);case _OnPickFromFiles() when onPickFromFiles != null:
+return onPickFromFiles();case _:
   return null;
 
 }
@@ -199,6 +217,183 @@ String toString() {
 
 
 /// @nodoc
+
+
+class _OnAppClicked implements AppLibraryEvent {
+  const _OnAppClicked(this.app);
+  
+
+ final  InstalledApp app;
+
+/// Create a copy of AppLibraryEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$OnAppClickedCopyWith<_OnAppClicked> get copyWith => __$OnAppClickedCopyWithImpl<_OnAppClicked>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OnAppClicked&&(identical(other.app, app) || other.app == app));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,app);
+}
+
+@override
+String toString() {
+    return 'AppLibraryEvent.onAppClicked(app: $app)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$OnAppClickedCopyWith<$Res> implements $AppLibraryEventCopyWith<$Res> {
+  factory _$OnAppClickedCopyWith(_OnAppClicked value, $Res Function(_OnAppClicked) _then) = __$OnAppClickedCopyWithImpl;
+@useResult
+$Res call({
+ InstalledApp app
+});
+
+
+$InstalledAppCopyWith<$Res> get app;
+
+}
+/// @nodoc
+class __$OnAppClickedCopyWithImpl<$Res>
+    implements _$OnAppClickedCopyWith<$Res> {
+  __$OnAppClickedCopyWithImpl(this._self, this._then);
+
+  final _OnAppClicked _self;
+  final $Res Function(_OnAppClicked) _then;
+
+/// Create a copy of AppLibraryEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? app = null,}) {
+  return _then(_OnAppClicked(
+null == app ? _self.app : app // ignore: cast_nullable_to_non_nullable
+as InstalledApp,
+  ));
+}
+
+/// Create a copy of AppLibraryEvent
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$InstalledAppCopyWith<$Res> get app {
+  
+  return $InstalledAppCopyWith<$Res>(_self.app, (value) {
+    return _then(_self.copyWith(app: value));
+  });
+}
+}
+
+/// @nodoc
+
+
+class _OnFilterChanged implements AppLibraryEvent {
+  const _OnFilterChanged(this.filter);
+  
+
+ final  String filter;
+
+/// Create a copy of AppLibraryEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$OnFilterChangedCopyWith<_OnFilterChanged> get copyWith => __$OnFilterChangedCopyWithImpl<_OnFilterChanged>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OnFilterChanged&&(identical(other.filter, filter) || other.filter == filter));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,filter);
+}
+
+@override
+String toString() {
+    return 'AppLibraryEvent.onFilterChanged(filter: $filter)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$OnFilterChangedCopyWith<$Res> implements $AppLibraryEventCopyWith<$Res> {
+  factory _$OnFilterChangedCopyWith(_OnFilterChanged value, $Res Function(_OnFilterChanged) _then) = __$OnFilterChangedCopyWithImpl;
+@useResult
+$Res call({
+ String filter
+});
+
+
+
+
+}
+/// @nodoc
+class __$OnFilterChangedCopyWithImpl<$Res>
+    implements _$OnFilterChangedCopyWith<$Res> {
+  __$OnFilterChangedCopyWithImpl(this._self, this._then);
+
+  final _OnFilterChanged _self;
+  final $Res Function(_OnFilterChanged) _then;
+
+/// Create a copy of AppLibraryEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? filter = null,}) {
+  return _then(_OnFilterChanged(
+null == filter ? _self.filter : filter // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _OnPickFromFiles implements AppLibraryEvent {
+  const _OnPickFromFiles();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OnPickFromFiles);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'AppLibraryEvent.onPickFromFiles()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
 mixin _$AppLibraryState {
 
 
@@ -213,20 +408,20 @@ $AppLibraryStateCopyWith<AppLibraryState> get copyWith => _$AppLibraryStateCopyW
 @override
 bool operator ==(Object other) {
   final _this = this as AppLibraryState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppLibraryState&&const DeepCollectionEquality().equals(other.installedApps, _this.installedApps));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppLibraryState&&const DeepCollectionEquality().equals(other.installedApps, _this.installedApps)&&(identical(other.filterText, _this.filterText) || other.filterText == _this.filterText)&&(identical(other.selectedAppPath, _this.selectedAppPath) || other.selectedAppPath == _this.selectedAppPath));
 }
 
 
 @override
 int get hashCode {
   final _this = this as AppLibraryState;
-  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.installedApps));
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.installedApps),_this.filterText,_this.selectedAppPath);
 }
 
 @override
 String toString() {
   final _this = this as AppLibraryState;
-  return 'AppLibraryState(installedApps: ${_this.installedApps})';
+  return 'AppLibraryState(installedApps: ${_this.installedApps}, filterText: ${_this.filterText}, selectedAppPath: ${_this.selectedAppPath})';
 }
 
 
@@ -237,7 +432,7 @@ abstract mixin class $AppLibraryStateCopyWith<$Res>  {
   factory $AppLibraryStateCopyWith(AppLibraryState value, $Res Function(AppLibraryState) _then) = _$AppLibraryStateCopyWithImpl;
 @useResult
 $Res call({
- List<InstalledApp> installedApps
+ List<InstalledApp> installedApps, String filterText, String? selectedAppPath
 });
 
 
@@ -254,10 +449,12 @@ class _$AppLibraryStateCopyWithImpl<$Res>
 
 /// Create a copy of AppLibraryState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? installedApps = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? installedApps = null,Object? filterText = null,Object? selectedAppPath = freezed,}) {
   return _then(AppLibraryState(
 installedApps: null == installedApps ? _self.installedApps : installedApps // ignore: cast_nullable_to_non_nullable
-as List<InstalledApp>,
+as List<InstalledApp>,filterText: null == filterText ? _self.filterText : filterText // ignore: cast_nullable_to_non_nullable
+as String,selectedAppPath: freezed == selectedAppPath ? _self.selectedAppPath : selectedAppPath // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

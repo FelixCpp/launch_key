@@ -261,13 +261,12 @@ extension AddShortcutEventPatterns on AddShortcutEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _OnSetup value)?  onSetup,TResult Function( _OnNameChanged value)?  onNameChanged,TResult Function( _OnApplicationPathChanged value)?  onApplicationPathChanged,TResult Function( _OnKeyRecorded value)?  onKeyRecorded,TResult Function( _OnSave value)?  onSave,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _OnSetup value)?  onSetup,TResult Function( _OnNameChanged value)?  onNameChanged,TResult Function( _OnKeyRecorded value)?  onKeyRecorded,TResult Function( _OnSave value)?  onSave,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case _OnSetup() when onSetup != null:
 return onSetup(_that);case _OnNameChanged() when onNameChanged != null:
-return onNameChanged(_that);case _OnApplicationPathChanged() when onApplicationPathChanged != null:
-return onApplicationPathChanged(_that);case _OnKeyRecorded() when onKeyRecorded != null:
+return onNameChanged(_that);case _OnKeyRecorded() when onKeyRecorded != null:
 return onKeyRecorded(_that);case _OnSave() when onSave != null:
 return onSave(_that);case _:
   return orElse();
@@ -287,13 +286,12 @@ return onSave(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _OnSetup value)  onSetup,required TResult Function( _OnNameChanged value)  onNameChanged,required TResult Function( _OnApplicationPathChanged value)  onApplicationPathChanged,required TResult Function( _OnKeyRecorded value)  onKeyRecorded,required TResult Function( _OnSave value)  onSave,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _OnSetup value)  onSetup,required TResult Function( _OnNameChanged value)  onNameChanged,required TResult Function( _OnKeyRecorded value)  onKeyRecorded,required TResult Function( _OnSave value)  onSave,}){
 final _that = this;
 switch (_that) {
 case _OnSetup():
 return onSetup(_that);case _OnNameChanged():
-return onNameChanged(_that);case _OnApplicationPathChanged():
-return onApplicationPathChanged(_that);case _OnKeyRecorded():
+return onNameChanged(_that);case _OnKeyRecorded():
 return onKeyRecorded(_that);case _OnSave():
 return onSave(_that);}
 }
@@ -309,13 +307,12 @@ return onSave(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _OnSetup value)?  onSetup,TResult? Function( _OnNameChanged value)?  onNameChanged,TResult? Function( _OnApplicationPathChanged value)?  onApplicationPathChanged,TResult? Function( _OnKeyRecorded value)?  onKeyRecorded,TResult? Function( _OnSave value)?  onSave,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _OnSetup value)?  onSetup,TResult? Function( _OnNameChanged value)?  onNameChanged,TResult? Function( _OnKeyRecorded value)?  onKeyRecorded,TResult? Function( _OnSave value)?  onSave,}){
 final _that = this;
 switch (_that) {
 case _OnSetup() when onSetup != null:
 return onSetup(_that);case _OnNameChanged() when onNameChanged != null:
-return onNameChanged(_that);case _OnApplicationPathChanged() when onApplicationPathChanged != null:
-return onApplicationPathChanged(_that);case _OnKeyRecorded() when onKeyRecorded != null:
+return onNameChanged(_that);case _OnKeyRecorded() when onKeyRecorded != null:
 return onKeyRecorded(_that);case _OnSave() when onSave != null:
 return onSave(_that);case _:
   return null;
@@ -334,12 +331,11 @@ return onSave(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  onSetup,TResult Function( String name)?  onNameChanged,TResult Function( String applicationPath)?  onApplicationPathChanged,TResult Function( ShortcutKey key)?  onKeyRecorded,TResult Function()?  onSave,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  onSetup,TResult Function( String name)?  onNameChanged,TResult Function( ShortcutKey key)?  onKeyRecorded,TResult Function()?  onSave,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _OnSetup() when onSetup != null:
 return onSetup();case _OnNameChanged() when onNameChanged != null:
-return onNameChanged(_that.name);case _OnApplicationPathChanged() when onApplicationPathChanged != null:
-return onApplicationPathChanged(_that.applicationPath);case _OnKeyRecorded() when onKeyRecorded != null:
+return onNameChanged(_that.name);case _OnKeyRecorded() when onKeyRecorded != null:
 return onKeyRecorded(_that.key);case _OnSave() when onSave != null:
 return onSave();case _:
   return orElse();
@@ -359,12 +355,11 @@ return onSave();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  onSetup,required TResult Function( String name)  onNameChanged,required TResult Function( String applicationPath)  onApplicationPathChanged,required TResult Function( ShortcutKey key)  onKeyRecorded,required TResult Function()  onSave,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  onSetup,required TResult Function( String name)  onNameChanged,required TResult Function( ShortcutKey key)  onKeyRecorded,required TResult Function()  onSave,}) {final _that = this;
 switch (_that) {
 case _OnSetup():
 return onSetup();case _OnNameChanged():
-return onNameChanged(_that.name);case _OnApplicationPathChanged():
-return onApplicationPathChanged(_that.applicationPath);case _OnKeyRecorded():
+return onNameChanged(_that.name);case _OnKeyRecorded():
 return onKeyRecorded(_that.key);case _OnSave():
 return onSave();}
 }
@@ -380,12 +375,11 @@ return onSave();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  onSetup,TResult? Function( String name)?  onNameChanged,TResult? Function( String applicationPath)?  onApplicationPathChanged,TResult? Function( ShortcutKey key)?  onKeyRecorded,TResult? Function()?  onSave,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  onSetup,TResult? Function( String name)?  onNameChanged,TResult? Function( ShortcutKey key)?  onKeyRecorded,TResult? Function()?  onSave,}) {final _that = this;
 switch (_that) {
 case _OnSetup() when onSetup != null:
 return onSetup();case _OnNameChanged() when onNameChanged != null:
-return onNameChanged(_that.name);case _OnApplicationPathChanged() when onApplicationPathChanged != null:
-return onApplicationPathChanged(_that.applicationPath);case _OnKeyRecorded() when onKeyRecorded != null:
+return onNameChanged(_that.name);case _OnKeyRecorded() when onKeyRecorded != null:
 return onKeyRecorded(_that.key);case _OnSave() when onSave != null:
 return onSave();case _:
   return null;
@@ -488,74 +482,6 @@ class __$OnNameChangedCopyWithImpl<$Res>
 @pragma('vm:prefer-inline') $Res call({Object? name = null,}) {
   return _then(_OnNameChanged(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as String,
-  ));
-}
-
-
-}
-
-/// @nodoc
-
-
-class _OnApplicationPathChanged implements AddShortcutEvent {
-  const _OnApplicationPathChanged(this.applicationPath);
-  
-
- final  String applicationPath;
-
-/// Create a copy of AddShortcutEvent
-/// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-_$OnApplicationPathChangedCopyWith<_OnApplicationPathChanged> get copyWith => __$OnApplicationPathChangedCopyWithImpl<_OnApplicationPathChanged>(this, _$identity);
-
-
-
-@override
-bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OnApplicationPathChanged&&(identical(other.applicationPath, applicationPath) || other.applicationPath == applicationPath));
-}
-
-
-@override
-int get hashCode {
-    return Object.hash(runtimeType,applicationPath);
-}
-
-@override
-String toString() {
-    return 'AddShortcutEvent.onApplicationPathChanged(applicationPath: $applicationPath)';
-}
-
-
-}
-
-/// @nodoc
-abstract mixin class _$OnApplicationPathChangedCopyWith<$Res> implements $AddShortcutEventCopyWith<$Res> {
-  factory _$OnApplicationPathChangedCopyWith(_OnApplicationPathChanged value, $Res Function(_OnApplicationPathChanged) _then) = __$OnApplicationPathChangedCopyWithImpl;
-@useResult
-$Res call({
- String applicationPath
-});
-
-
-
-
-}
-/// @nodoc
-class __$OnApplicationPathChangedCopyWithImpl<$Res>
-    implements _$OnApplicationPathChangedCopyWith<$Res> {
-  __$OnApplicationPathChangedCopyWithImpl(this._self, this._then);
-
-  final _OnApplicationPathChanged _self;
-  final $Res Function(_OnApplicationPathChanged) _then;
-
-/// Create a copy of AddShortcutEvent
-/// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? applicationPath = null,}) {
-  return _then(_OnApplicationPathChanged(
-null == applicationPath ? _self.applicationPath : applicationPath // ignore: cast_nullable_to_non_nullable
 as String,
   ));
 }

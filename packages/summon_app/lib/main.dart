@@ -6,6 +6,8 @@ import 'src/feat_app_icon/data/datasources/platform_app_icon_datasource.dart';
 import 'src/feat_app_icon/data/repositories/app_icon_repository_impl.dart';
 import 'src/feat_app_icon/domain/repositories/app_icon_repository.dart';
 import 'src/feat_add_shortcut/presentation/add_shortcut_screen.dart';
+import 'src/feat_app_library/domain/models/installed_app.dart';
+import 'src/feat_app_library/presentation/app_library_screen.dart';
 import 'src/feat_dashboard/presentation/dashboard_screen.dart';
 import 'src/feat_shortcut_sync/data/datasources/local_shortcut_sync_datasource.dart';
 import 'src/feat_shortcut_sync/data/datasources/platform_shortcut_sync_datasource.dart';
@@ -57,11 +59,25 @@ class const _SummonApp() extends StatelessWidget {
             );
           }
 
-          if (settings.name == SummonRoutes.addShortcut.path) {
+          if (settings.name == SummonRoutes.appLibrary.path) {
             return MaterialPageRoute(
               settings: settings,
               builder: (context) {
-                return const AddShortcutScreen();
+                return const AppLibraryScreen();
+              },
+            );
+          }
+
+          if (settings.name == SummonRoutes.recordShortcut.path) {
+            final app = settings.arguments! as InstalledApp;
+
+            return MaterialPageRoute(
+              settings: settings,
+              builder: (context) {
+                return AddShortcutScreen(
+                  applicationName: app.name,
+                  applicationPath: app.path,
+                );
               },
             );
           }

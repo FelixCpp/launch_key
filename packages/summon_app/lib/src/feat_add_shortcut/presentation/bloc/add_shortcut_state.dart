@@ -7,10 +7,13 @@ class const AddShortcutState({
   required final ShortcutKey? key,
   required final bool isSaving,
 }) with _$AddShortcutState {
-  factory initial() {
-    return const .new(
-      name: '',
-      applicationPath: '',
+  factory initial({
+    required String name,
+    required String applicationPath,
+  }) {
+    return .new(
+      name: name,
+      applicationPath: applicationPath,
       key: null,
       isSaving: false,
     );

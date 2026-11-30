@@ -47,7 +47,7 @@ class const _Content({
       floatingActionButton: FloatingActionButton(
         onPressed: () {
           unawaited(
-            Navigator.of(context).pushNamed(SummonRoutes.addShortcut.path),
+            Navigator.of(context).pushNamed(SummonRoutes.appLibrary.path),
           );
         },
         child: Icon(CupertinoIcons.add),

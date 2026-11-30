@@ -5,13 +5,17 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../domain_models/shortcut_key.dart';
-import '../../feat_app_library/presentation/app_library_grid.dart';
+import '../../feat_app_icon/presentation/app_icon.dart';
 import '../data/datasources/local_add_shortcut_datasource.dart';
 import '../data/repositories/add_shortcut_repository_impl.dart';
 import '../domain/repositories/add_shortcut_repository.dart';
 import 'bloc/add_shortcut_bloc.dart';
 
-class const AddShortcutScreen({super.key}) extends StatelessWidget {
+class const AddShortcutScreen({
+  super.key,
+  required final String applicationName,
+  required final String applicationPath,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return RepositoryProvider<AddShortcutRepository>(
@@ -27,13 +31,17 @@ class const AddShortcutScreen({super.key}) extends StatelessWidget {
           return AddShortcutBloc(
             RepositoryProvider.of(context),
             RepositoryProvider.of(context),
+            applicationName: applicationName,
+            applicationPath: applicationPath,
           )..add(const .onSetup());
         },
         child: BlocPresentationListener<AddShortcutBloc, AddShortcutUiEvent>(
           listener: (context, event) {
             event.when(
               onNavigateBack: () {
-                Navigator.of(context).pop();
+                // The shortcut is stored, so leave the whole
+                // library → recorder flow and return to the dashboard.
+                Navigator.of(context).popUntil((route) => route.isFirst);
               },
             );
           },
@@ -59,20 +67,6 @@ class _ContentState extends State<_Content> {
   late final _nameController = TextEditingController(text: widget.state.name);
 
   @override
-  void didUpdateWidget(covariant _Content oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    // Only sync when the name was changed from outside (e.g. tapping an app),
-    // otherwise typing would reset the cursor on every keystroke.
-    final name = widget.state.name;
-    if (name != _nameController.text) {
-      _nameController.value = TextEditingValue(
-        text: name,
-        selection: .collapsed(offset: name.length),
-      );
-    }
-  }
-
-  @override
   void dispose() {
     _nameController.dispose();
     super.dispose();
@@ -88,17 +82,7 @@ class _ContentState extends State<_Content> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          SizedBox(
-            height: 320,
-            child: AppLibraryGrid(
-              selectedPath: state.applicationPath,
-              onAppTapped: (app) {
-                BlocProvider.of<AddShortcutBloc>(context)
-                  ..add(.onNameChanged(name: app.name))
-                  ..add(.onApplicationPathChanged(app.path));
-              },
-            ),
-          ),
+          _SelectedApp(applicationPath: state.applicationPath),
           const SizedBox(height: 16),
           TextField(
             controller: _nameController,
@@ -108,18 +92,6 @@ class _ContentState extends State<_Content> {
                   .add(.onNameChanged(name: name));
             },
           ),
-          // const SizedBox(height: 16),
-          // TextField(
-          //   decoration: const InputDecoration(
-          //     labelText: 'Application path',
-          //     hintText: '/Applications/Safari.app',
-          //   ),
-          //   onChanged: (applicationPath) {
-          //     BlocProvider.of<AddShortcutBloc>(context).add(
-          //       .onApplicationPathChanged(applicationPath: applicationPath),
-          //     );
-          //   },
-          // ),
           const SizedBox(height: 16),
           _KeyRecorder(
             shortcutKey: state.key,
@@ -139,6 +111,20 @@ class _ContentState extends State<_Content> {
             child: const Text('Save'),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class const _SelectedApp({
+  required final String applicationPath,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Card.filled(
+      child: ListTile(
+        leading: AppIcon(path: applicationPath, size: 40),
+        title: Text(applicationPath, maxLines: 1, overflow: .ellipsis),
       ),
     );
   }

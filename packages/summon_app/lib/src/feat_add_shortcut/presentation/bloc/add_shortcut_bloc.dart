@@ -14,20 +14,22 @@ part 'add_shortcut_event.dart';
 
 class AddShortcutBloc(
   final AddShortcutRepository repository,
-  final ShortcutSyncRepository syncRepository,
-) extends Bloc<AddShortcutEvent, AddShortcutState>
+  final ShortcutSyncRepository syncRepository, {
+  required final String applicationName,
+  required final String applicationPath,
+}) extends Bloc<AddShortcutEvent, AddShortcutState>
     with BlocPresentationMixin<AddShortcutState, AddShortcutUiEvent> {
   final addShortcut = AddShortcutInteractor(repository);
 
-  this : super(.initial()) {
+  this
+    : super(
+        .initial(name: applicationName, applicationPath: applicationPath),
+      ) {
     on<_OnSetup>((event, emit) {
       return syncRepository.startRecording();
     });
     on<_OnNameChanged>((event, emit) {
       emit(state.copyWith(name: event.name));
-    });
-    on<_OnApplicationPathChanged>((event, emit) {
-      emit(state.copyWith(applicationPath: event.applicationPath));
     });
     on<_OnKeyRecorded>((event, emit) {
       emit(state.copyWith(key: event.key));

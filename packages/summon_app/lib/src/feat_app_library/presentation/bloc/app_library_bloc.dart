@@ -16,5 +16,17 @@ class AppLibraryBloc(final AppLibraryRepository repository)
       final installedApps = await repository.fetchInstalledApps();
       emit(state.copyWith(installedApps: installedApps));
     }, transformer: droppable());
+
+    on<_OnAppClicked>((event, emit) {
+      emit(state.copyWith(selectedAppPath: event.app.path));
+    }, transformer: restartable());
+
+    on<_OnFilterChanged>((event, emit) {
+      emit(state.copyWith(filterText: event.filter));
+    }, transformer: sequential());
+
+    on<_OnPickFromFiles>((event, emit) {
+      // TODO
+    }, transformer: droppable());
   }
 }
