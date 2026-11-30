@@ -25,7 +25,5 @@ class InstalledAppDto {
 abstract class InstalledAppsHostApi {
   @async
   List<InstalledAppDto> getInstalledApps();
-
-  @async
-  Uint8List? getAppIcon(String appPath, int size);
 }
+

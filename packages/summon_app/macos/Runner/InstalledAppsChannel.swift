@@ -1,11 +1,11 @@
-import AppKit
+import Foundation
 import FlutterMacOS
 
 /// Verbindet die von Pigeon generierte Schnittstelle (`InstalledAppsApi.g.swift`, Quelle:
-/// `pigeons/installed_apps_api.dart`) mit dem Dateisystem bzw. `NSWorkspace`.
+/// `pigeons/installed_apps_api.dart`) mit dem Dateisystem.
 ///
-/// Die Methoden sind `async` und nicht an den MainActor gebunden, laufen also auf dem
-/// globalen Executor – Dateisystem-Scan und Icon-Rendering blockieren den Main Thread nicht.
+/// Die Methode ist `async` und nicht an den MainActor gebunden, läuft also auf dem
+/// globalen Executor – der Dateisystem-Scan blockiert den Main Thread nicht.
 final class InstalledAppsChannel: InstalledAppsHostApi {
   init(binaryMessenger: FlutterBinaryMessenger) {
     InstalledAppsHostApiSetup.setUp(binaryMessenger: binaryMessenger, api: self)
@@ -46,31 +46,6 @@ final class InstalledAppsChannel: InstalledAppsHostApi {
     }
 
     return apps.sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
-  }
-
-  func getAppIcon(appPath: String, size: Int64) async throws -> FlutterStandardTypedData? {
-    guard size > 0, FileManager.default.fileExists(atPath: appPath) else { return nil }
-    let pixels = Int(size)
-    let icon = NSWorkspace.shared.icon(forFile: appPath)
-
-    guard
-      let context = CGContext(
-        data: nil, width: pixels, height: pixels, bitsPerComponent: 8, bytesPerRow: 0,
-        space: CGColorSpace(name: CGColorSpace.sRGB)!,
-        bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)
-    else { return nil }
-
-    // NSGraphicsContext ist thread-lokal, daher ist das Zeichnen hier abseits des Main Threads ok.
-    NSGraphicsContext.saveGraphicsState()
-    NSGraphicsContext.current = NSGraphicsContext(cgContext: context, flipped: false)
-    icon.draw(in: NSRect(x: 0, y: 0, width: pixels, height: pixels))
-    NSGraphicsContext.restoreGraphicsState()
-
-    guard let cgImage = context.makeImage(),
-      let png = NSBitmapImageRep(cgImage: cgImage).representation(using: .png, properties: [:])
-    else { return nil }
-
-    return FlutterStandardTypedData(bytes: png)
   }
 
   // MARK: - Helpers

@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../domain_models/shortcut.dart';
+import '../../feat_app_icon/presentation/app_icon.dart';
 import '../../navigation/summon_routes.dart';
 import '../data/datasources/local_dashboard_datasource.dart';
 import '../data/repositories/dashboard_repository_impl.dart';
@@ -75,7 +76,7 @@ class const _ShortcutRow({
         }
       },
       child: ListTile(
-        leading: Icon(CupertinoIcons.app),
+        leading: AppIcon(path: shortcut.applicationPath),
         title: Text(shortcut.name),
         subtitle: Text(shortcut.applicationPath),
         trailing: Switch(

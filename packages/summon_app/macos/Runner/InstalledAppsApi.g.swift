@@ -251,7 +251,6 @@ class InstalledAppsApiPigeonCodec: FlutterStandardMessageCodec, @unchecked Senda
 /// Generated protocol from Pigeon that represents a handler of messages from Flutter.
 protocol InstalledAppsHostApi {
   func getInstalledApps() async throws -> [InstalledAppDto]
-  func getAppIcon(appPath: String, size: Int64) async throws -> FlutterStandardTypedData?
 }
 
 /// Generated setup class from Pigeon to handle messages through the `binaryMessenger`.
@@ -274,24 +273,6 @@ class InstalledAppsHostApiSetup {
       }
     } else {
       getInstalledAppsChannel.setMessageHandler(nil)
-    }
-    let getAppIconChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.summon.InstalledAppsHostApi.getAppIcon\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
-    if let api = api {
-      getAppIconChannel.setMessageHandler { message, reply in
-        let args = message as! [Any?]
-        let appPathArg = args[0] as! String
-        let sizeArg = args[1] as! Int64
-        Task { @MainActor in
-          do {
-            let result = try await api.getAppIcon(appPath: appPathArg, size: sizeArg)
-            reply(wrapResult(result))
-          } catch {
-            reply(wrapError(error))
-          }
-        }
-      }
-    } else {
-      getAppIconChannel.setMessageHandler(nil)
     }
   }
 }

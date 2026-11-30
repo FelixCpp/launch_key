@@ -1,11 +1,11 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../feat_app_icon/presentation/app_icon.dart';
 import '../data/repositories/app_library_repository_impl.dart';
 import '../domain/models/installed_app.dart';
 import '../domain/repositories/app_library_repository.dart';
 import 'bloc/app_library_bloc.dart';
-import 'widgets/app_icon_image.dart';
 
 class const AppLibraryGrid({
   super.key,
@@ -72,9 +72,7 @@ class const _AppTile({
 
   @override
   Widget build(BuildContext context) {
-    final repository = RepositoryProvider.of<AppLibraryRepository>(context);
     final colorScheme = ColorScheme.of(context);
-    final sizePx = (_iconSize * MediaQuery.devicePixelRatioOf(context)).round();
 
     return Card.filled(
       clipBehavior: .antiAlias,
@@ -93,19 +91,7 @@ class const _AppTile({
             mainAxisAlignment: .spaceBetween,
             children: [
               const SizedBox.shrink(),
-              Image(
-                image: AppIconImage(
-                  path: app.path,
-                  sizePx: sizePx,
-                  loader: repository.fetchAppIcon,
-                ),
-                width: _iconSize,
-                height: _iconSize,
-                gaplessPlayback: true,
-                errorBuilder: (_, _, _) {
-                  return const Icon(Icons.apps, size: _iconSize);
-                },
-              ),
+              AppIcon(path: app.path, size: _iconSize),
               Flexible(
                 child: Text(
                   app.name,
