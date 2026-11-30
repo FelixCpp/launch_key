@@ -1,7 +1,7 @@
-part of 'add_shortcut_bloc.dart';
+part of 'record_shortcut_bloc.dart';
 
 @freezed
-sealed class AddShortcutEvent with _$AddShortcutEvent {
+sealed class RecordShortcutEvent with _$RecordShortcutEvent {
   const factory onSetup() = _OnSetup;
   const factory onNameChanged({
     required String name,
@@ -13,6 +13,6 @@ sealed class AddShortcutEvent with _$AddShortcutEvent {
 }
 
 @freezed
-sealed class AddShortcutUiEvent with _$AddShortcutUiEvent {
+sealed class RecordShortcutUiEvent with _$RecordShortcutUiEvent {
   const factory onNavigateBack() = _OnNavigateBack;
 }

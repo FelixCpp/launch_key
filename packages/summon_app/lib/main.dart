@@ -5,7 +5,7 @@ import 'src/data_database/summon_database.dart';
 import 'src/feat_app_icon/data/datasources/platform_app_icon_datasource.dart';
 import 'src/feat_app_icon/data/repositories/app_icon_repository_impl.dart';
 import 'src/feat_app_icon/domain/repositories/app_icon_repository.dart';
-import 'src/feat_add_shortcut/presentation/add_shortcut_screen.dart';
+import 'src/feat_record_shortcut/presentation/record_shortcut_screen.dart';
 import 'src/feat_app_library/domain/models/installed_app.dart';
 import 'src/feat_app_library/presentation/app_library_screen.dart';
 import 'src/feat_dashboard/presentation/dashboard_screen.dart';
@@ -74,7 +74,7 @@ class const _SummonApp() extends StatelessWidget {
             return MaterialPageRoute(
               settings: settings,
               builder: (context) {
-                return AddShortcutScreen(
+                return RecordShortcutScreen(
                   applicationName: app.name,
                   applicationPath: app.path,
                 );

@@ -3,12 +3,12 @@ import 'package:drift/drift.dart';
 import '../../../data_database/summon_database.dart';
 import '../../../data_entities/shortcut_table.dart';
 
-part 'local_add_shortcut_datasource.g.dart';
+part 'local_record_shortcut_datasource.g.dart';
 
 @DriftAccessor(tables: [ShortcutTable])
-class LocalAddShortcutDatasource(super.attachedDatabase)
+class LocalRecordShortcutDatasource(super.attachedDatabase)
     extends DatabaseAccessor<SummonDatabase>
-    with _$LocalAddShortcutDatasourceMixin {
+    with _$LocalRecordShortcutDatasourceMixin {
   Future<int> insertShortcut(ShortcutTableCompanion shortcut) {
     return into(shortcutTable).insert(shortcut);
   }

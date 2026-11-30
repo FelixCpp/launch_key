@@ -6,36 +6,36 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../domain_models/shortcut_key.dart';
 import '../../feat_app_icon/presentation/app_icon.dart';
-import '../data/datasources/local_add_shortcut_datasource.dart';
-import '../data/repositories/add_shortcut_repository_impl.dart';
-import '../domain/repositories/add_shortcut_repository.dart';
-import 'bloc/add_shortcut_bloc.dart';
+import '../data/datasources/local_record_shortcut_datasource.dart';
+import '../data/repositories/record_shortcut_repository_impl.dart';
+import '../domain/repositories/record_shortcut_repository.dart';
+import 'bloc/record_shortcut_bloc.dart';
 
-class const AddShortcutScreen({
+class const RecordShortcutScreen({
   super.key,
   required final String applicationName,
   required final String applicationPath,
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return RepositoryProvider<AddShortcutRepository>(
+    return RepositoryProvider<RecordShortcutRepository>(
       create: (context) {
-        return AddShortcutRepositoryImpl(
-          LocalAddShortcutDatasource(
+        return RecordShortcutRepositoryImpl(
+          LocalRecordShortcutDatasource(
             RepositoryProvider.of(context),
           ),
         );
       },
       child: BlocProvider(
         create: (context) {
-          return AddShortcutBloc(
+          return RecordShortcutBloc(
             RepositoryProvider.of(context),
             RepositoryProvider.of(context),
             applicationName: applicationName,
             applicationPath: applicationPath,
           )..add(const .onSetup());
         },
-        child: BlocPresentationListener<AddShortcutBloc, AddShortcutUiEvent>(
+        child: BlocPresentationListener<RecordShortcutBloc, RecordShortcutUiEvent>(
           listener: (context, event) {
             event.when(
               onNavigateBack: () {
@@ -45,7 +45,7 @@ class const AddShortcutScreen({
               },
             );
           },
-          child: BlocBuilder<AddShortcutBloc, AddShortcutState>(
+          child: BlocBuilder<RecordShortcutBloc, RecordShortcutState>(
             builder: (context, state) {
               return _Content(state: state);
             },
@@ -57,7 +57,7 @@ class const AddShortcutScreen({
 }
 
 class const _Content({
-  required final AddShortcutState state,
+  required final RecordShortcutState state,
 }) extends StatefulWidget {
   @override
   State<_Content> createState() => _ContentState();
@@ -77,7 +77,7 @@ class _ContentState extends State<_Content> {
     final state = widget.state;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Add Shortcut'),
+        title: const Text('Shortcut settings'),
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
@@ -88,7 +88,7 @@ class _ContentState extends State<_Content> {
             controller: _nameController,
             decoration: const InputDecoration(labelText: 'Name'),
             onChanged: (name) {
-              BlocProvider.of<AddShortcutBloc>(context)
+              BlocProvider.of<RecordShortcutBloc>(context)
                   .add(.onNameChanged(name: name));
             },
           ),
@@ -96,7 +96,7 @@ class _ContentState extends State<_Content> {
           _KeyRecorder(
             shortcutKey: state.key,
             onRecorded: (key) {
-              BlocProvider.of<AddShortcutBloc>(context)
+              BlocProvider.of<RecordShortcutBloc>(context)
                   .add(.onKeyRecorded(key));
             },
           ),
@@ -104,7 +104,7 @@ class _ContentState extends State<_Content> {
           FilledButton(
             onPressed: state.canSave
                 ? () {
-                    BlocProvider.of<AddShortcutBloc>(context)
+                    BlocProvider.of<RecordShortcutBloc>(context)
                         .add(const .onSave());
                   }
                 : null,

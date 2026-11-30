@@ -5,20 +5,20 @@ import 'package:use_in_case/use_in_case.dart';
 
 import '../../../domain_models/shortcut_key.dart';
 import '../../../feat_shortcut_sync/domain/repositories/shortcut_sync_repository.dart';
-import '../../domain/repositories/add_shortcut_repository.dart';
+import '../../domain/repositories/record_shortcut_repository.dart';
 import '../../domain/usecases/add_shortcut_interactor.dart';
 
-part 'add_shortcut_bloc.freezed.dart';
-part 'add_shortcut_state.dart';
-part 'add_shortcut_event.dart';
+part 'record_shortcut_bloc.freezed.dart';
+part 'record_shortcut_state.dart';
+part 'record_shortcut_event.dart';
 
-class AddShortcutBloc(
-  final AddShortcutRepository repository,
+class RecordShortcutBloc(
+  final RecordShortcutRepository repository,
   final ShortcutSyncRepository syncRepository, {
   required final String applicationName,
   required final String applicationPath,
-}) extends Bloc<AddShortcutEvent, AddShortcutState>
-    with BlocPresentationMixin<AddShortcutState, AddShortcutUiEvent> {
+}) extends Bloc<RecordShortcutEvent, RecordShortcutState>
+    with BlocPresentationMixin<RecordShortcutState, RecordShortcutUiEvent> {
   final addShortcut = AddShortcutInteractor(repository);
 
   this

@@ -1,12 +1,12 @@
-part of 'add_shortcut_bloc.dart';
+part of 'record_shortcut_bloc.dart';
 
 @freezed
-class const AddShortcutState({
+class const RecordShortcutState({
   required final String name,
   required final String applicationPath,
   required final ShortcutKey? key,
   required final bool isSaving,
-}) with _$AddShortcutState {
+}) with _$RecordShortcutState {
   factory initial({
     required String name,
     required String applicationPath,

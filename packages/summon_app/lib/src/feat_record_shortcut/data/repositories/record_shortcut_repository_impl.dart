@@ -1,10 +1,10 @@
 import '../../../domain_models/shortcut_key.dart';
-import '../../domain/repositories/add_shortcut_repository.dart';
-import '../datasources/local_add_shortcut_datasource.dart';
+import '../../domain/repositories/record_shortcut_repository.dart';
+import '../datasources/local_record_shortcut_datasource.dart';
 
-final class const AddShortcutRepositoryImpl(
-  final LocalAddShortcutDatasource localDatasource,
-) implements AddShortcutRepository {
+final class const RecordShortcutRepositoryImpl(
+  final LocalRecordShortcutDatasource localDatasource,
+) implements RecordShortcutRepository {
   @override
   Future<void> addShortcut({
     required String name,

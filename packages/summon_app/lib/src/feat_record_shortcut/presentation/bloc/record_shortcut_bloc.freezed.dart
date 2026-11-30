@@ -3,7 +3,7 @@
 // ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
-part of 'add_shortcut_bloc.dart';
+part of 'record_shortcut_bloc.dart';
 
 // **************************************************************************
 // FreezedGenerator
@@ -13,42 +13,42 @@ part of 'add_shortcut_bloc.dart';
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
-mixin _$AddShortcutState {
+mixin _$RecordShortcutState {
 
 
-/// Create a copy of AddShortcutState
+/// Create a copy of RecordShortcutState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-$AddShortcutStateCopyWith<AddShortcutState> get copyWith => _$AddShortcutStateCopyWithImpl<AddShortcutState>(this as AddShortcutState, _$identity);
+$RecordShortcutStateCopyWith<RecordShortcutState> get copyWith => _$RecordShortcutStateCopyWithImpl<RecordShortcutState>(this as RecordShortcutState, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-  final _this = this as AddShortcutState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AddShortcutState&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.applicationPath, _this.applicationPath) || other.applicationPath == _this.applicationPath)&&(identical(other.key, _this.key) || other.key == _this.key)&&(identical(other.isSaving, _this.isSaving) || other.isSaving == _this.isSaving));
+  final _this = this as RecordShortcutState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is RecordShortcutState&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.applicationPath, _this.applicationPath) || other.applicationPath == _this.applicationPath)&&(identical(other.key, _this.key) || other.key == _this.key)&&(identical(other.isSaving, _this.isSaving) || other.isSaving == _this.isSaving));
 }
 
 
 @override
 int get hashCode {
-  final _this = this as AddShortcutState;
+  final _this = this as RecordShortcutState;
   return Object.hash(runtimeType,_this.name,_this.applicationPath,_this.key,_this.isSaving);
 }
 
 @override
 String toString() {
-  final _this = this as AddShortcutState;
-  return 'AddShortcutState(name: ${_this.name}, applicationPath: ${_this.applicationPath}, key: ${_this.key}, isSaving: ${_this.isSaving})';
+  final _this = this as RecordShortcutState;
+  return 'RecordShortcutState(name: ${_this.name}, applicationPath: ${_this.applicationPath}, key: ${_this.key}, isSaving: ${_this.isSaving})';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class $AddShortcutStateCopyWith<$Res>  {
-  factory $AddShortcutStateCopyWith(AddShortcutState value, $Res Function(AddShortcutState) _then) = _$AddShortcutStateCopyWithImpl;
+abstract mixin class $RecordShortcutStateCopyWith<$Res>  {
+  factory $RecordShortcutStateCopyWith(RecordShortcutState value, $Res Function(RecordShortcutState) _then) = _$RecordShortcutStateCopyWithImpl;
 @useResult
 $Res call({
  String name, String applicationPath, ShortcutKey? key, bool isSaving
@@ -59,17 +59,17 @@ $ShortcutKeyCopyWith<$Res>? get key;
 
 }
 /// @nodoc
-class _$AddShortcutStateCopyWithImpl<$Res>
-    implements $AddShortcutStateCopyWith<$Res> {
-  _$AddShortcutStateCopyWithImpl(this._self, this._then);
+class _$RecordShortcutStateCopyWithImpl<$Res>
+    implements $RecordShortcutStateCopyWith<$Res> {
+  _$RecordShortcutStateCopyWithImpl(this._self, this._then);
 
-  final AddShortcutState _self;
-  final $Res Function(AddShortcutState) _then;
+  final RecordShortcutState _self;
+  final $Res Function(RecordShortcutState) _then;
 
-/// Create a copy of AddShortcutState
+/// Create a copy of RecordShortcutState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? applicationPath = null,Object? key = freezed,Object? isSaving = null,}) {
-  return _then(AddShortcutState(
+  return _then(RecordShortcutState(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,applicationPath: null == applicationPath ? _self.applicationPath : applicationPath // ignore: cast_nullable_to_non_nullable
 as String,key: freezed == key ? _self.key : key // ignore: cast_nullable_to_non_nullable
@@ -77,7 +77,7 @@ as ShortcutKey?,isSaving: null == isSaving ? _self.isSaving : isSaving // ignore
 as bool,
   ));
 }
-/// Create a copy of AddShortcutState
+/// Create a copy of RecordShortcutState
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
@@ -93,8 +93,8 @@ $ShortcutKeyCopyWith<$Res>? get key {
 }
 
 
-/// Adds pattern-matching-related methods to [AddShortcutState].
-extension AddShortcutStatePatterns on AddShortcutState {
+/// Adds pattern-matching-related methods to [RecordShortcutState].
+extension RecordShortcutStatePatterns on RecordShortcutState {
 /// A variant of `map` that fallback to returning `orElse`.
 ///
 /// It is equivalent to doing:
@@ -218,7 +218,7 @@ case _:
 }
 
 /// @nodoc
-mixin _$AddShortcutEvent {
+mixin _$RecordShortcutEvent {
 
 
 
@@ -226,7 +226,7 @@ mixin _$AddShortcutEvent {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is AddShortcutEvent);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is RecordShortcutEvent);
 }
 
 
@@ -235,20 +235,20 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-    return 'AddShortcutEvent()';
+    return 'RecordShortcutEvent()';
 }
 
 
 }
 
 /// @nodoc
-class $AddShortcutEventCopyWith<$Res>  {
-$AddShortcutEventCopyWith(AddShortcutEvent _, $Res Function(AddShortcutEvent) __);
+class $RecordShortcutEventCopyWith<$Res>  {
+$RecordShortcutEventCopyWith(RecordShortcutEvent _, $Res Function(RecordShortcutEvent) __);
 }
 
 
-/// Adds pattern-matching-related methods to [AddShortcutEvent].
-extension AddShortcutEventPatterns on AddShortcutEvent {
+/// Adds pattern-matching-related methods to [RecordShortcutEvent].
+extension RecordShortcutEventPatterns on RecordShortcutEvent {
 /// A variant of `map` that fallback to returning `orElse`.
 ///
 /// It is equivalent to doing:
@@ -392,7 +392,7 @@ return onSave();case _:
 /// @nodoc
 
 
-class _OnSetup implements AddShortcutEvent {
+class _OnSetup implements RecordShortcutEvent {
   const _OnSetup();
   
 
@@ -412,7 +412,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-    return 'AddShortcutEvent.onSetup()';
+    return 'RecordShortcutEvent.onSetup()';
 }
 
 
@@ -424,13 +424,13 @@ String toString() {
 /// @nodoc
 
 
-class _OnNameChanged implements AddShortcutEvent {
+class _OnNameChanged implements RecordShortcutEvent {
   const _OnNameChanged({required this.name});
   
 
  final  String name;
 
-/// Create a copy of AddShortcutEvent
+/// Create a copy of RecordShortcutEvent
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
@@ -451,14 +451,14 @@ int get hashCode {
 
 @override
 String toString() {
-    return 'AddShortcutEvent.onNameChanged(name: $name)';
+    return 'RecordShortcutEvent.onNameChanged(name: $name)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class _$OnNameChangedCopyWith<$Res> implements $AddShortcutEventCopyWith<$Res> {
+abstract mixin class _$OnNameChangedCopyWith<$Res> implements $RecordShortcutEventCopyWith<$Res> {
   factory _$OnNameChangedCopyWith(_OnNameChanged value, $Res Function(_OnNameChanged) _then) = __$OnNameChangedCopyWithImpl;
 @useResult
 $Res call({
@@ -477,7 +477,7 @@ class __$OnNameChangedCopyWithImpl<$Res>
   final _OnNameChanged _self;
   final $Res Function(_OnNameChanged) _then;
 
-/// Create a copy of AddShortcutEvent
+/// Create a copy of RecordShortcutEvent
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') $Res call({Object? name = null,}) {
   return _then(_OnNameChanged(
@@ -492,13 +492,13 @@ as String,
 /// @nodoc
 
 
-class _OnKeyRecorded implements AddShortcutEvent {
+class _OnKeyRecorded implements RecordShortcutEvent {
   const _OnKeyRecorded(this.key);
   
 
  final  ShortcutKey key;
 
-/// Create a copy of AddShortcutEvent
+/// Create a copy of RecordShortcutEvent
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
@@ -519,14 +519,14 @@ int get hashCode {
 
 @override
 String toString() {
-    return 'AddShortcutEvent.onKeyRecorded(key: $key)';
+    return 'RecordShortcutEvent.onKeyRecorded(key: $key)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class _$OnKeyRecordedCopyWith<$Res> implements $AddShortcutEventCopyWith<$Res> {
+abstract mixin class _$OnKeyRecordedCopyWith<$Res> implements $RecordShortcutEventCopyWith<$Res> {
   factory _$OnKeyRecordedCopyWith(_OnKeyRecorded value, $Res Function(_OnKeyRecorded) _then) = __$OnKeyRecordedCopyWithImpl;
 @useResult
 $Res call({
@@ -545,7 +545,7 @@ class __$OnKeyRecordedCopyWithImpl<$Res>
   final _OnKeyRecorded _self;
   final $Res Function(_OnKeyRecorded) _then;
 
-/// Create a copy of AddShortcutEvent
+/// Create a copy of RecordShortcutEvent
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') $Res call({Object? key = null,}) {
   return _then(_OnKeyRecorded(
@@ -554,7 +554,7 @@ as ShortcutKey,
   ));
 }
 
-/// Create a copy of AddShortcutEvent
+/// Create a copy of RecordShortcutEvent
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
@@ -569,7 +569,7 @@ $ShortcutKeyCopyWith<$Res> get key {
 /// @nodoc
 
 
-class _OnSave implements AddShortcutEvent {
+class _OnSave implements RecordShortcutEvent {
   const _OnSave();
   
 
@@ -589,7 +589,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-    return 'AddShortcutEvent.onSave()';
+    return 'RecordShortcutEvent.onSave()';
 }
 
 
@@ -599,7 +599,7 @@ String toString() {
 
 
 /// @nodoc
-mixin _$AddShortcutUiEvent {
+mixin _$RecordShortcutUiEvent {
 
 
 
@@ -607,7 +607,7 @@ mixin _$AddShortcutUiEvent {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is AddShortcutUiEvent);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is RecordShortcutUiEvent);
 }
 
 
@@ -616,20 +616,20 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-    return 'AddShortcutUiEvent()';
+    return 'RecordShortcutUiEvent()';
 }
 
 
 }
 
 /// @nodoc
-class $AddShortcutUiEventCopyWith<$Res>  {
-$AddShortcutUiEventCopyWith(AddShortcutUiEvent _, $Res Function(AddShortcutUiEvent) __);
+class $RecordShortcutUiEventCopyWith<$Res>  {
+$RecordShortcutUiEventCopyWith(RecordShortcutUiEvent _, $Res Function(RecordShortcutUiEvent) __);
 }
 
 
-/// Adds pattern-matching-related methods to [AddShortcutUiEvent].
-extension AddShortcutUiEventPatterns on AddShortcutUiEvent {
+/// Adds pattern-matching-related methods to [RecordShortcutUiEvent].
+extension RecordShortcutUiEventPatterns on RecordShortcutUiEvent {
 /// A variant of `map` that fallback to returning `orElse`.
 ///
 /// It is equivalent to doing:
@@ -755,7 +755,7 @@ return onNavigateBack();case _:
 /// @nodoc
 
 
-class _OnNavigateBack implements AddShortcutUiEvent {
+class _OnNavigateBack implements RecordShortcutUiEvent {
   const _OnNavigateBack();
   
 
@@ -775,7 +775,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-    return 'AddShortcutUiEvent.onNavigateBack()';
+    return 'RecordShortcutUiEvent.onNavigateBack()';
 }
 
 
