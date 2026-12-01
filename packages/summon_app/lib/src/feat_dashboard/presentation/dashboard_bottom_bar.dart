@@ -71,8 +71,6 @@ class const _AddAppButton({
   }
 }
 
-/// Icon-Button der Leiste: neutrale Fläche, damit er neben dem tonalen
-/// Button nicht untergeht, plus Label für Tooltip und Screenreader.
 class const _BarIconButton({
   required final IconData icon,
   required final String tooltip,

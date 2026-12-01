@@ -6,6 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../design/summon_search_field.dart';
+import '../../design/summon_theme.dart';
 import '../../navigation/summon_routes.dart';
 import '../data/repositories/app_library_repository_impl.dart';
 import '../domain/repositories/app_library_repository.dart';
@@ -58,39 +59,41 @@ class const _Content({
     final apps = state.filteredApps;
 
     return Scaffold(
-      appBar: AppBar(),
-      body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        child: Column(
-          crossAxisAlignment: .stretch,
-          children: [
-            Text('App hinzufügen', style: textTheme.headlineSmall),
-            const SizedBox(height: 8),
-            Text(
-              'Wähle eine installierte App, die du per Tastenkürzel öffnen '
-              'willst.',
-              style: textTheme.bodyMedium,
-            ),
-            const SizedBox(height: 16),
-            SummonSearchField(
-              autofocus: true,
-              hintText: 'Programme durchsuchen',
-              onChanged: (filter) {
-                BlocProvider.of<AppLibraryBloc>(context)
-                    .add(.onFilterChanged(filter));
-              },
-            ),
-            const SizedBox(height: 16),
-            Expanded(
-              child: apps.isEmpty
-                  ? const _EmptyPlaceholder()
-                  : AppLibraryList(
-                      apps: apps,
-                      selectedApp: state.selectedApp,
-                    ),
-            ),
-          ],
+      appBar: AppBar(
+        leading: IconButton(
+          style: IconButton.styleFrom(
+            backgroundColor: context.colors.surfaceContainer,
+          ),
+          visualDensity: .compact,
+          tooltip: 'Zurück',
+          onPressed: () {
+            Navigator.of(context).pop();
+          },
+          icon: Icon(CupertinoIcons.left_chevron),
         ),
+        title: Text("App hinzufügen"),
+      ),
+      body: Column(
+        crossAxisAlignment: .stretch,
+        children: [
+          SummonSearchField(
+            autofocus: true,
+            hintText: 'Programme durchsuchen',
+            onChanged: (filter) {
+              BlocProvider.of<AppLibraryBloc>(context)
+                  .add(.onFilterChanged(filter));
+            },
+          ),
+          const SizedBox(height: 16),
+          Expanded(
+            child: apps.isEmpty
+                ? const _EmptyPlaceholder()
+                : AppLibraryList(
+                    apps: apps,
+                    selectedApp: state.selectedApp,
+                  ),
+          ),
+        ],
       ),
       bottomNavigationBar: _Actions(state: state),
     );
