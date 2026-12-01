@@ -10,9 +10,9 @@ import 'package:flutter/services.dart';
 import 'package:meta/meta.dart' show immutable, protected, visibleForTesting;
 
 Object? _extractReplyValueOrThrow(
-  List<Object?>? replyList,
-  String channelName, {
-  required bool isNullValid,
+    List<Object?>? replyList,
+    String channelName, {
+    required bool isNullValid,
 }) {
   if (replyList == null) {
     throw PlatformException(
@@ -34,11 +34,8 @@ Object? _extractReplyValueOrThrow(
   return replyList.firstOrNull;
 }
 
-List<Object?> wrapResponse({
-  Object? result,
-  PlatformException? error,
-  bool empty = false,
-}) {
+
+List<Object?> wrapResponse({Object? result, PlatformException? error, bool empty = false}) {
   if (empty) {
     return <Object?>[];
   }
@@ -47,7 +44,6 @@ List<Object?> wrapResponse({
   }
   return <Object?>[error.code, error.message, error.details];
 }
-
 bool _deepEquals(Object? a, Object? b) {
   if (identical(a, b)) {
     return true;
@@ -60,9 +56,8 @@ bool _deepEquals(Object? a, Object? b) {
   }
   if (a is List && b is List) {
     return a.length == b.length &&
-        a.indexed.every(
-          ((int, dynamic) item) => _deepEquals(item.$2, b[item.$1]),
-        );
+        a.indexed
+            .every(((int, dynamic) item) => _deepEquals(item.$2, b[item.$1]));
   }
   if (a is Map && b is Map) {
     if (a.length != b.length) {
@@ -111,7 +106,12 @@ int _deepHash(Object? value) {
   return value.hashCode;
 }
 
-enum ShortcutSyncErrorType { unknownKey, alreadyTaken, system }
+
+enum ShortcutSyncErrorType {
+  unknownKey,
+  alreadyTaken,
+  system;
+}
 
 class ShortcutDto {
   ShortcutDto({
@@ -151,8 +151,7 @@ class ShortcutDto {
   }
 
   Object encode() {
-    return _toList();
-  }
+    return _toList();  }
 
   static ShortcutDto decode(Object result) {
     result as List<Object?>;
@@ -176,13 +175,7 @@ class ShortcutDto {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(id, other.id) &&
-        _deepEquals(applicationPath, other.applicationPath) &&
-        _deepEquals(letter, other.letter) &&
-        _deepEquals(isCmd, other.isCmd) &&
-        _deepEquals(isShift, other.isShift) &&
-        _deepEquals(isCtrl, other.isCtrl) &&
-        _deepEquals(isOption, other.isOption);
+    return _deepEquals(id, other.id) && _deepEquals(applicationPath, other.applicationPath) && _deepEquals(letter, other.letter) && _deepEquals(isCmd, other.isCmd) && _deepEquals(isShift, other.isShift) && _deepEquals(isCtrl, other.isCtrl) && _deepEquals(isOption, other.isOption);
   }
 
   @override
@@ -217,8 +210,7 @@ class ShortcutSyncErrorDto {
   }
 
   Object encode() {
-    return _toList();
-  }
+    return _toList();  }
 
   static ShortcutSyncErrorDto decode(Object result) {
     result as List<Object?>;
@@ -238,9 +230,7 @@ class ShortcutSyncErrorDto {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(shortcutId, other.shortcutId) &&
-        _deepEquals(type, other.type) &&
-        _deepEquals(osStatus, other.osStatus);
+    return _deepEquals(shortcutId, other.shortcutId) && _deepEquals(type, other.type) && _deepEquals(osStatus, other.osStatus);
   }
 
   @override
@@ -253,6 +243,7 @@ class ShortcutSyncErrorDto {
   }
 }
 
+
 class _PigeonCodec extends StandardMessageCodec {
   const _PigeonCodec();
   @override
@@ -260,13 +251,13 @@ class _PigeonCodec extends StandardMessageCodec {
     if (value is int) {
       buffer.putUint8(4);
       buffer.putInt64(value);
-    } else if (value is ShortcutSyncErrorType) {
+    }    else if (value is ShortcutSyncErrorType) {
       buffer.putUint8(129);
       writeValue(buffer, value.index);
-    } else if (value is ShortcutDto) {
+    }    else if (value is ShortcutDto) {
       buffer.putUint8(130);
       writeValue(buffer, value.encode());
-    } else if (value is ShortcutSyncErrorDto) {
+    }    else if (value is ShortcutSyncErrorDto) {
       buffer.putUint8(131);
       writeValue(buffer, value.encode());
     } else {
@@ -295,37 +286,57 @@ class HotKeysHostApi {
   /// available for dependency injection. If it is left null, the default
   /// BinaryMessenger will be used which routes to the host platform.
   HotKeysHostApi({
-    BinaryMessenger? binaryMessenger,
-    String messageChannelSuffix = '',
-  }) : pigeonVar_binaryMessenger = binaryMessenger,
-       pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty
-           ? '.$messageChannelSuffix'
-           : '';
+      BinaryMessenger? binaryMessenger, 
+      String messageChannelSuffix = '', 
+      })
+      : pigeonVar_binaryMessenger = binaryMessenger,
+        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
 
   final BinaryMessenger? pigeonVar_binaryMessenger;
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
 
+
+  /// Setzt die gewünschten Hotkeys. Während einer Pause werden sie nur gemerkt und erst
+  /// beim Fortsetzen registriert.
   Future<List<ShortcutSyncErrorDto>> sync(List<ShortcutDto> shortcuts) async {
-    final pigeonVar_channelName =
-        'dev.flutter.pigeon.summon.HotKeysHostApi.sync$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.summon.HotKeysHostApi.sync$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
       binaryMessenger: pigeonVar_binaryMessenger,
     );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(
-      <Object?>[shortcuts],
-    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[shortcuts]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-      pigeonVar_replyList,
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
+    return (pigeonVar_replyValue! as List<Object?>).cast<ShortcutSyncErrorDto>();
+  }
+
+  /// Pausiert (`true`) oder setzt (`false`) die Hotkeys fort. Pausiert sind sie bei macOS
+  /// abgemeldet, sodass Tastendrücke z.B. den Shortcut-Recorder erreichen.
+  /// Liefert die Fehler der dabei (neu) registrierten Hotkeys.
+  Future<List<ShortcutSyncErrorDto>> setSuspended(bool suspended) async {
+    final pigeonVar_channelName = 'dev.flutter.pigeon.summon.HotKeysHostApi.setSuspended$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
-      isNullValid: false,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
     );
-    return (pigeonVar_replyValue! as List<Object?>)
-        .cast<ShortcutSyncErrorDto>();
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[suspended]);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
+    return (pigeonVar_replyValue! as List<Object?>).cast<ShortcutSyncErrorDto>();
   }
 }
 
@@ -334,20 +345,16 @@ abstract class HotKeysFlutterApi {
 
   void onHotKeyPressed(int shortcutId);
 
-  static void setUp(
-    HotKeysFlutterApi? api, {
+  static void setUp(HotKeysFlutterApi? api, {
     BinaryMessenger? binaryMessenger,
     String messageChannelSuffix = '',
-  }) {
-    messageChannelSuffix = messageChannelSuffix.isNotEmpty
-        ? '.$messageChannelSuffix'
-        : '';
+  }) 
+{
+    messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-        'dev.flutter.pigeon.summon.HotKeysFlutterApi.onHotKeyPressed$messageChannelSuffix',
-        pigeonChannelCodec,
-        binaryMessenger: binaryMessenger,
-      );
+          'dev.flutter.pigeon.summon.HotKeysFlutterApi.onHotKeyPressed$messageChannelSuffix', pigeonChannelCodec,
+          binaryMessenger: binaryMessenger);
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
@@ -359,10 +366,8 @@ abstract class HotKeysFlutterApi {
             return wrapResponse(empty: true);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          } catch (e) {
-            return wrapResponse(
-              error: PlatformException(code: 'error', message: e.toString()),
-            );
+          }          catch (e) {
+            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
           }
         });
       }

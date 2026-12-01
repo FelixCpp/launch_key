@@ -27,20 +27,20 @@ $DashboardStateCopyWith<DashboardState> get copyWith => _$DashboardStateCopyWith
 @override
 bool operator ==(Object other) {
   final _this = this as DashboardState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DashboardState&&const DeepCollectionEquality().equals(other.shortcuts, _this.shortcuts));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DashboardState&&const DeepCollectionEquality().equals(other.shortcuts, _this.shortcuts)&&const DeepCollectionEquality().equals(other.filteredShortcuts, _this.filteredShortcuts)&&(identical(other.filterText, _this.filterText) || other.filterText == _this.filterText)&&(identical(other.isAppActive, _this.isAppActive) || other.isAppActive == _this.isAppActive));
 }
 
 
 @override
 int get hashCode {
   final _this = this as DashboardState;
-  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.shortcuts));
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.shortcuts),const DeepCollectionEquality().hash(_this.filteredShortcuts),_this.filterText,_this.isAppActive);
 }
 
 @override
 String toString() {
   final _this = this as DashboardState;
-  return 'DashboardState(shortcuts: ${_this.shortcuts})';
+  return 'DashboardState(shortcuts: ${_this.shortcuts}, filteredShortcuts: ${_this.filteredShortcuts}, filterText: ${_this.filterText}, isAppActive: ${_this.isAppActive})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $DashboardStateCopyWith<$Res>  {
   factory $DashboardStateCopyWith(DashboardState value, $Res Function(DashboardState) _then) = _$DashboardStateCopyWithImpl;
 @useResult
 $Res call({
- List<Shortcut> shortcuts
+ List<Shortcut> shortcuts, List<Shortcut> filteredShortcuts, String filterText, bool isAppActive
 });
 
 
@@ -68,10 +68,13 @@ class _$DashboardStateCopyWithImpl<$Res>
 
 /// Create a copy of DashboardState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? shortcuts = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? shortcuts = null,Object? filteredShortcuts = null,Object? filterText = null,Object? isAppActive = null,}) {
   return _then(DashboardState(
 shortcuts: null == shortcuts ? _self.shortcuts : shortcuts // ignore: cast_nullable_to_non_nullable
-as List<Shortcut>,
+as List<Shortcut>,filteredShortcuts: null == filteredShortcuts ? _self.filteredShortcuts : filteredShortcuts // ignore: cast_nullable_to_non_nullable
+as List<Shortcut>,filterText: null == filterText ? _self.filterText : filterText // ignore: cast_nullable_to_non_nullable
+as String,isAppActive: null == isAppActive ? _self.isAppActive : isAppActive // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -246,14 +249,15 @@ extension DashboardEventPatterns on DashboardEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _OnSetup value)?  onSetup,TResult Function( _OnToggle value)?  onToggle,TResult Function( _OnRemove value)?  onRemove,TResult Function( _OnClose value)?  onClose,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _OnSetup value)?  onSetup,TResult Function( _OnToggle value)?  onToggle,TResult Function( _OnRemove value)?  onRemove,TResult Function( _OnAddShortcut value)?  onAddShortcut,TResult Function( _OnFilterChanged value)?  onFilterChanged,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case _OnSetup() when onSetup != null:
 return onSetup(_that);case _OnToggle() when onToggle != null:
 return onToggle(_that);case _OnRemove() when onRemove != null:
-return onRemove(_that);case _OnClose() when onClose != null:
-return onClose(_that);case _:
+return onRemove(_that);case _OnAddShortcut() when onAddShortcut != null:
+return onAddShortcut(_that);case _OnFilterChanged() when onFilterChanged != null:
+return onFilterChanged(_that);case _:
   return orElse();
 
 }
@@ -271,14 +275,15 @@ return onClose(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _OnSetup value)  onSetup,required TResult Function( _OnToggle value)  onToggle,required TResult Function( _OnRemove value)  onRemove,required TResult Function( _OnClose value)  onClose,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _OnSetup value)  onSetup,required TResult Function( _OnToggle value)  onToggle,required TResult Function( _OnRemove value)  onRemove,required TResult Function( _OnAddShortcut value)  onAddShortcut,required TResult Function( _OnFilterChanged value)  onFilterChanged,}){
 final _that = this;
 switch (_that) {
 case _OnSetup():
 return onSetup(_that);case _OnToggle():
 return onToggle(_that);case _OnRemove():
-return onRemove(_that);case _OnClose():
-return onClose(_that);}
+return onRemove(_that);case _OnAddShortcut():
+return onAddShortcut(_that);case _OnFilterChanged():
+return onFilterChanged(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -292,14 +297,15 @@ return onClose(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _OnSetup value)?  onSetup,TResult? Function( _OnToggle value)?  onToggle,TResult? Function( _OnRemove value)?  onRemove,TResult? Function( _OnClose value)?  onClose,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _OnSetup value)?  onSetup,TResult? Function( _OnToggle value)?  onToggle,TResult? Function( _OnRemove value)?  onRemove,TResult? Function( _OnAddShortcut value)?  onAddShortcut,TResult? Function( _OnFilterChanged value)?  onFilterChanged,}){
 final _that = this;
 switch (_that) {
 case _OnSetup() when onSetup != null:
 return onSetup(_that);case _OnToggle() when onToggle != null:
 return onToggle(_that);case _OnRemove() when onRemove != null:
-return onRemove(_that);case _OnClose() when onClose != null:
-return onClose(_that);case _:
+return onRemove(_that);case _OnAddShortcut() when onAddShortcut != null:
+return onAddShortcut(_that);case _OnFilterChanged() when onFilterChanged != null:
+return onFilterChanged(_that);case _:
   return null;
 
 }
@@ -316,13 +322,14 @@ return onClose(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  onSetup,TResult Function( Shortcut shortcut)?  onToggle,TResult Function( Shortcut shortcut)?  onRemove,TResult Function()?  onClose,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  onSetup,TResult Function()?  onToggle,TResult Function( Shortcut shortcut)?  onRemove,TResult Function()?  onAddShortcut,TResult Function( String filter)?  onFilterChanged,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _OnSetup() when onSetup != null:
 return onSetup();case _OnToggle() when onToggle != null:
-return onToggle(_that.shortcut);case _OnRemove() when onRemove != null:
-return onRemove(_that.shortcut);case _OnClose() when onClose != null:
-return onClose();case _:
+return onToggle();case _OnRemove() when onRemove != null:
+return onRemove(_that.shortcut);case _OnAddShortcut() when onAddShortcut != null:
+return onAddShortcut();case _OnFilterChanged() when onFilterChanged != null:
+return onFilterChanged(_that.filter);case _:
   return orElse();
 
 }
@@ -340,13 +347,14 @@ return onClose();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  onSetup,required TResult Function( Shortcut shortcut)  onToggle,required TResult Function( Shortcut shortcut)  onRemove,required TResult Function()  onClose,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  onSetup,required TResult Function()  onToggle,required TResult Function( Shortcut shortcut)  onRemove,required TResult Function()  onAddShortcut,required TResult Function( String filter)  onFilterChanged,}) {final _that = this;
 switch (_that) {
 case _OnSetup():
 return onSetup();case _OnToggle():
-return onToggle(_that.shortcut);case _OnRemove():
-return onRemove(_that.shortcut);case _OnClose():
-return onClose();}
+return onToggle();case _OnRemove():
+return onRemove(_that.shortcut);case _OnAddShortcut():
+return onAddShortcut();case _OnFilterChanged():
+return onFilterChanged(_that.filter);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -360,13 +368,14 @@ return onClose();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  onSetup,TResult? Function( Shortcut shortcut)?  onToggle,TResult? Function( Shortcut shortcut)?  onRemove,TResult? Function()?  onClose,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  onSetup,TResult? Function()?  onToggle,TResult? Function( Shortcut shortcut)?  onRemove,TResult? Function()?  onAddShortcut,TResult? Function( String filter)?  onFilterChanged,}) {final _that = this;
 switch (_that) {
 case _OnSetup() when onSetup != null:
 return onSetup();case _OnToggle() when onToggle != null:
-return onToggle(_that.shortcut);case _OnRemove() when onRemove != null:
-return onRemove(_that.shortcut);case _OnClose() when onClose != null:
-return onClose();case _:
+return onToggle();case _OnRemove() when onRemove != null:
+return onRemove(_that.shortcut);case _OnAddShortcut() when onAddShortcut != null:
+return onAddShortcut();case _OnFilterChanged() when onFilterChanged != null:
+return onFilterChanged(_that.filter);case _:
   return null;
 
 }
@@ -410,78 +419,33 @@ String toString() {
 
 
 class _OnToggle implements DashboardEvent {
-  const _OnToggle(this.shortcut);
+  const _OnToggle();
   
 
- final  Shortcut shortcut;
 
-/// Create a copy of DashboardEvent
-/// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-_$OnToggleCopyWith<_OnToggle> get copyWith => __$OnToggleCopyWithImpl<_OnToggle>(this, _$identity);
+
 
 
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OnToggle&&(identical(other.shortcut, shortcut) || other.shortcut == shortcut));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OnToggle);
 }
 
 
 @override
-int get hashCode {
-    return Object.hash(runtimeType,shortcut);
-}
+int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-    return 'DashboardEvent.onToggle(shortcut: $shortcut)';
+    return 'DashboardEvent.onToggle()';
 }
 
 
 }
 
-/// @nodoc
-abstract mixin class _$OnToggleCopyWith<$Res> implements $DashboardEventCopyWith<$Res> {
-  factory _$OnToggleCopyWith(_OnToggle value, $Res Function(_OnToggle) _then) = __$OnToggleCopyWithImpl;
-@useResult
-$Res call({
- Shortcut shortcut
-});
 
 
-$ShortcutCopyWith<$Res> get shortcut;
-
-}
-/// @nodoc
-class __$OnToggleCopyWithImpl<$Res>
-    implements _$OnToggleCopyWith<$Res> {
-  __$OnToggleCopyWithImpl(this._self, this._then);
-
-  final _OnToggle _self;
-  final $Res Function(_OnToggle) _then;
-
-/// Create a copy of DashboardEvent
-/// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? shortcut = null,}) {
-  return _then(_OnToggle(
-null == shortcut ? _self.shortcut : shortcut // ignore: cast_nullable_to_non_nullable
-as Shortcut,
-  ));
-}
-
-/// Create a copy of DashboardEvent
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$ShortcutCopyWith<$Res> get shortcut {
-  
-  return $ShortcutCopyWith<$Res>(_self.shortcut, (value) {
-    return _then(_self.copyWith(shortcut: value));
-  });
-}
-}
 
 /// @nodoc
 
@@ -563,8 +527,8 @@ $ShortcutCopyWith<$Res> get shortcut {
 /// @nodoc
 
 
-class _OnClose implements DashboardEvent {
-  const _OnClose();
+class _OnAddShortcut implements DashboardEvent {
+  const _OnAddShortcut();
   
 
 
@@ -574,7 +538,7 @@ class _OnClose implements DashboardEvent {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OnClose);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OnAddShortcut);
 }
 
 
@@ -583,7 +547,261 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-    return 'DashboardEvent.onClose()';
+    return 'DashboardEvent.onAddShortcut()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class _OnFilterChanged implements DashboardEvent {
+  const _OnFilterChanged(this.filter);
+  
+
+ final  String filter;
+
+/// Create a copy of DashboardEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$OnFilterChangedCopyWith<_OnFilterChanged> get copyWith => __$OnFilterChangedCopyWithImpl<_OnFilterChanged>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OnFilterChanged&&(identical(other.filter, filter) || other.filter == filter));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,filter);
+}
+
+@override
+String toString() {
+    return 'DashboardEvent.onFilterChanged(filter: $filter)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$OnFilterChangedCopyWith<$Res> implements $DashboardEventCopyWith<$Res> {
+  factory _$OnFilterChangedCopyWith(_OnFilterChanged value, $Res Function(_OnFilterChanged) _then) = __$OnFilterChangedCopyWithImpl;
+@useResult
+$Res call({
+ String filter
+});
+
+
+
+
+}
+/// @nodoc
+class __$OnFilterChangedCopyWithImpl<$Res>
+    implements _$OnFilterChangedCopyWith<$Res> {
+  __$OnFilterChangedCopyWithImpl(this._self, this._then);
+
+  final _OnFilterChanged _self;
+  final $Res Function(_OnFilterChanged) _then;
+
+/// Create a copy of DashboardEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? filter = null,}) {
+  return _then(_OnFilterChanged(
+null == filter ? _self.filter : filter // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+mixin _$DashboardUiEvent {
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is DashboardUiEvent);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'DashboardUiEvent()';
+}
+
+
+}
+
+/// @nodoc
+class $DashboardUiEventCopyWith<$Res>  {
+$DashboardUiEventCopyWith(DashboardUiEvent _, $Res Function(DashboardUiEvent) __);
+}
+
+
+/// Adds pattern-matching-related methods to [DashboardUiEvent].
+extension DashboardUiEventPatterns on DashboardUiEvent {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _OnNavigateToAppLibrary value)?  onNavigateToAppLibrary,required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _OnNavigateToAppLibrary() when onNavigateToAppLibrary != null:
+return onNavigateToAppLibrary(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _OnNavigateToAppLibrary value)  onNavigateToAppLibrary,}){
+final _that = this;
+switch (_that) {
+case _OnNavigateToAppLibrary():
+return onNavigateToAppLibrary(_that);}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _OnNavigateToAppLibrary value)?  onNavigateToAppLibrary,}){
+final _that = this;
+switch (_that) {
+case _OnNavigateToAppLibrary() when onNavigateToAppLibrary != null:
+return onNavigateToAppLibrary(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  onNavigateToAppLibrary,required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _OnNavigateToAppLibrary() when onNavigateToAppLibrary != null:
+return onNavigateToAppLibrary();case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  onNavigateToAppLibrary,}) {final _that = this;
+switch (_that) {
+case _OnNavigateToAppLibrary():
+return onNavigateToAppLibrary();}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  onNavigateToAppLibrary,}) {final _that = this;
+switch (_that) {
+case _OnNavigateToAppLibrary() when onNavigateToAppLibrary != null:
+return onNavigateToAppLibrary();case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class _OnNavigateToAppLibrary implements DashboardUiEvent {
+  const _OnNavigateToAppLibrary();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OnNavigateToAppLibrary);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'DashboardUiEvent.onNavigateToAppLibrary()';
 }
 
 

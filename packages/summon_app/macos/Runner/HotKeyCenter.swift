@@ -25,6 +25,10 @@ final class HotKeyCenter {
   /// Wird nach jedem ausgelösten Hotkey aufgerufen (z.B. um Dart zu informieren).
   var onHotKeyPressed: ((Int) -> Void)?
 
+  /// Stumm: Die Hotkeys bleiben registriert (niemand sonst bekommt die Kombination), ein
+  /// Tastendruck wird aber still geschluckt, statt die App zu starten.
+  var isMuted = false
+
   private struct Registration {
     let spec: HotKeySpec
     let keyCode: UInt32
@@ -33,8 +37,12 @@ final class HotKeyCenter {
 
   private static let signature: OSType = 0x534D_4E4E  // 'SMNN'
 
+  /// Die von Dart gewünschten Hotkeys – bleiben auch während einer Pause erhalten.
   private var desired: [UInt32: HotKeySpec] = [:]
   private var registered: [UInt32: Registration] = [:]
+  /// Pausiert: Alle Hotkeys sind bei macOS abgemeldet (z.B. während ein Shortcut
+  /// aufgenommen wird, damit die Tastendrücke das Panel erreichen).
+  private var isSuspended = false
   private var handlerRef: EventHandlerRef?
 
   private init() {
@@ -44,19 +52,32 @@ final class HotKeyCenter {
       forName: NSNotification.Name(kTISNotifySelectedKeyboardInputSourceChanged as String),
       object: nil, queue: .main
     ) { [weak self] _ in
-      guard let self else { return }
-      _ = self.sync(self.desired)
+      _ = self?.apply()
     }
   }
 
   // MARK: - Sync
 
-  /// Gleicht die registrierten Hotkeys mit `specs` ab. Unveränderte bleiben registriert,
-  /// entfernte/geänderte werden abgemeldet, neue registriert.
+  /// Setzt die gewünschten Hotkeys und gleicht sie mit den registrierten ab.
+  /// Während einer Pause werden sie nur gemerkt.
   /// - Returns: Fehler pro Shortcut-ID; leer, wenn alles geklappt hat.
   func sync(_ specs: [UInt32: HotKeySpec]) -> [UInt32: HotKeyError] {
-    installHandlerIfNeeded()
     desired = specs
+    return apply()
+  }
+
+  /// Pausiert die Hotkeys (alle abmelden) bzw. setzt sie fort (gewünschte neu registrieren).
+  /// - Returns: Fehler pro Shortcut-ID; leer, wenn alles geklappt hat.
+  func setSuspended(_ suspended: Bool) -> [UInt32: HotKeyError] {
+    isSuspended = suspended
+    return apply()
+  }
+
+  /// Gleicht die registrierten Hotkeys mit dem Sollzustand ab. Unveränderte bleiben
+  /// registriert, entfernte/geänderte werden abgemeldet, neue registriert.
+  private func apply() -> [UInt32: HotKeyError] {
+    installHandlerIfNeeded()
+    let specs = isSuspended ? [:] : desired
 
     let resolvedKeyCodes = specs.mapValues { KeyCodeResolver.keyCode(for: $0.letter) }
 
@@ -123,7 +144,8 @@ final class HotKeyCenter {
   }
 
   private func handleHotKey(id: UInt32) {
-    guard let spec = registered[id]?.spec else { return }
+    // Stumm: Das Event gilt trotzdem als behandelt und wird damit geschluckt.
+    guard !isMuted, let spec = registered[id]?.spec else { return }
     launchApplication(atPath: spec.applicationPath)
     onHotKeyPressed?(Int(id))
   }

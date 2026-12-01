@@ -596,15 +596,215 @@ class ShortcutTableCompanion extends UpdateCompanion<ShortcutEntity> {
   }
 }
 
+class $AppActivityTableTable extends AppActivityTable
+    with TableInfo<$AppActivityTableTable, AppActivityEntity> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AppActivityTableTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _isActiveMeta = const VerificationMeta(
+    'isActive',
+  );
+  @override
+  late final GeneratedColumn<bool> isActive = GeneratedColumn<bool>(
+    'is_active',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_active" IN (0, 1))',
+    ),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, isActive];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'app_activity_table';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<AppActivityEntity> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('is_active')) {
+      context.handle(
+        _isActiveMeta,
+        isActive.isAcceptableOrUnknown(data['is_active']!, _isActiveMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_isActiveMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  AppActivityEntity map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AppActivityEntity(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      isActive: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_active'],
+      )!,
+    );
+  }
+
+  @override
+  $AppActivityTableTable createAlias(String alias) {
+    return $AppActivityTableTable(attachedDatabase, alias);
+  }
+}
+
+class AppActivityEntity extends DataClass
+    implements Insertable<AppActivityEntity> {
+  final int id;
+  final bool isActive;
+  const AppActivityEntity({required this.id, required this.isActive});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['is_active'] = Variable<bool>(isActive);
+    return map;
+  }
+
+  AppActivityTableCompanion toCompanion(bool nullToAbsent) {
+    return AppActivityTableCompanion(id: Value(id), isActive: Value(isActive));
+  }
+
+  factory AppActivityEntity.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AppActivityEntity(
+      id: serializer.fromJson<int>(json['id']),
+      isActive: serializer.fromJson<bool>(json['isActive']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'isActive': serializer.toJson<bool>(isActive),
+    };
+  }
+
+  AppActivityEntity copyWith({int? id, bool? isActive}) =>
+      AppActivityEntity(id: id ?? this.id, isActive: isActive ?? this.isActive);
+  AppActivityEntity copyWithCompanion(AppActivityTableCompanion data) {
+    return AppActivityEntity(
+      id: data.id.present ? data.id.value : this.id,
+      isActive: data.isActive.present ? data.isActive.value : this.isActive,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AppActivityEntity(')
+          ..write('id: $id, ')
+          ..write('isActive: $isActive')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, isActive);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AppActivityEntity &&
+          other.id == this.id &&
+          other.isActive == this.isActive);
+}
+
+class AppActivityTableCompanion extends UpdateCompanion<AppActivityEntity> {
+  final Value<int> id;
+  final Value<bool> isActive;
+  const AppActivityTableCompanion({
+    this.id = const Value.absent(),
+    this.isActive = const Value.absent(),
+  });
+  AppActivityTableCompanion.insert({
+    this.id = const Value.absent(),
+    required bool isActive,
+  }) : isActive = Value(isActive);
+  static Insertable<AppActivityEntity> custom({
+    Expression<int>? id,
+    Expression<bool>? isActive,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (isActive != null) 'is_active': isActive,
+    });
+  }
+
+  AppActivityTableCompanion copyWith({Value<int>? id, Value<bool>? isActive}) {
+    return AppActivityTableCompanion(
+      id: id ?? this.id,
+      isActive: isActive ?? this.isActive,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (isActive.present) {
+      map['is_active'] = Variable<bool>(isActive.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AppActivityTableCompanion(')
+          ..write('id: $id, ')
+          ..write('isActive: $isActive')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$SummonDatabase extends GeneratedDatabase {
   _$SummonDatabase(QueryExecutor e) : super(e);
   $SummonDatabaseManager get managers => $SummonDatabaseManager(this);
   late final $ShortcutTableTable shortcutTable = $ShortcutTableTable(this);
+  late final $AppActivityTableTable appActivityTable = $AppActivityTableTable(
+    this,
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
-  List<DatabaseSchemaEntity> get allSchemaEntities => [shortcutTable];
+  List<DatabaseSchemaEntity> get allSchemaEntities => [
+    shortcutTable,
+    appActivityTable,
+  ];
 }
 
 typedef $$ShortcutTableTableCreateCompanionBuilder =
@@ -904,10 +1104,154 @@ typedef $$ShortcutTableTableProcessedTableManager =
       ShortcutEntity,
       PrefetchHooks Function()
     >;
+typedef $$AppActivityTableTableCreateCompanionBuilder =
+    AppActivityTableCompanion Function({Value<int> id, required bool isActive});
+typedef $$AppActivityTableTableUpdateCompanionBuilder =
+    AppActivityTableCompanion Function({Value<int> id, Value<bool> isActive});
+
+class $$AppActivityTableTableFilterComposer
+    extends Composer<_$SummonDatabase, $AppActivityTableTable> {
+  $$AppActivityTableTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isActive => $composableBuilder(
+    column: $table.isActive,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$AppActivityTableTableOrderingComposer
+    extends Composer<_$SummonDatabase, $AppActivityTableTable> {
+  $$AppActivityTableTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isActive => $composableBuilder(
+    column: $table.isActive,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$AppActivityTableTableAnnotationComposer
+    extends Composer<_$SummonDatabase, $AppActivityTableTable> {
+  $$AppActivityTableTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<bool> get isActive =>
+      $composableBuilder(column: $table.isActive, builder: (column) => column);
+}
+
+class $$AppActivityTableTableTableManager
+    extends
+        RootTableManager<
+          _$SummonDatabase,
+          $AppActivityTableTable,
+          AppActivityEntity,
+          $$AppActivityTableTableFilterComposer,
+          $$AppActivityTableTableOrderingComposer,
+          $$AppActivityTableTableAnnotationComposer,
+          $$AppActivityTableTableCreateCompanionBuilder,
+          $$AppActivityTableTableUpdateCompanionBuilder,
+          (
+            AppActivityEntity,
+            BaseReferences<
+              _$SummonDatabase,
+              $AppActivityTableTable,
+              AppActivityEntity
+            >,
+          ),
+          AppActivityEntity,
+          PrefetchHooks Function()
+        > {
+  $$AppActivityTableTableTableManager(
+    _$SummonDatabase db,
+    $AppActivityTableTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$AppActivityTableTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$AppActivityTableTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$AppActivityTableTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            Value<bool> isActive = const Value.absent(),
+          }) => AppActivityTableCompanion(id: id, isActive: isActive),
+          createCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            required bool isActive,
+          }) => AppActivityTableCompanion.insert(id: id, isActive: isActive),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$AppActivityTableTable, AppActivityEntity>(table),
+                  BaseReferences<
+                    _$SummonDatabase,
+                    $AppActivityTableTable,
+                    AppActivityEntity
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$AppActivityTableTableProcessedTableManager =
+    ProcessedTableManager<
+      _$SummonDatabase,
+      $AppActivityTableTable,
+      AppActivityEntity,
+      $$AppActivityTableTableFilterComposer,
+      $$AppActivityTableTableOrderingComposer,
+      $$AppActivityTableTableAnnotationComposer,
+      $$AppActivityTableTableCreateCompanionBuilder,
+      $$AppActivityTableTableUpdateCompanionBuilder,
+      (
+        AppActivityEntity,
+        BaseReferences<
+          _$SummonDatabase,
+          $AppActivityTableTable,
+          AppActivityEntity
+        >,
+      ),
+      AppActivityEntity,
+      PrefetchHooks Function()
+    >;
 
 class $SummonDatabaseManager {
   final _$SummonDatabase _db;
   $SummonDatabaseManager(this._db);
   $$ShortcutTableTableTableManager get shortcutTable =>
       $$ShortcutTableTableTableManager(_db, _db.shortcutTable);
+  $$AppActivityTableTableTableManager get appActivityTable =>
+      $$AppActivityTableTableTableManager(_db, _db.appActivityTable);
 }

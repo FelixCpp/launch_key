@@ -21,7 +21,7 @@ class const SummonSearchField({
       decoration: InputDecoration(
         isDense: true,
         hintText: hintText,
-        contentPadding: const EdgeInsets.symmetric(vertical: 9),
+        contentPadding: const EdgeInsets.symmetric(vertical: 8),
         prefixIconConstraints: const BoxConstraints(),
         prefixIcon: const Padding(
           padding: EdgeInsets.only(left: 8, right: 6),

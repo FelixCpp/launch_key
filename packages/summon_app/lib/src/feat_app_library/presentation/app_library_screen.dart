@@ -1,16 +1,13 @@
 import 'dart:async';
 
 import 'package:bloc_presentation/bloc_presentation.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../design/summon_search_field.dart';
-import '../../design/summon_theme.dart';
 import '../../navigation/summon_routes.dart';
 import '../data/repositories/app_library_repository_impl.dart';
 import '../domain/repositories/app_library_repository.dart';
-import 'app_library_list.dart';
 import 'bloc/app_library_bloc.dart';
 
 class const AppLibraryScreen({
@@ -55,91 +52,6 @@ class const _Content({
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final textTheme = TextTheme.of(context);
-    final apps = state.filteredApps;
-
-    return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          style: IconButton.styleFrom(
-            backgroundColor: context.colors.surfaceContainer,
-          ),
-          visualDensity: .compact,
-          tooltip: 'Zurück',
-          onPressed: () {
-            Navigator.of(context).pop();
-          },
-          icon: Icon(CupertinoIcons.left_chevron),
-        ),
-        title: Text("App hinzufügen"),
-      ),
-      body: Column(
-        crossAxisAlignment: .stretch,
-        children: [
-          SummonSearchField(
-            autofocus: true,
-            hintText: 'Programme durchsuchen',
-            onChanged: (filter) {
-              BlocProvider.of<AppLibraryBloc>(context)
-                  .add(.onFilterChanged(filter));
-            },
-          ),
-          const SizedBox(height: 16),
-          Expanded(
-            child: apps.isEmpty
-                ? const _EmptyPlaceholder()
-                : AppLibraryList(
-                    apps: apps,
-                    selectedApp: state.selectedApp,
-                  ),
-          ),
-        ],
-      ),
-      bottomNavigationBar: _Actions(state: state),
-    );
-  }
-}
-
-class const _Actions({
-  required final AppLibraryState state,
-}) extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.all(16),
-      child: Row(
-        mainAxisAlignment: .spaceBetween,
-        children: [
-          TextButton.icon(
-            icon: const Icon(CupertinoIcons.folder),
-            label: const Text('Aus Dateien wählen'),
-            onPressed: () {
-              BlocProvider.of<AppLibraryBloc>(context)
-                  .add(const .onPickFromFiles());
-            },
-          ),
-          FilledButton(
-            onPressed: state.selectedApp == null
-                ? null
-                : () {
-                    BlocProvider.of<AppLibraryBloc>(context).add(.onConfirm());
-                  },
-            child: const Text('Weiter'),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class const _EmptyPlaceholder() extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Text(
-        'Keine Programme gefunden.',
-        style: TextTheme.of(context).bodyMedium,
-      ),
-    );
+    return const Placeholder();
   }
 }

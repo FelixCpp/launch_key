@@ -2,8 +2,6 @@ import 'dart:async';
 
 import '../../../platform_models/menu_bar_api.g.dart';
 
-/// Gegenstück zu `MenuBarChannel.swift`: steuert die Menüleisten-App und empfängt
-/// deren Zustandswechsel.
 class PlatformMenuBarDatasource() implements MenuBarFlutterApi {
   final _api = MenuBarHostApi();
   final _visibilityController = StreamController<bool>.broadcast();

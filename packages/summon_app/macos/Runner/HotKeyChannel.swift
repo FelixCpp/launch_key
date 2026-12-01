@@ -34,9 +34,11 @@ final class HotKeyChannel: HotKeysHostApi {
         applicationPath: shortcut.applicationPath)
     }
 
-    return HotKeyCenter.shared.sync(specs)
-      .sorted { $0.key < $1.key }
-      .map { id, error in Self.dto(for: error, shortcutId: id) }
+    return Self.dtos(for: HotKeyCenter.shared.sync(specs))
+  }
+
+  func setSuspended(suspended: Bool) throws -> [ShortcutSyncErrorDto] {
+    return Self.dtos(for: HotKeyCenter.shared.setSuspended(suspended))
   }
 
   // MARK: - Mapping
@@ -48,6 +50,12 @@ final class HotKeyChannel: HotKeysHostApi {
     if shortcut.isCtrl { modifiers |= UInt32(controlKey) }
     if shortcut.isOption { modifiers |= UInt32(optionKey) }
     return modifiers
+  }
+
+  private static func dtos(for errors: [UInt32: HotKeyError]) -> [ShortcutSyncErrorDto] {
+    return errors
+      .sorted { $0.key < $1.key }
+      .map { id, error in dto(for: error, shortcutId: id) }
   }
 
   private static func dto(for error: HotKeyError, shortcutId: UInt32) -> ShortcutSyncErrorDto {

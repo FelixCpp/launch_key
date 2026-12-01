@@ -356,7 +356,13 @@ class HotKeysApiPigeonCodec: FlutterStandardMessageCodec, @unchecked Sendable {
 
 /// Generated protocol from Pigeon that represents a handler of messages from Flutter.
 protocol HotKeysHostApi {
+  /// Setzt die gewünschten Hotkeys. Während einer Pause werden sie nur gemerkt und erst
+  /// beim Fortsetzen registriert.
   func sync(shortcuts: [ShortcutDto]) throws -> [ShortcutSyncErrorDto]
+  /// Pausiert (`true`) oder setzt (`false`) die Hotkeys fort. Pausiert sind sie bei macOS
+  /// abgemeldet, sodass Tastendrücke z.B. den Shortcut-Recorder erreichen.
+  /// Liefert die Fehler der dabei (neu) registrierten Hotkeys.
+  func setSuspended(suspended: Bool) throws -> [ShortcutSyncErrorDto]
 }
 
 /// Generated setup class from Pigeon to handle messages through the `binaryMessenger`.
@@ -365,6 +371,8 @@ class HotKeysHostApiSetup {
   /// Sets up an instance of `HotKeysHostApi` to handle messages through the `binaryMessenger`.
   static func setUp(binaryMessenger: FlutterBinaryMessenger, api: HotKeysHostApi?, messageChannelSuffix: String = "") {
     let channelSuffix = messageChannelSuffix.count > 0 ? ".\(messageChannelSuffix)" : ""
+    /// Setzt die gewünschten Hotkeys. Während einer Pause werden sie nur gemerkt und erst
+    /// beim Fortsetzen registriert.
     let syncChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.summon.HotKeysHostApi.sync\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
     if let api = api {
       syncChannel.setMessageHandler { message, reply in
@@ -379,6 +387,24 @@ class HotKeysHostApiSetup {
       }
     } else {
       syncChannel.setMessageHandler(nil)
+    }
+    /// Pausiert (`true`) oder setzt (`false`) die Hotkeys fort. Pausiert sind sie bei macOS
+    /// abgemeldet, sodass Tastendrücke z.B. den Shortcut-Recorder erreichen.
+    /// Liefert die Fehler der dabei (neu) registrierten Hotkeys.
+    let setSuspendedChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.summon.HotKeysHostApi.setSuspended\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
+    if let api = api {
+      setSuspendedChannel.setMessageHandler { message, reply in
+        let args = message as! [Any?]
+        let suspendedArg = args[0] as! Bool
+        do {
+          let result = try api.setSuspended(suspended: suspendedArg)
+          reply(wrapResult(result))
+        } catch {
+          reply(wrapError(error))
+        }
+      }
+    } else {
+      setSuspendedChannel.setMessageHandler(nil)
     }
   }
 }

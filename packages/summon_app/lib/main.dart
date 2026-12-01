@@ -3,6 +3,10 @@ import 'package:material_ui/material_ui.dart';
 
 import 'src/data_database/summon_database.dart';
 import 'src/design/summon_theme.dart';
+import 'src/feat_app_activity/data/datasources/local_app_activity_datasource.dart';
+import 'src/feat_app_activity/data/datasources/platform_app_activity_datasource.dart';
+import 'src/feat_app_activity/data/repositories/app_activity_repository_impl.dart';
+import 'src/feat_app_activity/domain/repositories/app_activity_repository.dart';
 import 'src/feat_app_icon/data/datasources/platform_app_icon_datasource.dart';
 import 'src/feat_app_icon/data/repositories/app_icon_repository_impl.dart';
 import 'src/feat_app_icon/domain/repositories/app_icon_repository.dart';
@@ -51,6 +55,16 @@ class _SummonAppState extends State<_SummonApp> {
             return ShortcutSyncRepositoryImpl(
               LocalShortcutSyncDatasource(RepositoryProvider.of(context)),
               PlatformShortcutSyncDatasource(),
+            )..startSync();
+          },
+          dispose: (repository) => repository.close(),
+        ),
+        RepositoryProvider<AppActivityRepository>(
+          lazy: false,
+          create: (context) {
+            return AppActivityRepositoryImpl(
+              LocalAppActivityDatasource(RepositoryProvider.of(context)),
+              PlatformAppActivityDatasource(),
             )..startSync();
           },
           dispose: (repository) => repository.close(),

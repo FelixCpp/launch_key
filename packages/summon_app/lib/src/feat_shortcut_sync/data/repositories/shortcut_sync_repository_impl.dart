@@ -17,36 +17,25 @@ final class ShortcutSyncRepositoryImpl(
       StreamController<List<ShortcutSyncError>>.broadcast();
   List<ShortcutSyncError> _errors = const [];
 
-  bool _isRecording = false;
-
   @override
   Future<void> startRecording() async {
-    _isRecording = true;
-    await platformDatasource.sync(const []);
+    // Pausiert sind die Hotkeys abgemeldet; Änderungen merkt sich die Plattform
+    // trotzdem und registriert sie beim Fortsetzen.
+    await platformDatasource.setSuspended(true);
   }
 
   @override
   Future<void> stopRecording() async {
-    _isRecording = false;
-    final shortcuts = await localDatasource.getShortcuts();
-    _publish(await _sync(shortcuts));
+    final errors = await platformDatasource.setSuspended(false);
+    _publish(errors.map((dto) => dto.toDomain()).toList());
   }
 
   @override
   Future<void> startSync() async {
     subscription = localDatasource
         .observeShortcuts()
-        .asyncMap<List<ShortcutSyncError>?>(
-          (shortcuts) => _isRecording ? null : _sync(shortcuts),
-        )
-        .listen(
-          (errors) {
-            if (errors != null) {
-              _publish(errors);
-            }
-          },
-          onError: _errorsController.addError,
-        );
+        .asyncMap(_sync)
+        .listen(_publish, onError: _errorsController.addError);
   }
 
   @override

@@ -12,11 +12,6 @@ final class const DashboardRepositoryImpl(
   }
 
   @override
-  Future<void> toggle(Shortcut shortcut) {
-    return localDatasource.toggle(shortcut.id, !shortcut.isActive);
-  }
-
-  @override
   Stream<List<Shortcut>> observeShortcuts() {
     return localDatasource.observeShortcuts().map((shortcuts) {
       return shortcuts.map((entity) => entity.toDomain()).toList();

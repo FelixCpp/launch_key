@@ -47,7 +47,14 @@ class ShortcutSyncErrorDto {
 
 @HostApi()
 abstract class HotKeysHostApi {
+  /// Setzt die gewünschten Hotkeys. Während einer Pause werden sie nur gemerkt und erst
+  /// beim Fortsetzen registriert.
   List<ShortcutSyncErrorDto> sync(List<ShortcutDto> shortcuts);
+
+  /// Pausiert (`true`) oder setzt (`false`) die Hotkeys fort. Pausiert sind sie bei macOS
+  /// abgemeldet, sodass Tastendrücke z.B. den Shortcut-Recorder erreichen.
+  /// Liefert die Fehler der dabei (neu) registrierten Hotkeys.
+  List<ShortcutSyncErrorDto> setSuspended(bool suspended);
 }
 
 @FlutterApi()

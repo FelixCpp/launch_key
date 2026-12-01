@@ -6,4 +6,8 @@ class PlatformShortcutSyncDatasource {
   Future<List<ShortcutSyncErrorDto>> sync(List<ShortcutDto> shortcuts) {
     return _api.sync(shortcuts);
   }
+
+  Future<List<ShortcutSyncErrorDto>> setSuspended(bool suspended) {
+    return _api.setSuspended(suspended);
+  }
 }
