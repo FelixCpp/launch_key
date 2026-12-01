@@ -93,6 +93,11 @@ private enum AppPickerPanel {
     // ohne Aktivierung könnte das Panel hinter anderen Fenstern landen.
     NSApp.activate(ignoringOtherApps: true)
 
+    // In der Sandbox läuft der Dateidialog in einem eigenen Prozess; Summon gilt solange als
+    // inaktiv. Ohne diese Klammer würde das Menüleisten-Panel dahinter verschwinden.
+    MenuBarController.shared?.beginSystemDialog()
+    defer { MenuBarController.shared?.endSystemDialog() }
+
     // `begin` öffnet das Panel als eigenständiges, frei verschiebbares Fenster. Ein
     // `beginSheetModal(for:)` würde es dagegen an das Flutter-Fenster koppeln.
     let response: NSApplication.ModalResponse = await withCheckedContinuation { continuation in

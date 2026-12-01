@@ -6,6 +6,10 @@ import 'src/design/summon_theme.dart';
 import 'src/feat_app_icon/data/datasources/platform_app_icon_datasource.dart';
 import 'src/feat_app_icon/data/repositories/app_icon_repository_impl.dart';
 import 'src/feat_app_icon/domain/repositories/app_icon_repository.dart';
+import 'src/feat_menu_bar/data/datasources/platform_menu_bar_datasource.dart';
+import 'src/feat_menu_bar/data/repositories/menu_bar_repository_impl.dart';
+import 'src/feat_menu_bar/domain/repositories/menu_bar_repository.dart';
+import 'src/feat_menu_bar/presentation/panel_navigation_reset.dart';
 import 'src/feat_record_shortcut/presentation/record_shortcut_screen.dart';
 import 'src/feat_app_library/domain/models/installed_app.dart';
 import 'src/feat_app_library/presentation/app_library_screen.dart';
@@ -20,7 +24,17 @@ void main() {
   runApp(const _SummonApp());
 }
 
-class const _SummonApp() extends StatelessWidget {
+/// Summon läuft als Menüleisten-App: Das Panel hinter dem Symbol zeigt diese Oberfläche,
+/// die Engine läuft aber auch im Hintergrund weiter, damit die Hotkeys registriert bleiben
+/// (siehe `macos/Runner/MenuBarController.swift`).
+class const _SummonApp() extends StatefulWidget {
+  @override
+  State<_SummonApp> createState() => _SummonAppState();
+}
+
+class _SummonAppState extends State<_SummonApp> {
+  final _navigatorKey = GlobalKey<NavigatorState>();
+
   @override
   Widget build(BuildContext context) {
     return MultiRepositoryProvider(
@@ -46,47 +60,58 @@ class const _SummonApp() extends StatelessWidget {
             return AppIconRepositoryImpl(PlatformAppIconDatasource());
           },
         ),
+        RepositoryProvider<MenuBarRepository>(
+          lazy: false,
+          create: (context) {
+            return MenuBarRepositoryImpl(PlatformMenuBarDatasource());
+          },
+          dispose: (repository) => repository.close(),
+        ),
       ],
-      child: MaterialApp(
-        title: 'Summon',
-        debugShowCheckedModeBanner: false,
-        theme: SummonTheme.light,
-        darkTheme: SummonTheme.dark,
-        onGenerateRoute: (settings) {
-          if (settings.name == SummonRoutes.dashboard.path) {
-            return MaterialPageRoute(
-              settings: settings,
-              builder: (context) {
-                return const DashboardScreen();
-              },
-            );
-          }
+      child: PanelNavigationReset(
+        navigatorKey: _navigatorKey,
+        child: MaterialApp(
+          title: 'Summon',
+          navigatorKey: _navigatorKey,
+          debugShowCheckedModeBanner: false,
+          theme: SummonTheme.light,
+          darkTheme: SummonTheme.dark,
+          onGenerateRoute: (settings) {
+            if (settings.name == SummonRoutes.dashboard.path) {
+              return MaterialPageRoute(
+                settings: settings,
+                builder: (context) {
+                  return const DashboardScreen();
+                },
+              );
+            }
 
-          if (settings.name == SummonRoutes.appLibrary.path) {
-            return MaterialPageRoute(
-              settings: settings,
-              builder: (context) {
-                return const AppLibraryScreen();
-              },
-            );
-          }
+            if (settings.name == SummonRoutes.appLibrary.path) {
+              return MaterialPageRoute(
+                settings: settings,
+                builder: (context) {
+                  return const AppLibraryScreen();
+                },
+              );
+            }
 
-          if (settings.name == SummonRoutes.recordShortcut.path) {
-            final app = settings.arguments! as InstalledApp;
+            if (settings.name == SummonRoutes.recordShortcut.path) {
+              final app = settings.arguments! as InstalledApp;
 
-            return MaterialPageRoute(
-              settings: settings,
-              builder: (context) {
-                return RecordShortcutScreen(
-                  applicationName: app.name,
-                  applicationPath: app.path,
-                );
-              },
-            );
-          }
+              return MaterialPageRoute(
+                settings: settings,
+                builder: (context) {
+                  return RecordShortcutScreen(
+                    applicationName: app.name,
+                    applicationPath: app.path,
+                  );
+                },
+              );
+            }
 
-          return null;
-        },
+            return null;
+          },
+        ),
       ),
     );
   }

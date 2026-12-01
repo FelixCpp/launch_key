@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 class const SummonSearchField({
   required final String hintText,
   final TextEditingController? controller,
+  final FocusNode? focusNode,
   final bool autofocus = false,
   final ValueChanged<String>? onChanged,
   final Widget? trailing,
@@ -13,6 +14,7 @@ class const SummonSearchField({
   Widget build(BuildContext context) {
     return TextField(
       controller: controller,
+      focusNode: focusNode,
       autofocus: autofocus,
       onChanged: onChanged,
       textAlignVertical: .center,
