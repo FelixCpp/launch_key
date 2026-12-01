@@ -8,14 +8,12 @@ class const AppLibraryState({
   /// [installedApps] gefiltert nach [filterText], fertig zur Anzeige.
   required final List<InstalledApp> filteredApps,
   required final String filterText,
-  required final InstalledApp? selectedApp,
 }) with _$AppLibraryState {
   factory initial() {
     return const .new(
       installedApps: [],
       filteredApps: [],
       filterText: '',
-      selectedApp: null,
     );
   }
 }

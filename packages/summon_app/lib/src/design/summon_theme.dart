@@ -9,11 +9,15 @@ abstract final class SummonTheme._() {
   static ThemeData dark = _build(SummonSchemes.dark);
 
   static ThemeData _build(ColorScheme scheme) {
-    final textTheme = GoogleFonts.interTextTheme().apply(
-      displayColor: scheme.onSurface,
-      bodyColor: scheme.onSurface,
-      decorationColor: scheme.onSurface,
-    );
+    // Basis mit Geometrie (Größen, Gewichte, Zeilenhöhen): Die Standard-TextTheme von
+    // ThemeData enthält nur Farben/Familie – Größen kommen sonst erst in Theme.of() dazu,
+    // und das erreicht Komponenten-Themes wie appBarTheme.titleTextStyle nicht.
+    final textTheme = GoogleFonts.interTextTheme(Typography.englishLike2021)
+        .apply(
+          displayColor: scheme.onSurface,
+          bodyColor: scheme.onSurface,
+          decorationColor: scheme.onSurface,
+        );
 
     const border = OutlineInputBorder(
       borderRadius: SummonRadii.medium,
@@ -85,6 +89,14 @@ abstract final class SummonTheme._() {
           color: scheme.inverseSurface,
           borderRadius: SummonRadii.small,
         ),
+      ),
+      appBarTheme: AppBarThemeData(
+        centerTitle: false,
+        titleSpacing: 0,
+        titleTextStyle: textTheme.titleMedium,
+        elevation: 0,
+        backgroundColor: scheme.surface,
+        actionsPadding: const EdgeInsets.symmetric(horizontal: 8.0),
       ),
       extensions: [SummonColors.fromBrightness(scheme.brightness)],
     );

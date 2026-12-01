@@ -7,6 +7,7 @@ class const SummonSearchField({
   final FocusNode? focusNode,
   final bool autofocus = false,
   final ValueChanged<String>? onChanged,
+  final ValueChanged<String>? onSubmitted,
   final Widget? trailing,
   super.key,
 }) extends StatelessWidget {
@@ -17,6 +18,7 @@ class const SummonSearchField({
       focusNode: focusNode,
       autofocus: autofocus,
       onChanged: onChanged,
+      onSubmitted: onSubmitted,
       textAlignVertical: .center,
       decoration: InputDecoration(
         isDense: true,

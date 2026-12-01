@@ -56,15 +56,15 @@ extension AppLibraryEventPatterns on AppLibraryEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _OnRefresh value)?  onRefresh,TResult Function( _OnAppClicked value)?  onAppClicked,TResult Function( _OnFilterChanged value)?  onFilterChanged,TResult Function( _OnPickFromFiles value)?  onPickFromFiles,TResult Function( _OnConfirm value)?  onConfirm,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _OnRefresh value)?  onRefresh,TResult Function( _OnAppClicked value)?  onAppClicked,TResult Function( _OnFilterChanged value)?  onFilterChanged,TResult Function( _OnFilterSubmitted value)?  onFilterSubmitted,TResult Function( _OnPickFromFiles value)?  onPickFromFiles,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case _OnRefresh() when onRefresh != null:
 return onRefresh(_that);case _OnAppClicked() when onAppClicked != null:
 return onAppClicked(_that);case _OnFilterChanged() when onFilterChanged != null:
-return onFilterChanged(_that);case _OnPickFromFiles() when onPickFromFiles != null:
-return onPickFromFiles(_that);case _OnConfirm() when onConfirm != null:
-return onConfirm(_that);case _:
+return onFilterChanged(_that);case _OnFilterSubmitted() when onFilterSubmitted != null:
+return onFilterSubmitted(_that);case _OnPickFromFiles() when onPickFromFiles != null:
+return onPickFromFiles(_that);case _:
   return orElse();
 
 }
@@ -82,15 +82,15 @@ return onConfirm(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _OnRefresh value)  onRefresh,required TResult Function( _OnAppClicked value)  onAppClicked,required TResult Function( _OnFilterChanged value)  onFilterChanged,required TResult Function( _OnPickFromFiles value)  onPickFromFiles,required TResult Function( _OnConfirm value)  onConfirm,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _OnRefresh value)  onRefresh,required TResult Function( _OnAppClicked value)  onAppClicked,required TResult Function( _OnFilterChanged value)  onFilterChanged,required TResult Function( _OnFilterSubmitted value)  onFilterSubmitted,required TResult Function( _OnPickFromFiles value)  onPickFromFiles,}){
 final _that = this;
 switch (_that) {
 case _OnRefresh():
 return onRefresh(_that);case _OnAppClicked():
 return onAppClicked(_that);case _OnFilterChanged():
-return onFilterChanged(_that);case _OnPickFromFiles():
-return onPickFromFiles(_that);case _OnConfirm():
-return onConfirm(_that);}
+return onFilterChanged(_that);case _OnFilterSubmitted():
+return onFilterSubmitted(_that);case _OnPickFromFiles():
+return onPickFromFiles(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -104,15 +104,15 @@ return onConfirm(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _OnRefresh value)?  onRefresh,TResult? Function( _OnAppClicked value)?  onAppClicked,TResult? Function( _OnFilterChanged value)?  onFilterChanged,TResult? Function( _OnPickFromFiles value)?  onPickFromFiles,TResult? Function( _OnConfirm value)?  onConfirm,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _OnRefresh value)?  onRefresh,TResult? Function( _OnAppClicked value)?  onAppClicked,TResult? Function( _OnFilterChanged value)?  onFilterChanged,TResult? Function( _OnFilterSubmitted value)?  onFilterSubmitted,TResult? Function( _OnPickFromFiles value)?  onPickFromFiles,}){
 final _that = this;
 switch (_that) {
 case _OnRefresh() when onRefresh != null:
 return onRefresh(_that);case _OnAppClicked() when onAppClicked != null:
 return onAppClicked(_that);case _OnFilterChanged() when onFilterChanged != null:
-return onFilterChanged(_that);case _OnPickFromFiles() when onPickFromFiles != null:
-return onPickFromFiles(_that);case _OnConfirm() when onConfirm != null:
-return onConfirm(_that);case _:
+return onFilterChanged(_that);case _OnFilterSubmitted() when onFilterSubmitted != null:
+return onFilterSubmitted(_that);case _OnPickFromFiles() when onPickFromFiles != null:
+return onPickFromFiles(_that);case _:
   return null;
 
 }
@@ -129,14 +129,14 @@ return onConfirm(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  onRefresh,TResult Function( InstalledApp app)?  onAppClicked,TResult Function( String filter)?  onFilterChanged,TResult Function()?  onPickFromFiles,TResult Function()?  onConfirm,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  onRefresh,TResult Function( InstalledApp app)?  onAppClicked,TResult Function( String filter)?  onFilterChanged,TResult Function()?  onFilterSubmitted,TResult Function()?  onPickFromFiles,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _OnRefresh() when onRefresh != null:
 return onRefresh();case _OnAppClicked() when onAppClicked != null:
 return onAppClicked(_that.app);case _OnFilterChanged() when onFilterChanged != null:
-return onFilterChanged(_that.filter);case _OnPickFromFiles() when onPickFromFiles != null:
-return onPickFromFiles();case _OnConfirm() when onConfirm != null:
-return onConfirm();case _:
+return onFilterChanged(_that.filter);case _OnFilterSubmitted() when onFilterSubmitted != null:
+return onFilterSubmitted();case _OnPickFromFiles() when onPickFromFiles != null:
+return onPickFromFiles();case _:
   return orElse();
 
 }
@@ -154,14 +154,14 @@ return onConfirm();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  onRefresh,required TResult Function( InstalledApp app)  onAppClicked,required TResult Function( String filter)  onFilterChanged,required TResult Function()  onPickFromFiles,required TResult Function()  onConfirm,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  onRefresh,required TResult Function( InstalledApp app)  onAppClicked,required TResult Function( String filter)  onFilterChanged,required TResult Function()  onFilterSubmitted,required TResult Function()  onPickFromFiles,}) {final _that = this;
 switch (_that) {
 case _OnRefresh():
 return onRefresh();case _OnAppClicked():
 return onAppClicked(_that.app);case _OnFilterChanged():
-return onFilterChanged(_that.filter);case _OnPickFromFiles():
-return onPickFromFiles();case _OnConfirm():
-return onConfirm();}
+return onFilterChanged(_that.filter);case _OnFilterSubmitted():
+return onFilterSubmitted();case _OnPickFromFiles():
+return onPickFromFiles();}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -175,14 +175,14 @@ return onConfirm();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  onRefresh,TResult? Function( InstalledApp app)?  onAppClicked,TResult? Function( String filter)?  onFilterChanged,TResult? Function()?  onPickFromFiles,TResult? Function()?  onConfirm,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  onRefresh,TResult? Function( InstalledApp app)?  onAppClicked,TResult? Function( String filter)?  onFilterChanged,TResult? Function()?  onFilterSubmitted,TResult? Function()?  onPickFromFiles,}) {final _that = this;
 switch (_that) {
 case _OnRefresh() when onRefresh != null:
 return onRefresh();case _OnAppClicked() when onAppClicked != null:
 return onAppClicked(_that.app);case _OnFilterChanged() when onFilterChanged != null:
-return onFilterChanged(_that.filter);case _OnPickFromFiles() when onPickFromFiles != null:
-return onPickFromFiles();case _OnConfirm() when onConfirm != null:
-return onConfirm();case _:
+return onFilterChanged(_that.filter);case _OnFilterSubmitted() when onFilterSubmitted != null:
+return onFilterSubmitted();case _OnPickFromFiles() when onPickFromFiles != null:
+return onPickFromFiles();case _:
   return null;
 
 }
@@ -370,6 +370,38 @@ as String,
 /// @nodoc
 
 
+class _OnFilterSubmitted implements AppLibraryEvent {
+  const _OnFilterSubmitted();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OnFilterSubmitted);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'AppLibraryEvent.onFilterSubmitted()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
 class _OnPickFromFiles implements AppLibraryEvent {
   const _OnPickFromFiles();
   
@@ -391,38 +423,6 @@ int get hashCode => runtimeType.hashCode;
 @override
 String toString() {
     return 'AppLibraryEvent.onPickFromFiles()';
-}
-
-
-}
-
-
-
-
-/// @nodoc
-
-
-class _OnConfirm implements AppLibraryEvent {
-  const _OnConfirm();
-  
-
-
-
-
-
-
-@override
-bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OnConfirm);
-}
-
-
-@override
-int get hashCode => runtimeType.hashCode;
-
-@override
-String toString() {
-    return 'AppLibraryEvent.onConfirm()';
 }
 
 
@@ -722,20 +722,20 @@ $AppLibraryStateCopyWith<AppLibraryState> get copyWith => _$AppLibraryStateCopyW
 @override
 bool operator ==(Object other) {
   final _this = this as AppLibraryState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppLibraryState&&const DeepCollectionEquality().equals(other.installedApps, _this.installedApps)&&const DeepCollectionEquality().equals(other.filteredApps, _this.filteredApps)&&(identical(other.filterText, _this.filterText) || other.filterText == _this.filterText)&&(identical(other.selectedApp, _this.selectedApp) || other.selectedApp == _this.selectedApp));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppLibraryState&&const DeepCollectionEquality().equals(other.installedApps, _this.installedApps)&&const DeepCollectionEquality().equals(other.filteredApps, _this.filteredApps)&&(identical(other.filterText, _this.filterText) || other.filterText == _this.filterText));
 }
 
 
 @override
 int get hashCode {
   final _this = this as AppLibraryState;
-  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.installedApps),const DeepCollectionEquality().hash(_this.filteredApps),_this.filterText,_this.selectedApp);
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.installedApps),const DeepCollectionEquality().hash(_this.filteredApps),_this.filterText);
 }
 
 @override
 String toString() {
   final _this = this as AppLibraryState;
-  return 'AppLibraryState(installedApps: ${_this.installedApps}, filteredApps: ${_this.filteredApps}, filterText: ${_this.filterText}, selectedApp: ${_this.selectedApp})';
+  return 'AppLibraryState(installedApps: ${_this.installedApps}, filteredApps: ${_this.filteredApps}, filterText: ${_this.filterText})';
 }
 
 
@@ -746,11 +746,11 @@ abstract mixin class $AppLibraryStateCopyWith<$Res>  {
   factory $AppLibraryStateCopyWith(AppLibraryState value, $Res Function(AppLibraryState) _then) = _$AppLibraryStateCopyWithImpl;
 @useResult
 $Res call({
- List<InstalledApp> installedApps, List<InstalledApp> filteredApps, String filterText, InstalledApp? selectedApp
+ List<InstalledApp> installedApps, List<InstalledApp> filteredApps, String filterText
 });
 
 
-$InstalledAppCopyWith<$Res>? get selectedApp;
+
 
 }
 /// @nodoc
@@ -763,28 +763,15 @@ class _$AppLibraryStateCopyWithImpl<$Res>
 
 /// Create a copy of AppLibraryState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? installedApps = null,Object? filteredApps = null,Object? filterText = null,Object? selectedApp = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? installedApps = null,Object? filteredApps = null,Object? filterText = null,}) {
   return _then(AppLibraryState(
 installedApps: null == installedApps ? _self.installedApps : installedApps // ignore: cast_nullable_to_non_nullable
 as List<InstalledApp>,filteredApps: null == filteredApps ? _self.filteredApps : filteredApps // ignore: cast_nullable_to_non_nullable
 as List<InstalledApp>,filterText: null == filterText ? _self.filterText : filterText // ignore: cast_nullable_to_non_nullable
-as String,selectedApp: freezed == selectedApp ? _self.selectedApp : selectedApp // ignore: cast_nullable_to_non_nullable
-as InstalledApp?,
+as String,
   ));
 }
-/// Create a copy of AppLibraryState
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$InstalledAppCopyWith<$Res>? get selectedApp {
-    if (_self.selectedApp == null) {
-    return null;
-  }
 
-  return $InstalledAppCopyWith<$Res>(_self.selectedApp!, (value) {
-    return _then(_self.copyWith(selectedApp: value));
-  });
-}
 }
 
 

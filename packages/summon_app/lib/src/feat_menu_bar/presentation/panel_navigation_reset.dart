@@ -21,7 +21,7 @@ class const PanelNavigationReset({
         listener: (context, event) {
           event.when(
             onPanelHidden: () {
-              navigatorKey.currentState?.popUntil((route) => route.isFirst);
+              // navigatorKey.currentState?.popUntil((route) => route.isFirst);
             },
           );
         },

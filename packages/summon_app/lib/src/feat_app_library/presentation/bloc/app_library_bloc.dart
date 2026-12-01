@@ -31,8 +31,8 @@ class AppLibraryBloc(final AppLibraryRepository repository)
     }, transformer: droppable());
 
     on<_OnAppClicked>((event, emit) {
-      emit(state.copyWith(selectedApp: event.app));
-    }, transformer: restartable());
+      emitPresentation(.onNavigateForward(event.app));
+    }, transformer: droppable());
 
     on<_OnFilterChanged>((event, emit) {
       emit(
@@ -44,18 +44,18 @@ class AppLibraryBloc(final AppLibraryRepository repository)
       );
     }, transformer: sequential());
 
+    on<_OnFilterSubmitted>((event, emit) {
+      if (state.filteredApps.firstOrNull case final app?) {
+        emitPresentation(.onNavigateForward(app));
+      }
+    }, transformer: droppable());
+
     on<_OnPickFromFiles>((event, emit) {
       return pickAppFromDisk.after((app) {
         if (app != null) {
           emitPresentation(.onNavigateForward(app));
         }
       }).run();
-    }, transformer: droppable());
-
-    on<_OnConfirm>((event, emit) {
-      if (state.selectedApp case final app?) {
-        emitPresentation(.onNavigateForward(app));
-      }
     }, transformer: droppable());
   }
 
