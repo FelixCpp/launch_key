@@ -3,12 +3,9 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'summon_search_field.dart';
+import 'summon_spacings.dart';
 import 'summon_theme.dart';
 
-/// Untere Leiste mit Such-Umschalter: Links ein Such-Knopf (plus [leading]),
-/// rechtsbündig die [trailing]-Aktionen. Beim Suchen ersetzt ein Suchfeld die
-/// Aktionen; Escape oder der Schließen-Knopf leeren den Filter wieder.
-/// Enter im Suchfeld meldet [onSubmitted].
 class const SummonSearchBottomBar({
   required final String searchHint,
   required final ValueChanged<String> onFilterChanged,
@@ -48,7 +45,7 @@ class _SummonSearchBottomBarState extends State<SummonSearchBottomBar> {
       children: [
         const Divider(),
         Padding(
-          padding: const EdgeInsets.only(left: 8.0, right: 8.0, bottom: 8.0),
+          padding: SummonSpacings.barPadding,
           child: AnimatedSwitcher(
             duration: const .new(milliseconds: 200),
             child: _isSearching
@@ -59,7 +56,7 @@ class _SummonSearchBottomBarState extends State<SummonSearchBottomBar> {
                           _closeSearch,
                     },
                     child: Row(
-                      spacing: 12.0,
+                      spacing: SummonSpacings.m,
                       children: [
                         Expanded(
                           child: SummonSearchField(
@@ -80,7 +77,7 @@ class _SummonSearchBottomBarState extends State<SummonSearchBottomBar> {
                   )
                 : Row(
                     key: const ValueKey('actions'),
-                    spacing: 12.0,
+                    spacing: SummonSpacings.m,
                     children: [
                       SummonBarIconButton(
                         icon: CupertinoIcons.search,
@@ -91,7 +88,7 @@ class _SummonSearchBottomBarState extends State<SummonSearchBottomBar> {
                       Expanded(
                         child: Row(
                           mainAxisAlignment: .end,
-                          spacing: 12.0,
+                          spacing: SummonSpacings.m,
                           children: [
                             for (final action in widget.trailing)
                               Flexible(child: action),
@@ -107,7 +104,6 @@ class _SummonSearchBottomBarState extends State<SummonSearchBottomBar> {
   }
 }
 
-/// Runder Icon-Knopf im Stil der [SummonSearchBottomBar].
 class const SummonBarIconButton({
   required final IconData icon,
   required final String tooltip,

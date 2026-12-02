@@ -1,6 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'summon_spacings.dart';
+
 class const SummonSearchField({
   required final String hintText,
   final TextEditingController? controller,
@@ -23,10 +25,12 @@ class const SummonSearchField({
       decoration: InputDecoration(
         isDense: true,
         hintText: hintText,
-        contentPadding: const EdgeInsets.symmetric(vertical: 8),
+        contentPadding: const EdgeInsets.symmetric(
+          vertical: SummonSpacings.s,
+        ),
         prefixIconConstraints: const BoxConstraints(),
         prefixIcon: const Padding(
-          padding: EdgeInsets.only(left: 8, right: 6),
+          padding: EdgeInsets.symmetric(horizontal: SummonSpacings.s),
           child: Icon(CupertinoIcons.search, size: 18),
         ),
         suffixIconConstraints: const BoxConstraints(maxHeight: 28),
@@ -35,11 +39,14 @@ class const SummonSearchField({
           children: [
             if (trailing case final trailing?)
               Padding(
-                padding: const EdgeInsets.only(left: 4, right: 6),
+                padding: const EdgeInsets.only(
+                  left: SummonSpacings.xs,
+                  right: SummonSpacings.s,
+                ),
                 child: trailing,
               )
             else
-              const SizedBox(width: 8),
+              const SizedBox(width: SummonSpacings.s),
           ],
         ),
       ),

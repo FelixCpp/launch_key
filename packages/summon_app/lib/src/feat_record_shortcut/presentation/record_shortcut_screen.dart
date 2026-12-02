@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../design/summon_spacings.dart';
 import '../../domain_models/shortcut_key.dart';
 import '../../feat_app_icon/presentation/app_icon.dart';
 import '../data/datasources/local_record_shortcut_datasource.dart';
@@ -80,10 +81,10 @@ class _ContentState extends State<_Content> {
         title: const Text('Shortcut settings'),
       ),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: SummonSpacings.pagePadding,
         children: [
           _SelectedApp(applicationPath: state.applicationPath),
-          const SizedBox(height: 16),
+          const SizedBox(height: SummonSpacings.l),
           TextField(
             controller: _nameController,
             decoration: const InputDecoration(labelText: 'Name'),
@@ -92,7 +93,7 @@ class _ContentState extends State<_Content> {
                   .add(.onNameChanged(name: name));
             },
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: SummonSpacings.l),
           _KeyRecorder(
             shortcutKey: state.key,
             onRecorded: (key) {
@@ -100,7 +101,7 @@ class _ContentState extends State<_Content> {
                   .add(.onKeyRecorded(key));
             },
           ),
-          const SizedBox(height: 24),
+          const SizedBox(height: SummonSpacings.xl),
           FilledButton(
             onPressed: state.canSave
                 ? () {
@@ -192,7 +193,7 @@ class _KeyRecorderState extends State<_KeyRecorder> {
               child: Row(
                 children: [
                   const Icon(CupertinoIcons.keyboard),
-                  const SizedBox(width: 8),
+                  const SizedBox(width: SummonSpacings.s),
                   if (key != null) Text(key.label),
                 ],
               ),

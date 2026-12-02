@@ -6,6 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../design/summon_search_bottom_bar.dart';
+import '../../design/summon_spacings.dart';
 import '../../design/summon_theme.dart';
 import '../../feat_app_icon/presentation/app_icon.dart';
 import '../../navigation/summon_routes.dart';
@@ -113,7 +114,7 @@ class const _AppLibraryAppBar()
             color: context.colors.onSurfaceVariant,
           ),
         ),
-        const SizedBox(width: 12),
+        const SizedBox(width: SummonSpacings.m),
         Container(
           width: 20,
           height: 5,
@@ -122,7 +123,7 @@ class const _AppLibraryAppBar()
             borderRadius: .circular(2.5),
           ),
         ),
-        const SizedBox(width: 6),
+        const SizedBox(width: SummonSpacings.xs),
         Container(
           width: 20,
           height: 5,
@@ -142,7 +143,7 @@ class const _InstalledAppsList({
   @override
   Widget build(BuildContext context) {
     return ListView.builder(
-      padding: const .symmetric(horizontal: 12, vertical: 8.0),
+      padding: SummonSpacings.listPadding,
       itemCount: installedApps.length,
       itemBuilder: (context, index) {
         final installedApp = installedApps[index];

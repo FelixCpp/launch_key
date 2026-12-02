@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../design/summon_search_bottom_bar.dart';
 import '../../design/summon_shapes.dart';
+import '../../design/summon_spacings.dart';
 import '../../design/summon_theme.dart';
 import '../../domain_models/shortcut.dart';
 import '../../feat_app_icon/presentation/app_icon.dart';
@@ -166,6 +167,7 @@ class const _ShortcutList({
   @override
   Widget build(BuildContext context) {
     return ListView.builder(
+      padding: SummonSpacings.listPadding,
       itemCount: shortcuts.length,
       itemBuilder: (context, index) {
         final shortcut = shortcuts[index];
@@ -198,12 +200,12 @@ class const _KeyCombo({
   Widget build(BuildContext context) {
     return Row(
       mainAxisSize: .min,
-      spacing: 4.0,
+      spacing: SummonSpacings.xs,
       children: [
         for (final key in keys)
           Container(
             constraints: const BoxConstraints(minWidth: 24, minHeight: 24),
-            padding: const EdgeInsets.symmetric(horizontal: 6),
+            padding: const EdgeInsets.symmetric(horizontal: SummonSpacings.xs),
             alignment: .center,
             decoration: BoxDecoration(
               borderRadius: SummonRadii.small,

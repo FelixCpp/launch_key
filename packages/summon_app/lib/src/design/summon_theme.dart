@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'summon_colors.dart';
 import 'summon_shapes.dart';
+import 'summon_spacings.dart';
 
 abstract final class SummonTheme._() {
   static ThemeData light = _build(SummonSchemes.light);
@@ -96,7 +97,7 @@ abstract final class SummonTheme._() {
         titleTextStyle: textTheme.titleMedium,
         elevation: 0,
         backgroundColor: scheme.surface,
-        actionsPadding: const EdgeInsets.symmetric(horizontal: 8.0),
+        actionsPadding: SummonSpacings.appBarActionsPadding,
       ),
       extensions: [SummonColors.fromBrightness(scheme.brightness)],
     );

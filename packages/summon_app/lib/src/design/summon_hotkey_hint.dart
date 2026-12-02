@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'summon_shapes.dart';
+import 'summon_spacings.dart';
 import 'summon_theme.dart';
 
 /// Keycap-Badge für einen Tastaturbefehl, z.B. `⌘F`.
@@ -14,7 +15,10 @@ class const SummonHotkeyHint({
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
+      padding: const EdgeInsets.symmetric(
+        horizontal: SummonSpacings.xs,
+        vertical: SummonSpacings.xxs,
+      ),
       decoration: BoxDecoration(
         color: context.colors.surfaceContainerLowest,
         borderRadius: SummonRadii.small,
