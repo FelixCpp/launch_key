@@ -5,6 +5,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../design/summon_key_cap.dart';
 import '../../design/summon_search_bottom_bar.dart';
 import '../../design/summon_shapes.dart';
 import '../../design/summon_spacings.dart';
@@ -101,8 +102,6 @@ class const _DashboardAppBar({
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      toolbarHeight: preferredSize.height,
-      titleSpacing: 0.0,
       leading: Center(
         child: Container(
           width: 36,
@@ -118,7 +117,6 @@ class const _DashboardAppBar({
           ),
         ),
       ),
-      centerTitle: false,
       title: Column(
         crossAxisAlignment: .start,
         children: [
@@ -202,18 +200,7 @@ class const _KeyCombo({
       mainAxisSize: .min,
       spacing: SummonSpacings.xs,
       children: [
-        for (final key in keys)
-          Container(
-            constraints: const BoxConstraints(minWidth: 24, minHeight: 24),
-            padding: const EdgeInsets.symmetric(horizontal: SummonSpacings.xs),
-            alignment: .center,
-            decoration: BoxDecoration(
-              borderRadius: SummonRadii.small,
-              border: .all(color: context.colors.outlineVariant),
-              color: context.colors.surfaceContainerHigh,
-            ),
-            child: Text(key, style: context.textTheme.labelMedium),
-          ),
+        for (final key in keys) SummonKeyCap(label: key),
       ],
     );
   }

@@ -20,13 +20,28 @@ class RecordShortcutBloc(
 }) extends Bloc<RecordShortcutEvent, RecordShortcutState>
     with BlocPresentationMixin<RecordShortcutState, RecordShortcutUiEvent> {
   final addShortcut = AddShortcutInteractor(repository);
+  var _isRecording = false;
 
   this
     : super(
-        .initial(name: applicationName, applicationPath: applicationPath),
+        .initial(
+          name: applicationName,
+          applicationPath: applicationPath,
+        ),
       ) {
-    on<_OnSetup>((event, emit) {
-      return syncRepository.startRecording();
+    on<_OnRecordingStarted>((event, emit) async {
+      if (_isRecording) {
+        return;
+      }
+      _isRecording = true;
+      await syncRepository.startRecording();
+    });
+    on<_OnRecordingStopped>((event, emit) async {
+      if (!_isRecording) {
+        return;
+      }
+      _isRecording = false;
+      await syncRepository.stopRecording();
     });
     on<_OnNameChanged>((event, emit) {
       emit(state.copyWith(name: event.name));
@@ -55,7 +70,10 @@ class RecordShortcutBloc(
 
   @override
   Future<void> close() async {
-    await syncRepository.stopRecording();
+    if (_isRecording) {
+      _isRecording = false;
+      await syncRepository.stopRecording();
+    }
     return super.close();
   }
 }

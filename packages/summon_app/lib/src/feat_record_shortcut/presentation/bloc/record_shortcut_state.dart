@@ -22,7 +22,7 @@ class const RecordShortcutState({
   bool get canSave {
     return name.trim().isNotEmpty &&
         applicationPath.trim().isNotEmpty &&
-        key != null &&
+        key?.hasModifier == true &&
         !isSaving;
   }
 }

@@ -2,7 +2,8 @@ part of 'record_shortcut_bloc.dart';
 
 @freezed
 sealed class RecordShortcutEvent with _$RecordShortcutEvent {
-  const factory onSetup() = _OnSetup;
+  const factory onRecordingStarted() = _OnRecordingStarted;
+  const factory onRecordingStopped() = _OnRecordingStopped;
   const factory onNameChanged({
     required String name,
   }) = _OnNameChanged;

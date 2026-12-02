@@ -10,6 +10,8 @@ abstract final class SummonSpacings._() {
   static const xxl = 32.0;
 
   static const pagePadding = EdgeInsets.all(l);
+  static const cardPadding = EdgeInsets.all(m);
+  static const chipPadding = EdgeInsets.symmetric(horizontal: s, vertical: s);
   static const listPadding = EdgeInsets.symmetric(horizontal: m, vertical: s);
   static const barPadding = EdgeInsets.all(m);
   static const appBarActionsPadding = EdgeInsets.symmetric(horizontal: s);

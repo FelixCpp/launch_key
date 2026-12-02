@@ -1,5 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import 'shortcut_key_modifier.dart';
+
 part 'shortcut_key.freezed.dart';
 
 @freezed
@@ -10,14 +12,34 @@ class const ShortcutKey({
   required final bool isCtrl,
   required final bool isOption,
 }) with _$ShortcutKey {
-  /// Display symbols in macOS order: \u2303 \u2325 \u21E7 \u2318, followed by the key.
   List<String> get displayCodes {
     return [
-      if (isCtrl) "\u2303",
-      if (isOption) "\u2325",
-      if (isShift) "\u21E7",
-      if (isCmd) "\u2318",
+      for (final modifier in ShortcutKeyModifier.values)
+        if (has(modifier)) modifier.displayValue,
       letter.toUpperCase(),
     ];
+  }
+
+  bool has(ShortcutKeyModifier modifier) {
+    return switch (modifier) {
+      .ctrl => isCtrl,
+      .option => isOption,
+      .shift => isShift,
+      .cmd => isCmd,
+    };
+  }
+
+  /// Ein globales Kürzel ohne Sondertaste würde normales Tippen abfangen.
+  bool get hasModifier => ShortcutKeyModifier.values.any(has);
+
+  int get modifierCount => ShortcutKeyModifier.values.where(has).length;
+
+  ShortcutKey toggled(ShortcutKeyModifier modifier) {
+    return switch (modifier) {
+      .ctrl => copyWith(isCtrl: !isCtrl),
+      .option => copyWith(isOption: !isOption),
+      .shift => copyWith(isShift: !isShift),
+      .cmd => copyWith(isCmd: !isCmd),
+    };
   }
 }

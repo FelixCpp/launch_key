@@ -5,9 +5,10 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../design/summon_back_button.dart';
 import '../../design/summon_search_bottom_bar.dart';
 import '../../design/summon_spacings.dart';
-import '../../design/summon_theme.dart';
+import '../../design/summon_step_indicator.dart';
 import '../../feat_app_icon/presentation/app_icon.dart';
 import '../../navigation/summon_routes.dart';
 import '../data/repositories/app_library_repository_impl.dart';
@@ -71,9 +72,9 @@ class const _Content({
               .add(const .onFilterSubmitted());
         },
         leading: [
-          SummonBarIconButton(
-            icon: CupertinoIcons.folder,
+          IconButton(
             tooltip: 'Im Finder wählen…',
+            icon: const Icon(CupertinoIcons.folder),
             onPressed: () {
               BlocProvider.of<AppLibraryBloc>(context)
                   .add(const .onPickFromFiles());
@@ -94,45 +95,9 @@ class const _AppLibraryAppBar()
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      toolbarHeight: preferredSize.height,
-      leading: IconButton(
-        style: IconButton.styleFrom(
-          backgroundColor: context.colors.surfaceContainer,
-          foregroundColor: context.colors.onSurfaceVariant,
-        ),
-        tooltip: 'Zurück',
-        onPressed: () {
-          Navigator.of(context).pop();
-        },
-        icon: Icon(CupertinoIcons.chevron_back),
-      ),
+      leading: const SummonBackButton(),
       title: Text('App hinzufügen'),
-      actions: [
-        Text(
-          "Schritt 1 von 2",
-          style: context.textTheme.labelSmall?.copyWith(
-            color: context.colors.onSurfaceVariant,
-          ),
-        ),
-        const SizedBox(width: SummonSpacings.m),
-        Container(
-          width: 20,
-          height: 5,
-          decoration: BoxDecoration(
-            color: context.colors.primary,
-            borderRadius: .circular(2.5),
-          ),
-        ),
-        const SizedBox(width: SummonSpacings.xs),
-        Container(
-          width: 20,
-          height: 5,
-          decoration: BoxDecoration(
-            color: context.colors.surfaceContainerHighest,
-            borderRadius: .circular(2.5),
-          ),
-        ),
-      ],
+      actions: const [SummonStepIndicator(current: 1, total: 2)],
     );
   }
 }
@@ -155,11 +120,7 @@ class const _InstalledAppsList({
             overflow: .ellipsis,
             maxLines: 1,
           ),
-          trailing: Icon(
-            CupertinoIcons.chevron_right,
-            size: 16,
-            color: context.colors.onSurfaceVariant,
-          ),
+          trailing: const Icon(CupertinoIcons.chevron_right, size: 16),
           onTap: () {
             BlocProvider.of<AppLibraryBloc>(context)
                 .add(.onAppClicked(installedApp));

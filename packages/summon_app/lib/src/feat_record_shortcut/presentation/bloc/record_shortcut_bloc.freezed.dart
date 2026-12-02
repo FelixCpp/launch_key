@@ -261,11 +261,12 @@ extension RecordShortcutEventPatterns on RecordShortcutEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _OnSetup value)?  onSetup,TResult Function( _OnNameChanged value)?  onNameChanged,TResult Function( _OnKeyRecorded value)?  onKeyRecorded,TResult Function( _OnSave value)?  onSave,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _OnRecordingStarted value)?  onRecordingStarted,TResult Function( _OnRecordingStopped value)?  onRecordingStopped,TResult Function( _OnNameChanged value)?  onNameChanged,TResult Function( _OnKeyRecorded value)?  onKeyRecorded,TResult Function( _OnSave value)?  onSave,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
-case _OnSetup() when onSetup != null:
-return onSetup(_that);case _OnNameChanged() when onNameChanged != null:
+case _OnRecordingStarted() when onRecordingStarted != null:
+return onRecordingStarted(_that);case _OnRecordingStopped() when onRecordingStopped != null:
+return onRecordingStopped(_that);case _OnNameChanged() when onNameChanged != null:
 return onNameChanged(_that);case _OnKeyRecorded() when onKeyRecorded != null:
 return onKeyRecorded(_that);case _OnSave() when onSave != null:
 return onSave(_that);case _:
@@ -286,11 +287,12 @@ return onSave(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _OnSetup value)  onSetup,required TResult Function( _OnNameChanged value)  onNameChanged,required TResult Function( _OnKeyRecorded value)  onKeyRecorded,required TResult Function( _OnSave value)  onSave,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _OnRecordingStarted value)  onRecordingStarted,required TResult Function( _OnRecordingStopped value)  onRecordingStopped,required TResult Function( _OnNameChanged value)  onNameChanged,required TResult Function( _OnKeyRecorded value)  onKeyRecorded,required TResult Function( _OnSave value)  onSave,}){
 final _that = this;
 switch (_that) {
-case _OnSetup():
-return onSetup(_that);case _OnNameChanged():
+case _OnRecordingStarted():
+return onRecordingStarted(_that);case _OnRecordingStopped():
+return onRecordingStopped(_that);case _OnNameChanged():
 return onNameChanged(_that);case _OnKeyRecorded():
 return onKeyRecorded(_that);case _OnSave():
 return onSave(_that);}
@@ -307,11 +309,12 @@ return onSave(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _OnSetup value)?  onSetup,TResult? Function( _OnNameChanged value)?  onNameChanged,TResult? Function( _OnKeyRecorded value)?  onKeyRecorded,TResult? Function( _OnSave value)?  onSave,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _OnRecordingStarted value)?  onRecordingStarted,TResult? Function( _OnRecordingStopped value)?  onRecordingStopped,TResult? Function( _OnNameChanged value)?  onNameChanged,TResult? Function( _OnKeyRecorded value)?  onKeyRecorded,TResult? Function( _OnSave value)?  onSave,}){
 final _that = this;
 switch (_that) {
-case _OnSetup() when onSetup != null:
-return onSetup(_that);case _OnNameChanged() when onNameChanged != null:
+case _OnRecordingStarted() when onRecordingStarted != null:
+return onRecordingStarted(_that);case _OnRecordingStopped() when onRecordingStopped != null:
+return onRecordingStopped(_that);case _OnNameChanged() when onNameChanged != null:
 return onNameChanged(_that);case _OnKeyRecorded() when onKeyRecorded != null:
 return onKeyRecorded(_that);case _OnSave() when onSave != null:
 return onSave(_that);case _:
@@ -331,10 +334,11 @@ return onSave(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  onSetup,TResult Function( String name)?  onNameChanged,TResult Function( ShortcutKey key)?  onKeyRecorded,TResult Function()?  onSave,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  onRecordingStarted,TResult Function()?  onRecordingStopped,TResult Function( String name)?  onNameChanged,TResult Function( ShortcutKey key)?  onKeyRecorded,TResult Function()?  onSave,required TResult orElse(),}) {final _that = this;
 switch (_that) {
-case _OnSetup() when onSetup != null:
-return onSetup();case _OnNameChanged() when onNameChanged != null:
+case _OnRecordingStarted() when onRecordingStarted != null:
+return onRecordingStarted();case _OnRecordingStopped() when onRecordingStopped != null:
+return onRecordingStopped();case _OnNameChanged() when onNameChanged != null:
 return onNameChanged(_that.name);case _OnKeyRecorded() when onKeyRecorded != null:
 return onKeyRecorded(_that.key);case _OnSave() when onSave != null:
 return onSave();case _:
@@ -355,10 +359,11 @@ return onSave();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  onSetup,required TResult Function( String name)  onNameChanged,required TResult Function( ShortcutKey key)  onKeyRecorded,required TResult Function()  onSave,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  onRecordingStarted,required TResult Function()  onRecordingStopped,required TResult Function( String name)  onNameChanged,required TResult Function( ShortcutKey key)  onKeyRecorded,required TResult Function()  onSave,}) {final _that = this;
 switch (_that) {
-case _OnSetup():
-return onSetup();case _OnNameChanged():
+case _OnRecordingStarted():
+return onRecordingStarted();case _OnRecordingStopped():
+return onRecordingStopped();case _OnNameChanged():
 return onNameChanged(_that.name);case _OnKeyRecorded():
 return onKeyRecorded(_that.key);case _OnSave():
 return onSave();}
@@ -375,10 +380,11 @@ return onSave();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  onSetup,TResult? Function( String name)?  onNameChanged,TResult? Function( ShortcutKey key)?  onKeyRecorded,TResult? Function()?  onSave,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  onRecordingStarted,TResult? Function()?  onRecordingStopped,TResult? Function( String name)?  onNameChanged,TResult? Function( ShortcutKey key)?  onKeyRecorded,TResult? Function()?  onSave,}) {final _that = this;
 switch (_that) {
-case _OnSetup() when onSetup != null:
-return onSetup();case _OnNameChanged() when onNameChanged != null:
+case _OnRecordingStarted() when onRecordingStarted != null:
+return onRecordingStarted();case _OnRecordingStopped() when onRecordingStopped != null:
+return onRecordingStopped();case _OnNameChanged() when onNameChanged != null:
 return onNameChanged(_that.name);case _OnKeyRecorded() when onKeyRecorded != null:
 return onKeyRecorded(_that.key);case _OnSave() when onSave != null:
 return onSave();case _:
@@ -392,8 +398,8 @@ return onSave();case _:
 /// @nodoc
 
 
-class _OnSetup implements RecordShortcutEvent {
-  const _OnSetup();
+class _OnRecordingStarted implements RecordShortcutEvent {
+  const _OnRecordingStarted();
   
 
 
@@ -403,7 +409,7 @@ class _OnSetup implements RecordShortcutEvent {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OnSetup);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OnRecordingStarted);
 }
 
 
@@ -412,7 +418,39 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-    return 'RecordShortcutEvent.onSetup()';
+    return 'RecordShortcutEvent.onRecordingStarted()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class _OnRecordingStopped implements RecordShortcutEvent {
+  const _OnRecordingStopped();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OnRecordingStopped);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'RecordShortcutEvent.onRecordingStopped()';
 }
 
 

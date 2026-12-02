@@ -11,7 +11,5 @@ import 'package:pigeon/pigeon.dart';
 )
 @HostApi()
 abstract class AppActivityHostApi {
-  /// Schaltet Summon aktiv (`true`) oder stumm (`false`). Stumm bleiben alle Hotkeys
-  /// registriert, Tastendrücke werden aber still geschluckt, statt Apps zu starten.
   void setActive(bool isActive);
 }

@@ -34,6 +34,22 @@ abstract final class SummonTheme._() {
       visualDensity: .standard,
     );
 
+    // Summons Standard für Text- und Icon-Buttons: dezent gefüllt statt transparent.
+    // `styleFrom` leitet daraus auch Disabled-, Hover- und Pressed-Farben ab. Ein explizites
+    // `style` am Widget gewinnt weiterhin – auch gegenüber Varianten wie `IconButton.filled`.
+    final subtleTextButtonStyle = buttonStyle.merge(
+      TextButton.styleFrom(
+        backgroundColor: scheme.surfaceContainer,
+        foregroundColor: scheme.onSurfaceVariant,
+      ),
+    );
+    final subtleIconButtonStyle = buttonStyle.merge(
+      IconButton.styleFrom(
+        backgroundColor: scheme.surfaceContainer,
+        foregroundColor: scheme.onSurfaceVariant,
+      ),
+    );
+
     return ThemeData(
       useMaterial3: true,
       brightness: scheme.brightness,
@@ -59,11 +75,11 @@ abstract final class SummonTheme._() {
       ),
       visualDensity: .standard,
       materialTapTargetSize: .shrinkWrap,
-      textButtonTheme: const TextButtonThemeData(style: buttonStyle),
+      textButtonTheme: TextButtonThemeData(style: subtleTextButtonStyle),
       filledButtonTheme: const FilledButtonThemeData(style: buttonStyle),
       outlinedButtonTheme: const OutlinedButtonThemeData(style: buttonStyle),
       elevatedButtonTheme: const ElevatedButtonThemeData(style: buttonStyle),
-      iconButtonTheme: const IconButtonThemeData(style: buttonStyle),
+      iconButtonTheme: IconButtonThemeData(style: subtleIconButtonStyle),
       segmentedButtonTheme: const SegmentedButtonThemeData(style: buttonStyle),
       floatingActionButtonTheme: const FloatingActionButtonThemeData(
         shape: SummonShapes.medium,
@@ -79,12 +95,35 @@ abstract final class SummonTheme._() {
       menuTheme: const MenuThemeData(
         style: MenuStyle(shape: WidgetStatePropertyAll(SummonShapes.medium)),
       ),
-      listTileTheme: const ListTileThemeData(shape: SummonShapes.medium),
+      listTileTheme: ListTileThemeData(
+        shape: SummonShapes.medium,
+        iconColor: scheme.onSurfaceVariant,
+      ),
       cardTheme: const CardThemeData(shape: SummonShapes.large),
       dialogTheme: const DialogThemeData(shape: SummonShapes.large),
       bottomSheetTheme: const BottomSheetThemeData(shape: SummonShapes.large),
       snackBarTheme: const SnackBarThemeData(shape: SummonShapes.medium),
-      chipTheme: const ChipThemeData(shape: SummonShapes.small),
+      // Auswahl wird über Farbe und Rahmen gezeigt, nicht über ein Häkchen.
+      chipTheme: ChipThemeData(
+        shape: SummonShapes.medium,
+        showCheckmark: false,
+        padding: SummonSpacings.chipPadding,
+        labelPadding: EdgeInsets.zero,
+        color: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? scheme.primary.withValues(alpha: 0.14)
+              : scheme.surfaceContainer,
+        ),
+        // Rahmen immer vorhanden (unausgewählt transparent), damit sich die Breite des
+        // Chips beim Umschalten nicht ändert und ein umgebendes Wrap nicht neu umbricht.
+        side: WidgetStateBorderSide.resolveWith(
+          (states) => BorderSide(
+            color: states.contains(WidgetState.selected)
+                ? scheme.primary
+                : Colors.transparent,
+          ),
+        ),
+      ),
       tooltipTheme: TooltipThemeData(
         decoration: BoxDecoration(
           color: scheme.inverseSurface,
