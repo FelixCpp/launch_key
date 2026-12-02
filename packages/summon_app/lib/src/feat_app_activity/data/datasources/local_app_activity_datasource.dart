@@ -30,6 +30,6 @@ final class LocalAppActivityDatasource(super.attachedDatabase)
   }
 
   SimpleSelectStatement<$AppActivityTableTable, AppActivityEntity> _query() {
-    return select(appActivityTable)..where((it) => it.id.equals(_rowId));
+    return select(appActivityTable)..where((table) => table.id.equals(_rowId));
   }
 }

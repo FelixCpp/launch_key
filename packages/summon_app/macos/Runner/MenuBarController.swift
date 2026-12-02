@@ -16,6 +16,8 @@ final class MenuBarController: NSObject, NSMenuDelegate {
     static let panelSize = NSSize(width: 400.0, height: 560.0)
     /// Abstand zur Menüleiste und zum Bildschirmrand.
     static let margin: CGFloat = 8.0
+    /// Ausblenden wie bei System-Menüs: kurz ausfaden statt hart verschwinden.
+    static let fadeOutDuration: TimeInterval = 0.15
   }
 
   private let engine: FlutterEngine
@@ -31,6 +33,19 @@ final class MenuBarController: NSObject, NSMenuDelegate {
 
   /// Anzahl der gerade offenen eigenen Systemdialoge.
   private var systemDialogCount = 0
+
+  /// Beobachter, die nur bei sichtbarem Panel aktiv sind (siehe `startDismissMonitors()`).
+  private var globalClickMonitor: Any?
+  private var menuTrackingObserver: NSObjectProtocol?
+  private var spaceChangeObserver: NSObjectProtocol?
+
+  /// Zählt jedes Ein- und Ausblenden hoch. Ein laufendes Ausfaden prüft damit, ob das Panel
+  /// zwischenzeitlich wieder geöffnet wurde, und lässt es dann stehen.
+  private var visibilityGeneration = 0
+
+  /// Gilt aus Sicht des Nutzers als offen – auch während das Panel noch ausfadet und
+  /// `panel.isVisible` deshalb noch `true` liefert.
+  private var isPanelShown = false
 
   override init() {
     engine = FlutterEngine(name: "summon", project: nil, allowHeadlessExecution: true)
@@ -65,7 +80,7 @@ final class MenuBarController: NSObject, NSMenuDelegate {
   // MARK: - Panel
 
   func togglePanel() {
-    if panel.isVisible {
+    if isPanelShown {
       hidePanel()
     } else {
       showPanel()
@@ -73,22 +88,59 @@ final class MenuBarController: NSObject, NSMenuDelegate {
   }
 
   func showPanel() {
+    visibilityGeneration += 1
+    let wasShown = isPanelShown
+    isPanelShown = true
+
     panel.setFrameOrigin(panelOrigin())
+    panel.alphaValue = 1.0
+    // Wurde Summon beim letzten Schließen versteckt (siehe `hidePanel()`), muss die App erst
+    // wieder sichtbar werden – sonst bliebe auch das Panel unsichtbar.
+    if NSApp.isHidden {
+      NSApp.unhideWithoutActivation()
+    }
     // Ohne Aktivierung bliebe die Tastatur bei der vorherigen App – Summon ist als
     // Menüleisten-App (`LSUIElement`) sonst nie vorne.
     NSApp.activate(ignoringOtherApps: true)
     panel.makeKeyAndOrderFront(nil)
     panel.invalidateShadow()
     statusItem.button?.highlight(true)
-    menuBarChannel.notifyPanelVisibility(isVisible: true)
+    startDismissMonitors()
+
+    if !wasShown {
+      menuBarChannel.notifyPanelVisibility(isVisible: true)
+    }
   }
 
   func hidePanel() {
-    guard panel.isVisible else { return }
+    guard isPanelShown else { return }
 
-    panel.orderOut(nil)
+    visibilityGeneration += 1
+    let generation = visibilityGeneration
+    isPanelShown = false
+
+    stopDismissMonitors()
     statusItem.button?.highlight(false)
     menuBarChannel.notifyPanelVisibility(isVisible: false)
+
+    // Wie bei System-Menüs: Ist Summon beim Schließen noch die aktive App (Escape, Klick auf
+    // das eigene Symbol, fremdes Menüleisten-Symbol), bekommt die zuvor aktive App den Fokus
+    // zurück. Sonst landen Tastatureingaben im Nichts, bis der Nutzer irgendwo hinklickt.
+    let shouldReturnFocus = NSApp.isActive && systemDialogCount == 0
+
+    NSAnimationContext.runAnimationGroup({ context in
+      context.duration = Metrics.fadeOutDuration
+      panel.animator().alphaValue = 0.0
+    }, completionHandler: { [weak self] in
+      guard let self, self.visibilityGeneration == generation else { return }
+
+      self.panel.orderOut(nil)
+      self.panel.alphaValue = 1.0
+      if shouldReturnFocus && NSApp.isActive {
+        // `hide` statt `deactivate`: Nur so aktiviert macOS zuverlässig die vorherige App.
+        NSApp.hide(nil)
+      }
+    })
   }
 
   /// Klammert einen eigenen Systemdialog (z. B. die Dateiauswahl). In der Sandbox läuft
@@ -136,6 +188,61 @@ final class MenuBarController: NSObject, NSMenuDelegate {
       guard let self, self.systemDialogCount == 0 else { return }
       self.hidePanel()
     }
+  }
+
+  /// Fremde Menüleisten-Symbole und Menüs aktivieren ihre App oft nicht – Summon verliert
+  /// dann nie den Fokus und `didResignActiveNotification` bleibt aus. System-Popover und
+  /// -Menüs schließen sich trotzdem; diese Beobachter bilden das nach.
+  private func startDismissMonitors() {
+    guard globalClickMonitor == nil else { return }
+
+    // Globale Monitore sehen nur Ereignisse, die an andere Apps gehen – Klicks ins Panel
+    // oder auf das eigene Symbol kommen hier also nicht an. Für Mausereignisse braucht es
+    // anders als für Tastaturereignisse keine Bedienungshilfen-Freigabe.
+    globalClickMonitor = NSEvent.addGlobalMonitorForEvents(
+      matching: [.leftMouseDown, .rightMouseDown, .otherMouseDown]
+    ) { [weak self] _ in
+      self?.dismissForExternalInteraction()
+    }
+
+    // Wird systemweit gesendet, sobald irgendein Menü aufgeht – auch per Tastatur oder
+    // VoiceOver, wo kein Mausklick zu sehen ist.
+    menuTrackingObserver = DistributedNotificationCenter.default().addObserver(
+      forName: Notification.Name("com.apple.HIToolbox.beginMenuTrackingNotification"),
+      object: nil, queue: .main
+    ) { [weak self] _ in
+      self?.dismissForExternalInteraction()
+    }
+
+    // Das Panel ist auf allen Spaces sichtbar; beim Wechsel (Wischgeste, Mission Control)
+    // soll es aber nicht mitwandern, sondern sich wie ein Menü schließen.
+    spaceChangeObserver = NSWorkspace.shared.notificationCenter.addObserver(
+      forName: NSWorkspace.activeSpaceDidChangeNotification, object: nil, queue: .main
+    ) { [weak self] _ in
+      self?.dismissForExternalInteraction()
+    }
+  }
+
+  private func stopDismissMonitors() {
+    if let globalClickMonitor {
+      NSEvent.removeMonitor(globalClickMonitor)
+    }
+    if let menuTrackingObserver {
+      DistributedNotificationCenter.default().removeObserver(menuTrackingObserver)
+    }
+    if let spaceChangeObserver {
+      NSWorkspace.shared.notificationCenter.removeObserver(spaceChangeObserver)
+    }
+    globalClickMonitor = nil
+    menuTrackingObserver = nil
+    spaceChangeObserver = nil
+  }
+
+  private func dismissForExternalInteraction() {
+    // Der Dateidialog läuft in der Sandbox in einem fremden Prozess – Klicks darin dürfen
+    // das Panel nicht schließen.
+    guard systemDialogCount == 0 else { return }
+    hidePanel()
   }
 
   // MARK: - Status-Item

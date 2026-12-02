@@ -28,9 +28,6 @@ void main() {
   runApp(const _SummonApp());
 }
 
-/// Summon läuft als Menüleisten-App: Das Panel hinter dem Symbol zeigt diese Oberfläche,
-/// die Engine läuft aber auch im Hintergrund weiter, damit die Hotkeys registriert bleiben
-/// (siehe `macos/Runner/MenuBarController.swift`).
 class const _SummonApp() extends StatefulWidget {
   @override
   State<_SummonApp> createState() => _SummonAppState();

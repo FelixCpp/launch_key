@@ -4,10 +4,6 @@ import 'summon_shapes.dart';
 import 'summon_spacings.dart';
 import 'summon_theme.dart';
 
-/// Keycap-Badge für einen Tastaturbefehl, z.B. `⌘F`.
-///
-/// Dezent gehalten, weil der Hinweis neben einem Label oder in einem
-/// Eingabefeld steht und nicht mit ihm konkurrieren soll.
 class const SummonHotkeyHint({
   required final String keys,
   super.key,
