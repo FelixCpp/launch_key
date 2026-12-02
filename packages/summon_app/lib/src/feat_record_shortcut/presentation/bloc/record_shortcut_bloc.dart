@@ -17,6 +17,7 @@ class RecordShortcutBloc(
   final ShortcutSyncRepository syncRepository, {
   required final String applicationName,
   required final String applicationPath,
+  required final String applicationBundleId,
 }) extends Bloc<RecordShortcutEvent, RecordShortcutState>
     with BlocPresentationMixin<RecordShortcutState, RecordShortcutUiEvent> {
   final addShortcut = AddShortcutInteractor(repository);
@@ -62,7 +63,9 @@ class RecordShortcutBloc(
           })
           .run((
             name: state.name.trim(),
+            applicationName: applicationName,
             applicationPath: state.applicationPath.trim(),
+            applicationBundleId: applicationBundleId,
             key: key,
           ));
     });

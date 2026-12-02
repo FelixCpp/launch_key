@@ -1,11 +1,13 @@
 import 'package:drift/drift.dart';
 
 import '../../../data_database/summon_database.dart';
+import '../../../data_entities/application_table.dart';
 import '../../../data_entities/shortcut_table.dart';
+import '../../../data_entities/shortcut_with_application.dart';
 
 part 'local_dashboard_datasource.g.dart';
 
-@DriftAccessor(tables: [ShortcutTable])
+@DriftAccessor(tables: [ShortcutTable, ApplicationTable])
 class LocalDashboardDatasource(super.attachedDatabase)
     extends DatabaseAccessor<SummonDatabase>
     with _$LocalDashboardDatasourceMixin {
@@ -27,8 +29,12 @@ class LocalDashboardDatasource(super.attachedDatabase)
     );
   }
 
-  Stream<List<ShortcutEntity>> observeShortcuts() {
-    final query = select(shortcutTable);
-    return query.watch();
+  Stream<List<ShortcutWithApplicationEntity>> observeShortcuts() {
+    final query = attachedDatabase.selectShortcutsWithApplication();
+    return query.watch().map((rows) {
+      return rows
+          .map((row) => row.readShortcutWithApplication(attachedDatabase))
+          .toList();
+    });
   }
 }

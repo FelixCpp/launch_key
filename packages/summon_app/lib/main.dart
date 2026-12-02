@@ -1,3 +1,5 @@
+import 'package:file/file.dart';
+import 'package:file/local.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -22,6 +24,10 @@ import 'src/feat_shortcut_sync/data/datasources/local_shortcut_sync_datasource.d
 import 'src/feat_shortcut_sync/data/datasources/platform_shortcut_sync_datasource.dart';
 import 'src/feat_shortcut_sync/data/repositories/shortcut_sync_repository_impl.dart';
 import 'src/feat_shortcut_sync/domain/repositories/shortcut_sync_repository.dart';
+import 'src/feat_shortcut_validation/data/datasources/local_shortcut_validation_datasource.dart';
+import 'src/feat_shortcut_validation/data/datasources/platform_shortcut_validation_datasource.dart';
+import 'src/feat_shortcut_validation/data/repositories/shortcut_validation_repository_impl.dart';
+import 'src/feat_shortcut_validation/domain/repositories/shortcut_validation_repository.dart';
 import 'src/navigation/summon_routes.dart';
 
 void main() {
@@ -40,6 +46,10 @@ class _SummonAppState extends State<_SummonApp> {
   Widget build(BuildContext context) {
     return MultiRepositoryProvider(
       providers: [
+        RepositoryProvider<FileSystem>(
+          lazy: false,
+          create: (context) => LocalFileSystem(),
+        ),
         RepositoryProvider(
           create: (context) {
             return SummonDatabase.open();
@@ -78,6 +88,15 @@ class _SummonAppState extends State<_SummonApp> {
           },
           dispose: (repository) => repository.close(),
         ),
+        RepositoryProvider<ShortcutValidationRepository>(
+          create: (context) {
+            return ShortcutValidationRepositoryImpl(
+              LocalShortcutValidationDatasource(RepositoryProvider.of(context)),
+              PlatformShortcutValidationDatasource(),
+              RepositoryProvider.of(context),
+            );
+          },
+        ),
       ],
       child: PanelNavigationReset(
         navigatorKey: _navigatorKey,
@@ -115,6 +134,7 @@ class _SummonAppState extends State<_SummonApp> {
                   return RecordShortcutScreen(
                     applicationName: app.name,
                     applicationPath: app.path,
+                    applicationBundleId: app.bundleId,
                   );
                 },
               );

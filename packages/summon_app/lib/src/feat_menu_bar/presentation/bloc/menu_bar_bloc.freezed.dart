@@ -432,10 +432,11 @@ extension MenuBarUiEventPatterns on MenuBarUiEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _OnPanelHidden value)?  onPanelHidden,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _OnPanelVisible value)?  onPanelVisible,TResult Function( _OnPanelHidden value)?  onPanelHidden,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
-case _OnPanelHidden() when onPanelHidden != null:
+case _OnPanelVisible() when onPanelVisible != null:
+return onPanelVisible(_that);case _OnPanelHidden() when onPanelHidden != null:
 return onPanelHidden(_that);case _:
   return orElse();
 
@@ -454,10 +455,11 @@ return onPanelHidden(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _OnPanelHidden value)  onPanelHidden,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _OnPanelVisible value)  onPanelVisible,required TResult Function( _OnPanelHidden value)  onPanelHidden,}){
 final _that = this;
 switch (_that) {
-case _OnPanelHidden():
+case _OnPanelVisible():
+return onPanelVisible(_that);case _OnPanelHidden():
 return onPanelHidden(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
@@ -472,10 +474,11 @@ return onPanelHidden(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _OnPanelHidden value)?  onPanelHidden,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _OnPanelVisible value)?  onPanelVisible,TResult? Function( _OnPanelHidden value)?  onPanelHidden,}){
 final _that = this;
 switch (_that) {
-case _OnPanelHidden() when onPanelHidden != null:
+case _OnPanelVisible() when onPanelVisible != null:
+return onPanelVisible(_that);case _OnPanelHidden() when onPanelHidden != null:
 return onPanelHidden(_that);case _:
   return null;
 
@@ -493,9 +496,10 @@ return onPanelHidden(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  onPanelHidden,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  onPanelVisible,TResult Function()?  onPanelHidden,required TResult orElse(),}) {final _that = this;
 switch (_that) {
-case _OnPanelHidden() when onPanelHidden != null:
+case _OnPanelVisible() when onPanelVisible != null:
+return onPanelVisible();case _OnPanelHidden() when onPanelHidden != null:
 return onPanelHidden();case _:
   return orElse();
 
@@ -514,9 +518,10 @@ return onPanelHidden();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  onPanelHidden,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  onPanelVisible,required TResult Function()  onPanelHidden,}) {final _that = this;
 switch (_that) {
-case _OnPanelHidden():
+case _OnPanelVisible():
+return onPanelVisible();case _OnPanelHidden():
 return onPanelHidden();}
 }
 /// A variant of `when` that fallback to returning `null`
@@ -531,9 +536,10 @@ return onPanelHidden();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  onPanelHidden,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  onPanelVisible,TResult? Function()?  onPanelHidden,}) {final _that = this;
 switch (_that) {
-case _OnPanelHidden() when onPanelHidden != null:
+case _OnPanelVisible() when onPanelVisible != null:
+return onPanelVisible();case _OnPanelHidden() when onPanelHidden != null:
 return onPanelHidden();case _:
   return null;
 
@@ -541,6 +547,38 @@ return onPanelHidden();case _:
 }
 
 }
+
+/// @nodoc
+
+
+class _OnPanelVisible implements MenuBarUiEvent {
+  const _OnPanelVisible();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OnPanelVisible);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'MenuBarUiEvent.onPanelVisible()';
+}
+
+
+}
+
+
+
 
 /// @nodoc
 

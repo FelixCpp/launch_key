@@ -23,6 +23,7 @@ class const RecordShortcutScreen({
   super.key,
   required final String applicationName,
   required final String applicationPath,
+  required final String applicationBundleId,
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -41,6 +42,7 @@ class const RecordShortcutScreen({
             RepositoryProvider.of(context),
             applicationName: applicationName,
             applicationPath: applicationPath,
+            applicationBundleId: applicationBundleId,
           );
         },
         child:

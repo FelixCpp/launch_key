@@ -39,6 +39,8 @@
 		5A0000012F00000100000015 /* MenuBarApi.g.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A0000012F00000100000016 /* MenuBarApi.g.swift */; };
 		5A0000012F00000100000017 /* AppActivityApi.g.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A0000012F00000100000018 /* AppActivityApi.g.swift */; };
 		5A0000012F00000100000019 /* AppActivityChannel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A0000012F0000010000001A /* AppActivityChannel.swift */; };
+		5A0000012F0000010000001B /* ApplicationLocatorApi.g.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A0000012F0000010000001C /* ApplicationLocatorApi.g.swift */; };
+		5A0000012F0000010000001D /* ApplicationLocatorChannel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A0000012F0000010000001E /* ApplicationLocatorChannel.swift */; };
 		78A318202AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage in Frameworks */ = {isa = PBXBuildFile; productRef = 78A3181F2AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage */; };
 /* End PBXBuildFile section */
 
@@ -95,6 +97,8 @@
 		5A0000012F00000100000016 /* MenuBarApi.g.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarApi.g.swift; sourceTree = "<group>"; };
 		5A0000012F00000100000018 /* AppActivityApi.g.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppActivityApi.g.swift; sourceTree = "<group>"; };
 		5A0000012F0000010000001A /* AppActivityChannel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppActivityChannel.swift; sourceTree = "<group>"; };
+		5A0000012F0000010000001C /* ApplicationLocatorApi.g.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApplicationLocatorApi.g.swift; sourceTree = "<group>"; };
+		5A0000012F0000010000001E /* ApplicationLocatorChannel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApplicationLocatorChannel.swift; sourceTree = "<group>"; };
 		33CEB47222A05771004F2AC0 /* Flutter-Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "Flutter-Debug.xcconfig"; sourceTree = "<group>"; };
 		33CEB47422A05771004F2AC0 /* Flutter-Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "Flutter-Release.xcconfig"; sourceTree = "<group>"; };
 		33CEB47722A0578A004F2AC0 /* Flutter-Generated.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = "Flutter-Generated.xcconfig"; path = "ephemeral/Flutter-Generated.xcconfig"; sourceTree = "<group>"; };
@@ -204,6 +208,8 @@
 				5A0000012F00000100000016 /* MenuBarApi.g.swift */,
 				5A0000012F00000100000018 /* AppActivityApi.g.swift */,
 				5A0000012F0000010000001A /* AppActivityChannel.swift */,
+				5A0000012F0000010000001C /* ApplicationLocatorApi.g.swift */,
+				5A0000012F0000010000001E /* ApplicationLocatorChannel.swift */,
 				33E51913231747F40026EE4D /* DebugProfile.entitlements */,
 				33E51914231749380026EE4D /* Release.entitlements */,
 				33CC11242044D66E0003C045 /* Resources */,
@@ -403,6 +409,8 @@
 				5A0000012F00000100000015 /* MenuBarApi.g.swift in Sources */,
 				5A0000012F00000100000017 /* AppActivityApi.g.swift in Sources */,
 				5A0000012F00000100000019 /* AppActivityChannel.swift in Sources */,
+				5A0000012F0000010000001B /* ApplicationLocatorApi.g.swift in Sources */,
+				5A0000012F0000010000001D /* ApplicationLocatorChannel.swift in Sources */,
 				33CC10F12044A3C60003C045 /* AppDelegate.swift in Sources */,
 				335BBD1B22A9A15E00E9071D /* GeneratedPluginRegistrant.swift in Sources */,
 			);

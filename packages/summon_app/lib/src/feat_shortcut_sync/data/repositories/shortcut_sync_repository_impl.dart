@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import '../../../data_database/summon_database.dart';
+import '../../../data_entities/shortcut_with_application.dart';
 import '../../../domain_models/shortcut_sync_error.dart';
 import '../../../platform_models/hotkeys_api.g.dart';
 import '../../domain/repositories/shortcut_sync_repository.dart';
@@ -50,7 +50,9 @@ final class ShortcutSyncRepositoryImpl(
     await _errorsController.close();
   }
 
-  Future<List<ShortcutSyncError>> _sync(List<ShortcutEntity> shortcuts) async {
+  Future<List<ShortcutSyncError>> _sync(
+    List<ShortcutWithApplicationEntity> shortcuts,
+  ) async {
     final dtos = shortcuts.map((entity) => entity.toDto()).toList();
     final errors = await platformDatasource.sync(dtos);
     return errors.map((dto) => dto.toDomain()).toList();
@@ -62,16 +64,16 @@ final class ShortcutSyncRepositoryImpl(
   }
 }
 
-extension on ShortcutEntity {
+extension on ShortcutWithApplicationEntity {
   ShortcutDto toDto() {
     return .new(
-      id: id,
-      applicationPath: applicationPath,
-      letter: shortcutLetter,
-      isCmd: shortcutIsCmd,
-      isShift: shortcutIsShift,
-      isCtrl: shortcutIsCtrl,
-      isOption: shortcutIsOption,
+      id: shortcut.id,
+      applicationPath: application.path,
+      letter: shortcut.shortcutLetter,
+      isCmd: shortcut.shortcutIsCmd,
+      isShift: shortcut.shortcutIsShift,
+      isCtrl: shortcut.shortcutIsCtrl,
+      isOption: shortcut.shortcutIsOption,
     );
   }
 }

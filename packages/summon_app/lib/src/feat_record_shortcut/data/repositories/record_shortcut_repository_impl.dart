@@ -8,20 +8,32 @@ final class const RecordShortcutRepositoryImpl(
   @override
   Future<void> addShortcut({
     required String name,
+    required String applicationName,
     required String applicationPath,
+    required String applicationBundleId,
     required ShortcutKey key,
   }) {
-    return localDatasource.insertShortcut(
-      .insert(
-        name: name,
-        applicationPath: applicationPath,
-        isActive: true,
-        shortcutLetter: key.letter,
-        shortcutIsCmd: key.isCmd,
-        shortcutIsShift: key.isShift,
-        shortcutIsCtrl: key.isCtrl,
-        shortcutIsOption: key.isOption,
-      ),
-    );
+    return localDatasource.runInTransaction(() async {
+      final applicationId = await localDatasource.upsertApplication(
+        .insert(
+          name: applicationName,
+          path: applicationPath,
+          bundleId: applicationBundleId,
+        ),
+      );
+
+      await localDatasource.insertShortcut(
+        .insert(
+          name: name,
+          isActive: true,
+          shortcutLetter: key.letter,
+          shortcutIsCmd: key.isCmd,
+          shortcutIsShift: key.isShift,
+          shortcutIsCtrl: key.isCtrl,
+          shortcutIsOption: key.isOption,
+          applicationId: applicationId,
+        ),
+      );
+    });
   }
 }

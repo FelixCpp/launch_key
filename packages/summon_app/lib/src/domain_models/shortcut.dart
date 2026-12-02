@@ -1,24 +1,31 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import 'application.dart';
 import 'shortcut_key.dart';
+
+export 'application.dart';
 
 part 'shortcut.freezed.dart';
 
+extension type const ShortcutId(int value) implements int {}
+
+extension type const ShortcutName(String value) implements String {}
+
+extension type const ShortcutIsActive(bool value) implements bool {}
+
 @freezed
 class const Shortcut({
-  required final int id,
-  required final String name,
-  required final String applicationPath,
-  required final bool isActive,
+  required final ShortcutId id,
+  required final ShortcutName name,
+  required final ApplicationId applicationId,
+  required final ApplicationName applicationName,
+  required final ApplicationPath applicationPath,
+  required final ApplicationBundleId applicationBundleId,
+  required final ShortcutIsActive isActive,
   required final ShortcutKey key,
 }) with _$Shortcut;
 
-/// Auswahl aus einer Liste von Shortcuts.
 extension ShortcutQueries on Iterable<Shortcut> {
-  /// Alle Shortcuts, deren Name [query] enthält.
-  ///
-  /// Groß-/Kleinschreibung und umgebende Leerzeichen werden ignoriert, ein
-  /// leeres [query] lässt die Liste unverändert.
   List<Shortcut> matching(String query) {
     final needle = query.trim().toLowerCase();
     if (needle.isEmpty) {

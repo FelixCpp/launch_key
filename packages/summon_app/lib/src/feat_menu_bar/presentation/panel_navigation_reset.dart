@@ -20,6 +20,7 @@ class const PanelNavigationReset({
       child: BlocPresentationListener<MenuBarBloc, MenuBarUiEvent>(
         listener: (context, event) {
           event.when(
+            onPanelVisible: () {},
             onPanelHidden: () {
               // navigatorKey.currentState?.popUntil((route) => route.isFirst);
             },

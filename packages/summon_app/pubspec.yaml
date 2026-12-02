@@ -50,6 +50,7 @@ dependencies:
   google_fonts: ^9.0.0
 
   cupertino_ui: any
+  file: ^7.0.1
 dev_dependencies:
   flutter_test:
     sdk: flutter

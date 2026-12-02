@@ -19,6 +19,10 @@ class MenuBarBloc(
         onData: (isVisible) {
           emit(state.copyWith(isPanelVisible: isVisible));
 
+          if (isVisible) {
+            emitPresentation(const .onPanelVisible());
+          }
+
           if (!isVisible) {
             emitPresentation(const .onPanelHidden());
           }
