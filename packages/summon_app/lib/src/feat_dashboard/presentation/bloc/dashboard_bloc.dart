@@ -9,6 +9,8 @@ import '../../../feat_app_activity/domain/repositories/app_activity_repository.d
 import '../../../feat_app_activity/domain/usecases/toggle_activity_interactor.dart';
 import '../../../feat_menu_bar/domain/repositories/menu_bar_repository.dart';
 import '../../../feat_menu_bar/domain/usecases/quit_app_interactor.dart';
+import '../../../feat_shortcut_validation/domain/models/application_status.dart';
+import '../../../feat_shortcut_validation/domain/repositories/shortcut_validation_repository.dart';
 import '../../domain/repositories/dashboard_repository.dart';
 import '../../domain/usecases/remove_shortcut_interactor.dart';
 
@@ -20,6 +22,7 @@ class DashboardBloc(
   final DashboardRepository repository,
   final MenuBarRepository menuBarRepository,
   final AppActivityRepository activityRepository,
+  final ShortcutValidationRepository validationRepository,
 ) extends Bloc<DashboardEvent, DashboardState>
     with BlocPresentationMixin<DashboardState, DashboardUiEvent> {
   final remove = RemoveShortcutInteractor(repository);
@@ -39,6 +42,10 @@ class DashboardBloc(
           activityRepository.observeIsActive(),
           onData: (isActive) => state.copyWith(isAppActive: isActive),
         ),
+        emit.forEach(
+          validationRepository.observeApplicationStatus(),
+          onData: (status) => state.copyWith(applicationStatus: status),
+        ),
       ]);
     });
 
@@ -53,6 +60,12 @@ class DashboardBloc(
     on<_OnAddShortcut>((event, emit) {
       emitPresentation(const .onNavigateToAppLibrary());
     }, transformer: droppable());
+
+    on<_OnDismissRelocation>((event, emit) {
+      return validationRepository.dismissRelocation(
+        event.shortcut.applicationId,
+      );
+    });
 
     on<_OnFilterChanged>((event, emit) {
       emit(_applyFilter(state.copyWith(filterText: event.filter)));

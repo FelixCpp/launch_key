@@ -28,6 +28,7 @@ import 'src/feat_shortcut_validation/data/datasources/local_shortcut_validation_
 import 'src/feat_shortcut_validation/data/datasources/platform_shortcut_validation_datasource.dart';
 import 'src/feat_shortcut_validation/data/repositories/shortcut_validation_repository_impl.dart';
 import 'src/feat_shortcut_validation/domain/repositories/shortcut_validation_repository.dart';
+import 'src/feat_shortcut_validation/presentation/shortcut_validation_trigger.dart';
 import 'src/navigation/summon_routes.dart';
 
 void main() {
@@ -96,52 +97,55 @@ class _SummonAppState extends State<_SummonApp> {
               RepositoryProvider.of(context),
             );
           },
+          dispose: (repository) => repository.close(),
         ),
       ],
       child: PanelNavigationReset(
         navigatorKey: _navigatorKey,
-        child: MaterialApp(
-          title: 'Summon',
-          navigatorKey: _navigatorKey,
-          debugShowCheckedModeBanner: false,
-          theme: SummonTheme.light,
-          darkTheme: SummonTheme.dark,
-          onGenerateRoute: (settings) {
-            if (settings.name == SummonRoutes.dashboard.path) {
-              return MaterialPageRoute(
-                settings: settings,
-                builder: (context) {
-                  return const DashboardScreen();
-                },
-              );
-            }
+        child: ShortcutValidationTrigger(
+          child: MaterialApp(
+            title: 'Summon',
+            navigatorKey: _navigatorKey,
+            debugShowCheckedModeBanner: false,
+            theme: SummonTheme.light,
+            darkTheme: SummonTheme.dark,
+            onGenerateRoute: (settings) {
+              if (settings.name == SummonRoutes.dashboard.path) {
+                return MaterialPageRoute(
+                  settings: settings,
+                  builder: (context) {
+                    return const DashboardScreen();
+                  },
+                );
+              }
 
-            if (settings.name == SummonRoutes.appLibrary.path) {
-              return MaterialPageRoute(
-                settings: settings,
-                builder: (context) {
-                  return const AppLibraryScreen();
-                },
-              );
-            }
+              if (settings.name == SummonRoutes.appLibrary.path) {
+                return MaterialPageRoute(
+                  settings: settings,
+                  builder: (context) {
+                    return const AppLibraryScreen();
+                  },
+                );
+              }
 
-            if (settings.name == SummonRoutes.recordShortcut.path) {
-              final app = settings.arguments! as InstalledApp;
+              if (settings.name == SummonRoutes.recordShortcut.path) {
+                final app = settings.arguments! as InstalledApp;
 
-              return MaterialPageRoute(
-                settings: settings,
-                builder: (context) {
-                  return RecordShortcutScreen(
-                    applicationName: app.name,
-                    applicationPath: app.path,
-                    applicationBundleId: app.bundleId,
-                  );
-                },
-              );
-            }
+                return MaterialPageRoute(
+                  settings: settings,
+                  builder: (context) {
+                    return RecordShortcutScreen(
+                      applicationName: app.name,
+                      applicationPath: app.path,
+                      applicationBundleId: app.bundleId,
+                    );
+                  },
+                );
+              }
 
-            return null;
-          },
+              return null;
+            },
+          ),
         ),
       ),
     );

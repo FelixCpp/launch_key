@@ -12,6 +12,7 @@ import '../../design/summon_spacings.dart';
 import '../../design/summon_theme.dart';
 import '../../domain_models/shortcut.dart';
 import '../../feat_app_icon/presentation/app_icon.dart';
+import '../../feat_shortcut_validation/domain/models/application_status.dart';
 import '../../navigation/summon_routes.dart';
 import '../data/datasources/local_dashboard_datasource.dart';
 import '../data/repositories/dashboard_repository_impl.dart';
@@ -32,6 +33,7 @@ class const DashboardScreen({super.key}) extends StatelessWidget {
       child: BlocProvider(
         create: (context) {
           return DashboardBloc(
+            RepositoryProvider.of(context),
             RepositoryProvider.of(context),
             RepositoryProvider.of(context),
             RepositoryProvider.of(context),
@@ -70,7 +72,10 @@ class const _Content({
         shortcutCount: state.shortcuts.length,
         isActive: state.isAppActive,
       ),
-      body: _ShortcutList(shortcuts: state.filteredShortcuts),
+      body: _ShortcutList(
+        shortcuts: state.filteredShortcuts,
+        applicationStatus: state.applicationStatus,
+      ),
       bottomNavigationBar: SummonSearchBottomBar(
         searchHint: 'Kürzel durchsuchen',
         onFilterChanged: (filter) {
@@ -161,6 +166,7 @@ class const _DashboardAppBar({
 
 class const _ShortcutList({
   required final List<Shortcut> shortcuts,
+  required final ApplicationStatusMap applicationStatus,
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -169,6 +175,7 @@ class const _ShortcutList({
       itemCount: shortcuts.length,
       itemBuilder: (context, index) {
         final shortcut = shortcuts[index];
+        final status = applicationStatus.of(shortcut);
 
         return ListTile(
           leading: AppIcon(path: shortcut.applicationPath),
@@ -177,6 +184,16 @@ class const _ShortcutList({
             maxLines: 1,
             overflow: .ellipsis,
           ),
+          subtitle: switch (status) {
+            null => null,
+            final status => _ApplicationStatusHint(
+              status: status,
+              onDismiss: () {
+                BlocProvider.of<DashboardBloc>(context)
+                    .add(.onDismissRelocation(shortcut));
+              },
+            ),
+          },
           trailing: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 160),
             child: FittedBox(
@@ -202,6 +219,56 @@ class const _KeyCombo({
       children: [
         for (final key in keys) SummonKeyCap(label: key),
       ],
+    );
+  }
+}
+
+class const _ApplicationStatusHint({
+  required final ApplicationStatus status,
+  required final VoidCallback onDismiss,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final style = context.textTheme.bodySmall;
+
+    return status.when(
+      missing: () {
+        return Text(
+          'App nicht gefunden · Kürzel funktioniert nicht',
+          maxLines: 1,
+          overflow: .ellipsis,
+          style: style?.copyWith(color: context.colors.error),
+        );
+      },
+      relocated: (newPath) {
+        return Row(
+          spacing: SummonSpacings.xs,
+          children: [
+            Flexible(
+              child: Tooltip(
+                message: newPath,
+                child: Text(
+                  'App verschoben · neu verknüpft mit $newPath',
+                  maxLines: 1,
+                  overflow: .ellipsis,
+                  style: style?.copyWith(color: context.colors.primary),
+                ),
+              ),
+            ),
+            IconButton(
+              style: IconButton.styleFrom(
+                minimumSize: const Size.square(20),
+                fixedSize: const Size.square(20),
+                padding: EdgeInsets.zero,
+                iconSize: 12,
+              ),
+              tooltip: 'Hinweis ausblenden',
+              onPressed: onDismiss,
+              icon: Icon(CupertinoIcons.xmark),
+            ),
+          ],
+        );
+      },
     );
   }
 }

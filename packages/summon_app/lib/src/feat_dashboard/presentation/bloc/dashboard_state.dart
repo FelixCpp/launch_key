@@ -6,6 +6,7 @@ class const DashboardState({
   required final List<Shortcut> filteredShortcuts,
   required final String filterText,
   required final bool isAppActive,
+  required final ApplicationStatusMap applicationStatus,
 }) with _$DashboardState {
   factory initial() {
     return const .new(
@@ -13,6 +14,7 @@ class const DashboardState({
       filteredShortcuts: [],
       filterText: '',
       isAppActive: true,
+      applicationStatus: ApplicationStatusMap({}),
     );
   }
 }

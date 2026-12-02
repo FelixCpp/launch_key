@@ -1,11 +1,12 @@
 import '../../../domain_models/application.dart';
-import '../models/application_validation_result.dart';
+import '../models/application_status.dart';
 
 abstract interface class ShortcutValidationRepository {
-  Future<List<ApplicationValidationResult>> validateApplications();
+  Future<void> validate();
 
-  Future<void> relocateApplication(
-    ApplicationId applicationId,
-    ApplicationPath newPath,
-  );
+  Stream<ApplicationStatusMap> observeApplicationStatus();
+
+  Future<void> dismissRelocation(ApplicationId applicationId);
+
+  Future<void> close();
 }

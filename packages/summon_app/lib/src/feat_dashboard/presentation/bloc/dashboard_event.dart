@@ -7,6 +7,7 @@ sealed class DashboardEvent with _$DashboardEvent {
   const factory onRemove(Shortcut shortcut) = _OnRemove;
   const factory onAddShortcut() = _OnAddShortcut;
   const factory onFilterChanged(String filter) = _OnFilterChanged;
+  const factory onDismissRelocation(Shortcut shortcut) = _OnDismissRelocation;
 }
 
 @freezed
