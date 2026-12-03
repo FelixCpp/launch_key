@@ -10,8 +10,11 @@ import Cocoa
 /// In beiden Fällen greift weiterhin der Carbon-Hotkey. Schluckt der Tap eine Kombination,
 /// erreicht sie auch den eigenen Carbon-Hotkey nicht mehr – es wird also nicht doppelt ausgelöst.
 ///
-/// Läuft auf dem Main-Thread. Der Callback muss schnell sein: Braucht er zu lange, schaltet
-/// macOS den Tap ab (`tapDisabledByTimeout`).
+/// Ein aktiver Tap hält jeden Tastendruck im System an, bis sein Callback zurückkehrt. Deshalb
+/// läuft er auf einem eigenen Thread: Ist der Main-Thread (den sich Summon mit Flutter teilt)
+/// beschäftigt, stockt sonst das Tippen in allen Apps.
+///
+/// Die öffentliche Schnittstelle ist für den Main-Thread gedacht.
 final class HotKeyEventTap {
   struct Combo: Hashable {
     let keyCode: UInt32
@@ -19,25 +22,35 @@ final class HotKeyEventTap {
   }
 
   /// Welche Kombination welchen Shortcut auslöst. Was nicht drinsteht, wird durchgereicht.
-  var lookup: [Combo: UInt32] = [:]
+  var lookup: [Combo: UInt32] {
+    get { state.withLock { $0.lookup } }
+    set { state.withLock { $0.lookup = newValue } }
+  }
 
-  /// Wird mit der Shortcut-ID aufgerufen, sobald der Tap eine Kombination geschluckt hat.
+  /// Wird auf dem Main-Thread mit der Shortcut-ID aufgerufen, sobald der Tap eine
+  /// Kombination geschluckt hat.
   var onMatch: ((UInt32) -> Void)?
 
   /// macOS meldet die Änderung, bevor `AXIsProcessTrusted()` den neuen Wert liefert.
   private static let trustSettleDelay: TimeInterval = 0.5
 
-  private var port: CFMachPort?
-  private var runLoopSource: CFRunLoopSource?
+  /// Von Main- und Tap-Thread geteilt.
+  fileprivate struct SharedState {
+    var lookup: [Combo: UInt32] = [:]
+
+    /// Keycodes, deren keyDown geschluckt wurde. Das passende keyUp wird ebenfalls
+    /// geschluckt, sonst bekäme die aktive App ein verwaistes keyUp.
+    var swallowedKeyCodes = Set<Int64>()
+  }
+
+  fileprivate let state = Locked(SharedState())
+
+  private var thread: TapThread?
   private var observers: [(center: NotificationCenter, token: NSObjectProtocol)] = []
 
-  /// Keycodes, deren keyDown geschluckt wurde. Das passende keyUp wird ebenfalls geschluckt,
-  /// sonst bekäme die aktive App ein verwaistes keyUp.
-  private var swallowedKeyCodes = Set<Int64>()
-
   var isActive: Bool {
-    guard let port else { return false }
-    return CGEvent.tapIsEnabled(tap: port)
+    guard let thread else { return false }
+    return CGEvent.tapIsEnabled(tap: thread.port)
   }
 
   /// Installiert den Tap und prüft bei passenden Ereignissen erneut, ob er (noch) läuft. So
@@ -75,76 +88,58 @@ final class HotKeyEventTap {
     // Ein Tap, dessen Freigabe entzogen wurde, wird von macOS deaktiviert und lässt sich
     // danach nicht zuverlässig wiederbeleben – also wegwerfen und neu anlegen.
     uninstall()
-    _ = install()
+    install()
   }
 
   private func uninstall() {
-    guard let port else { return }
-    CGEvent.tapEnable(tap: port, enable: false)
-    if let runLoopSource {
-      CFRunLoopRemoveSource(CFRunLoopGetMain(), runLoopSource, .commonModes)
-    }
-    CFMachPortInvalidate(port)
-    self.port = nil
-    runLoopSource = nil
-    swallowedKeyCodes.removeAll()
+    guard let thread else { return }
+    thread.stop()
+    self.thread = nil
+    state.withLock { $0.swallowedKeyCodes.removeAll() }
     NSLog("Summon: Event Tap entfernt")
   }
 
-  private func install() -> Bool {
-    guard AXIsProcessTrusted() else { return false }
+  private func install() {
+    guard AXIsProcessTrusted() else { return }
 
-    let mask = CGEventMask(
-      (1 << CGEventType.keyDown.rawValue) | (1 << CGEventType.keyUp.rawValue))
-
-    guard
-      let port = CGEvent.tapCreate(
-        tap: .cgSessionEventTap,
-        place: .headInsertEventTap,
-        options: .defaultTap,
-        eventsOfInterest: mask,
-        callback: { _, type, event, userInfo in
-          let tap = Unmanaged<HotKeyEventTap>.fromOpaque(userInfo!).takeUnretainedValue()
-          return tap.handle(type: type, event: event)
-        },
-        // Der Tap gehört zum HotKeyCenter-Singleton und lebt so lange wie die App.
-        userInfo: Unmanaged.passUnretained(self).toOpaque())
-    else { return false }
-
-    let source = CFMachPortCreateRunLoopSource(nil, port, 0)
-    CFRunLoopAddSource(CFRunLoopGetMain(), source, .commonModes)
-    CGEvent.tapEnable(tap: port, enable: true)
-    self.port = port
-    runLoopSource = source
+    let thread = TapThread(owner: self)
+    guard thread.createPort() else { return }
+    thread.start()
+    self.thread = thread
     NSLog("Summon: Event Tap aktiv")
-    return true
   }
 
-  // MARK: - Callback
+  // MARK: - Callback (Tap-Thread)
 
-  private func handle(type: CGEventType, event: CGEvent) -> Unmanaged<CGEvent>? {
+  fileprivate func handle(
+    type: CGEventType, event: CGEvent, port: CFMachPort
+  ) -> Unmanaged<CGEvent>? {
     switch type {
     case .tapDisabledByTimeout, .tapDisabledByUserInput:
-      if let port { CGEvent.tapEnable(tap: port, enable: true) }
+      CGEvent.tapEnable(tap: port, enable: true)
       return Unmanaged.passUnretained(event)
 
     case .keyDown:
       let keyCode = event.getIntegerValueField(.keyboardEventKeycode)
       let combo = Combo(keyCode: UInt32(keyCode), modifiers: Self.carbonModifiers(of: event.flags))
-      guard let id = lookup[combo] else { return Unmanaged.passUnretained(event) }
 
-      swallowedKeyCodes.insert(keyCode)
+      let id: UInt32? = state.withLock { state in
+        guard let id = state.lookup[combo] else { return nil }
+        state.swallowedKeyCodes.insert(keyCode)
+        return id
+      }
+      guard let id else { return Unmanaged.passUnretained(event) }
+
       // Gehaltene Taste: weiter schlucken, aber nur einmal auslösen (wie Carbon-Hotkeys).
       if event.getIntegerValueField(.keyboardEventAutorepeat) == 0 {
-        // Nicht im Callback selbst starten – der muss sofort zurückkehren.
         DispatchQueue.main.async { [weak self] in self?.onMatch?(id) }
       }
       return nil
 
     case .keyUp:
       let keyCode = event.getIntegerValueField(.keyboardEventKeycode)
-      if swallowedKeyCodes.remove(keyCode) != nil { return nil }
-      return Unmanaged.passUnretained(event)
+      let wasSwallowed = state.withLock { $0.swallowedKeyCodes.remove(keyCode) != nil }
+      return wasSwallowed ? nil : Unmanaged.passUnretained(event)
 
     default:
       return Unmanaged.passUnretained(event)
@@ -159,5 +154,86 @@ final class HotKeyEventTap {
     if flags.contains(.maskControl) { modifiers |= UInt32(controlKey) }
     if flags.contains(.maskAlternate) { modifiers |= UInt32(optionKey) }
     return modifiers
+  }
+}
+
+// MARK: - Tap-Thread
+
+/// Eigener Thread mit eigenem Run Loop, auf dem der Callback des Taps läuft.
+private final class TapThread: Thread {
+  /// Der Tap gehört zum HotKeyCenter-Singleton und lebt so lange wie die App.
+  private unowned let owner: HotKeyEventTap
+  private(set) var port: CFMachPort!
+
+  private let runLoopLock = Locked<CFRunLoop?>(nil)
+  private var isStopped = false
+
+  init(owner: HotKeyEventTap) {
+    self.owner = owner
+    super.init()
+    name = "Summon Event Tap"
+    qualityOfService = .userInteractive
+  }
+
+  /// Legt den Tap an. Klappt nur mit Freigabe unter Bedienungshilfen.
+  func createPort() -> Bool {
+    let mask = CGEventMask(
+      (1 << CGEventType.keyDown.rawValue) | (1 << CGEventType.keyUp.rawValue))
+
+    port = CGEvent.tapCreate(
+      tap: .cgSessionEventTap,
+      place: .headInsertEventTap,
+      options: .defaultTap,
+      eventsOfInterest: mask,
+      callback: { _, type, event, userInfo in
+        // Solange der Thread läuft, hält er sich selbst am Leben.
+        let thread = Unmanaged<TapThread>.fromOpaque(userInfo!).takeUnretainedValue()
+        return thread.owner.handle(type: type, event: event, port: thread.port)
+      },
+      userInfo: Unmanaged.passUnretained(self).toOpaque())
+    return port != nil
+  }
+
+  override func main() {
+    let runLoop = CFRunLoopGetCurrent()!
+    let source = CFMachPortCreateRunLoopSource(nil, port, 0)
+    CFRunLoopAddSource(runLoop, source, .commonModes)
+    CGEvent.tapEnable(tap: port, enable: true)
+
+    // `stop()` kann schon vor diesem Punkt aufgerufen worden sein.
+    let shouldRun = runLoopLock.withLock { stored -> Bool in
+      stored = runLoop
+      return !isStopped
+    }
+    if shouldRun { CFRunLoopRun() }
+
+    CGEvent.tapEnable(tap: port, enable: false)
+    CFRunLoopRemoveSource(runLoop, source, .commonModes)
+    CFMachPortInvalidate(port)
+  }
+
+  /// Beendet den Run Loop; danach werden Tap und Quelle auf dem Thread selbst aufgeräumt.
+  func stop() {
+    runLoopLock.withLock { runLoop in
+      isStopped = true
+      if let runLoop { CFRunLoopStop(runLoop) }
+    }
+  }
+}
+
+// MARK: - Lock
+
+/// Minimaler Mutex für Werte, die Main- und Tap-Thread teilen. `OSAllocatedUnfairLock` gibt
+/// es erst ab macOS 13, Summon unterstützt macOS 12.
+private final class Locked<Value> {
+  private var value: Value
+  private let lock = NSLock()
+
+  init(_ value: Value) { self.value = value }
+
+  func withLock<Result>(_ body: (inout Value) -> Result) -> Result {
+    lock.lock()
+    defer { lock.unlock() }
+    return body(&value)
   }
 }

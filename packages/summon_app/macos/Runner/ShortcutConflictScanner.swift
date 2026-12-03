@@ -17,11 +17,14 @@ struct ForeignShortcut {
   let action: String
 }
 
-/// PROTOTYP: Sucht Kürzel anderer Apps und von macOS, die mit Summon-Kürzeln kollidieren.
+/// Sucht Kürzel anderer Apps und von macOS, die mit Summon-Kürzeln kollidieren.
 ///
 /// - Menüs laufender Apps über die Accessibility-API (braucht die Freigabe unter
 ///   Bedienungshilfen und läuft nicht in der App-Sandbox).
 /// - Systemkürzel aus `com.apple.symbolichotkeys` plus einige feste Kürzel des Apple-Menüs.
+///
+/// Titel aus Menüs mit persönlichen Inhalten (Verlauf, Lesezeichen, zuletzt geöffnet …) werden
+/// nicht übernommen – dort stehen Tab-Titel, Webseiten oder Dateinamen.
 ///
 /// Nicht erkennbar: globale Hotkeys anderer Apps (Raycast, Alfred …), Kürzel, die nicht im
 /// Menü stehen (z.B. viele Keybindings in VS Code), und Apps, die gerade nicht laufen.
@@ -194,13 +197,40 @@ enum ShortcutConflictScanner {
           sourceType: .application,
           sourceName: app.name,
           sourceBundleId: app.bundleId,
-          action: currentPath.joined(separator: " › ")))
+          action: displayPath(currentPath)))
     }
 
     for child in children {
       walk(
         child, path: currentPath, depth: depth + 1, app: app, into: &result, timedOut: &timedOut)
     }
+  }
+
+  // MARK: - Persönliche Inhalte
+
+  /// Menütitel, unter denen Einträge mit persönlichen Inhalten stehen. Verglichen wird klein
+  /// geschrieben und als Teilstring, damit z.B. "Open Recent" und "Kürzlich geschlossene Tabs"
+  /// greifen. Deutsch und Englisch – weitere Sprachen bei Bedarf ergänzen.
+  private static let personalMenuMarkers = [
+    "history", "verlauf", "chronik",
+    "bookmark", "lesezeichen", "favorit",
+    "recent", "zuletzt", "kürzlich",
+  ]
+
+  /// Der Pfad zum Menüpunkt, wie er angezeigt wird. Liegt der Punkt in einem Menü mit
+  /// persönlichen Inhalten, wird sein eigener Titel (und alles unterhalb des Menüs) durch
+  /// "…" ersetzt – der Konflikt bleibt sichtbar, der Inhalt nicht.
+  static func displayPath(_ path: [String]) -> String {
+    let containers = path.dropLast()
+    if let index = containers.firstIndex(where: isPersonalMenu) {
+      return (path[...index] + ["…"]).joined(separator: " › ")
+    }
+    return path.joined(separator: " › ")
+  }
+
+  private static func isPersonalMenu(_ title: String) -> Bool {
+    let lowered = title.lowercased()
+    return personalMenuMarkers.contains { lowered.contains($0) }
   }
 
   private static func children(of element: AXUIElement) -> [AXUIElement] {

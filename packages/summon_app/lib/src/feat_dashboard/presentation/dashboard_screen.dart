@@ -174,7 +174,7 @@ class const _ShortcutList({
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    // PROTOTYP: Ohne Bedienungshilfen sind nur Systemkürzel geprüft.
+    // Ohne Bedienungshilfen sind nur Systemkürzel geprüft.
     final showAccessibilityHint = !conflicts.isAccessibilityTrusted;
     final offset = showAccessibilityHint ? 1 : 0;
 
