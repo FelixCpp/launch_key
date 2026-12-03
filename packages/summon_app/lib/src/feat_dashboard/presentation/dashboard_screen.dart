@@ -73,6 +73,7 @@ class const _Content({
       appBar: _DashboardAppBar(
         shortcutCount: state.shortcuts.length,
         isActive: state.isAppActive,
+        isAccessibilityTrusted: state.conflicts.isAccessibilityTrusted,
       ),
       body: _ShortcutList(
         shortcuts: state.filteredShortcuts,
@@ -103,9 +104,34 @@ class const _Content({
 class const _DashboardAppBar({
   required final int shortcutCount,
   required final bool isActive,
+  required final bool isAccessibilityTrusted,
 }) extends StatelessWidget implements PreferredSizeWidget {
   @override
   Size get preferredSize => .fromHeight(kToolbarHeight);
+
+  String get captionText {
+    if (!isActive) {
+      return "pausiert · kürzel werden ignoriert";
+    }
+
+    if (!isAccessibilityTrusted) {
+      return "Kein Zugriff · Kürzel sind aus";
+    }
+
+    return "${shortcutCount} kürzel aktiv · hört global";
+  }
+
+  String? get tooltipText {
+    if (isActive) {
+      return "Kürzel pausieren";
+    }
+
+    if (!isAccessibilityTrusted) {
+      return null;
+    }
+
+    return "Kürzel aktivieren";
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -133,9 +159,7 @@ class const _DashboardAppBar({
             style: context.textTheme.titleMedium,
           ),
           Text(
-            isActive
-                ? "${shortcutCount} kürzel aktiv · hört global"
-                : "pausiert · kürzel werden ignoriert",
+            captionText,
             style: context.textTheme.bodySmall?.copyWith(
               color: context.colors.onSurfaceVariant,
             ),
@@ -156,7 +180,7 @@ class const _DashboardAppBar({
                 ? context.colors.onSurfaceVariant
                 : context.colors.onErrorContainer,
           ),
-          tooltip: isActive ? 'Kürzel pausieren' : 'Kürzel aktivieren',
+          tooltip: tooltipText,
           onPressed: () {
             BlocProvider.of<DashboardBloc>(context).add(const .onToggle());
           },
@@ -174,7 +198,6 @@ class const _ShortcutList({
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    // Ohne Bedienungshilfen sind nur Systemkürzel geprüft.
     final showAccessibilityHint = !conflicts.isAccessibilityTrusted;
     final offset = showAccessibilityHint ? 1 : 0;
 
@@ -327,21 +350,46 @@ class const _AccessibilityHint({
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return ListTile(
-      leading: Icon(
-        CupertinoIcons.exclamationmark_shield,
-        color: context.colorsExt.warning,
+    return Card(
+      color: context.colorsExt.warningContainer,
+      shape: RoundedRectangleBorder(
+        borderRadius: SummonRadii.large,
+        side: BorderSide(color: context.colorsExt.warning),
       ),
-      title: Text('Konflikterkennung eingeschränkt'),
-      subtitle: Text(
-        'Für Kürzel anderer Apps braucht Summon die Freigabe unter Bedienungshilfen.',
-        style: context.textTheme.bodySmall?.copyWith(
-          color: context.colors.onSurfaceVariant,
+      child: Padding(
+        padding: SummonSpacings.cardPadding,
+        child: Row(
+          crossAxisAlignment: .start,
+          spacing: SummonSpacings.m,
+          children: [
+            Icon(
+              CupertinoIcons.exclamationmark_triangle,
+              color: context.colorsExt.warning,
+            ),
+            Flexible(
+              child: Column(
+                crossAxisAlignment: .start,
+                children: [
+                  Text(
+                    "Bedienungshilfen-Zugriff fehlt",
+                    style: context.textTheme.titleMedium,
+                  ),
+                  Text(
+                    "Ohne ihn reagiert kein Kürzel. Der Zugriff wurde entfernt oder noch nicht erteilt.",
+                  ),
+                  const SizedBox(height: SummonSpacings.m),
+                  FilledButton(
+                    onPressed: () {
+                      BlocProvider.of<DashboardBloc>(context)
+                          .add(const .onRequestAccessibility());
+                    },
+                    child: Text("Zugriff erteilen"),
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
-      ),
-      trailing: TextButton(
-        onPressed: onRequest,
-        child: Text('Freigeben'),
       ),
     );
   }
