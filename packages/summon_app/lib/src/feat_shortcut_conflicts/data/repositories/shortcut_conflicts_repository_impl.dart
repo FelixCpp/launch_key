@@ -12,8 +12,6 @@ final class ShortcutConflictsRepositoryImpl(
   final _reportController =
       StreamController<ShortcutConflictReport>.broadcast();
   var _report = ShortcutConflictReport.initial();
-
-  /// Überholt ein neuerer Scan einen älteren, wird das ältere Ergebnis verworfen.
   var _generation = 0;
 
   @override
