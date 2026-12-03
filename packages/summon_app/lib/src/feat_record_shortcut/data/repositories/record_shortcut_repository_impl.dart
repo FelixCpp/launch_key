@@ -6,6 +6,17 @@ final class const RecordShortcutRepositoryImpl(
   final LocalRecordShortcutDatasource localDatasource,
 ) implements RecordShortcutRepository {
   @override
+  Future<List<String>> findShortcutNamesWithKey(ShortcutKey key) {
+    return localDatasource.findShortcutNamesWithKey(
+      letter: key.letter,
+      isCmd: key.isCmd,
+      isShift: key.isShift,
+      isCtrl: key.isCtrl,
+      isOption: key.isOption,
+    );
+  }
+
+  @override
   Future<void> addShortcut({
     required String name,
     required String applicationName,

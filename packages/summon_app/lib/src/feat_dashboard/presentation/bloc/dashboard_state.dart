@@ -4,6 +4,7 @@ part of 'dashboard_bloc.dart';
 class const DashboardState({
   required final List<Shortcut> shortcuts,
   required final List<Shortcut> filteredShortcuts,
+  required final ShortcutDuplicateMap duplicates,
   required final String filterText,
   required final bool isAppActive,
   required final ApplicationStatusMap applicationStatus,
@@ -13,6 +14,7 @@ class const DashboardState({
     return .new(
       shortcuts: [],
       filteredShortcuts: [],
+      duplicates: ShortcutDuplicateMap({}),
       filterText: '',
       isAppActive: true,
       applicationStatus: ApplicationStatusMap({}),

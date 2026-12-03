@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import '../../../domain_models/shortcut.dart';
+import '../../../domain_models/shortcut_key.dart';
 import '../../../platform_models/shortcut_conflicts_api.g.dart';
 import '../../../utility/latest_only.dart';
 import '../../domain/models/shortcut_conflict.dart';
@@ -20,7 +21,10 @@ final class ShortcutConflictsRepositoryImpl(
     final result = await _latestScan.run(() async {
       final isTrusted = await platformDatasource.isAccessibilityTrusted();
       final dtos = await platformDatasource.scan(
-        shortcuts.map((shortcut) => shortcut.toConflictQuery()).toList(),
+        [
+          for (final shortcut in shortcuts)
+            shortcut.key.toConflictQuery(shortcutId: shortcut.id),
+        ],
       );
       return (isTrusted: isTrusted, dtos: dtos);
     });
@@ -52,6 +56,18 @@ final class ShortcutConflictsRepositoryImpl(
   }
 
   @override
+  Future<ShortcutKeyConflicts> check(ShortcutKey key) async {
+    final isTrusted = await platformDatasource.isAccessibilityTrusted();
+    final dtos = await platformDatasource.scan([
+      key.toConflictQuery(shortcutId: 0),
+    ]);
+    return (
+      conflicts: [for (final dto in dtos) dto.toDomain()],
+      isAccessibilityTrusted: isTrusted,
+    );
+  }
+
+  @override
   Future<void> requestAccessibility() {
     return platformDatasource.requestAccessibility();
   }
@@ -67,15 +83,15 @@ final class ShortcutConflictsRepositoryImpl(
   }
 }
 
-extension on Shortcut {
-  ConflictQueryDto toConflictQuery() {
+extension on ShortcutKey {
+  ConflictQueryDto toConflictQuery({required int shortcutId}) {
     return .new(
-      shortcutId: id,
-      letter: key.letter,
-      isCmd: key.isCmd,
-      isShift: key.isShift,
-      isCtrl: key.isCtrl,
-      isOption: key.isOption,
+      shortcutId: shortcutId,
+      letter: letter,
+      isCmd: isCmd,
+      isShift: isShift,
+      isCtrl: isCtrl,
+      isOption: isOption,
     );
   }
 }

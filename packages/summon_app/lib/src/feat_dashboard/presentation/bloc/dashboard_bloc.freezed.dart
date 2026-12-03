@@ -27,20 +27,20 @@ $DashboardStateCopyWith<DashboardState> get copyWith => _$DashboardStateCopyWith
 @override
 bool operator ==(Object other) {
   final _this = this as DashboardState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DashboardState&&const DeepCollectionEquality().equals(other.shortcuts, _this.shortcuts)&&const DeepCollectionEquality().equals(other.filteredShortcuts, _this.filteredShortcuts)&&(identical(other.filterText, _this.filterText) || other.filterText == _this.filterText)&&(identical(other.isAppActive, _this.isAppActive) || other.isAppActive == _this.isAppActive)&&const DeepCollectionEquality().equals(other.applicationStatus, _this.applicationStatus)&&(identical(other.conflicts, _this.conflicts) || other.conflicts == _this.conflicts));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DashboardState&&const DeepCollectionEquality().equals(other.shortcuts, _this.shortcuts)&&const DeepCollectionEquality().equals(other.filteredShortcuts, _this.filteredShortcuts)&&const DeepCollectionEquality().equals(other.duplicates, _this.duplicates)&&(identical(other.filterText, _this.filterText) || other.filterText == _this.filterText)&&(identical(other.isAppActive, _this.isAppActive) || other.isAppActive == _this.isAppActive)&&const DeepCollectionEquality().equals(other.applicationStatus, _this.applicationStatus)&&(identical(other.conflicts, _this.conflicts) || other.conflicts == _this.conflicts));
 }
 
 
 @override
 int get hashCode {
   final _this = this as DashboardState;
-  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.shortcuts),const DeepCollectionEquality().hash(_this.filteredShortcuts),_this.filterText,_this.isAppActive,const DeepCollectionEquality().hash(_this.applicationStatus),_this.conflicts);
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.shortcuts),const DeepCollectionEquality().hash(_this.filteredShortcuts),const DeepCollectionEquality().hash(_this.duplicates),_this.filterText,_this.isAppActive,const DeepCollectionEquality().hash(_this.applicationStatus),_this.conflicts);
 }
 
 @override
 String toString() {
   final _this = this as DashboardState;
-  return 'DashboardState(shortcuts: ${_this.shortcuts}, filteredShortcuts: ${_this.filteredShortcuts}, filterText: ${_this.filterText}, isAppActive: ${_this.isAppActive}, applicationStatus: ${_this.applicationStatus}, conflicts: ${_this.conflicts})';
+  return 'DashboardState(shortcuts: ${_this.shortcuts}, filteredShortcuts: ${_this.filteredShortcuts}, duplicates: ${_this.duplicates}, filterText: ${_this.filterText}, isAppActive: ${_this.isAppActive}, applicationStatus: ${_this.applicationStatus}, conflicts: ${_this.conflicts})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $DashboardStateCopyWith<$Res>  {
   factory $DashboardStateCopyWith(DashboardState value, $Res Function(DashboardState) _then) = _$DashboardStateCopyWithImpl;
 @useResult
 $Res call({
- List<Shortcut> shortcuts, List<Shortcut> filteredShortcuts, String filterText, bool isAppActive, ApplicationStatusMap applicationStatus, ShortcutConflictReport conflicts
+ List<Shortcut> shortcuts, List<Shortcut> filteredShortcuts, ShortcutDuplicateMap duplicates, String filterText, bool isAppActive, ApplicationStatusMap applicationStatus, ShortcutConflictReport conflicts
 });
 
 
@@ -68,11 +68,12 @@ class _$DashboardStateCopyWithImpl<$Res>
 
 /// Create a copy of DashboardState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? shortcuts = null,Object? filteredShortcuts = null,Object? filterText = null,Object? isAppActive = null,Object? applicationStatus = null,Object? conflicts = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? shortcuts = null,Object? filteredShortcuts = null,Object? duplicates = null,Object? filterText = null,Object? isAppActive = null,Object? applicationStatus = null,Object? conflicts = null,}) {
   return _then(DashboardState(
 shortcuts: null == shortcuts ? _self.shortcuts : shortcuts // ignore: cast_nullable_to_non_nullable
 as List<Shortcut>,filteredShortcuts: null == filteredShortcuts ? _self.filteredShortcuts : filteredShortcuts // ignore: cast_nullable_to_non_nullable
-as List<Shortcut>,filterText: null == filterText ? _self.filterText : filterText // ignore: cast_nullable_to_non_nullable
+as List<Shortcut>,duplicates: null == duplicates ? _self.duplicates : duplicates // ignore: cast_nullable_to_non_nullable
+as ShortcutDuplicateMap,filterText: null == filterText ? _self.filterText : filterText // ignore: cast_nullable_to_non_nullable
 as String,isAppActive: null == isAppActive ? _self.isAppActive : isAppActive // ignore: cast_nullable_to_non_nullable
 as bool,applicationStatus: null == applicationStatus ? _self.applicationStatus : applicationStatus // ignore: cast_nullable_to_non_nullable
 as ApplicationStatusMap,conflicts: null == conflicts ? _self.conflicts : conflicts // ignore: cast_nullable_to_non_nullable

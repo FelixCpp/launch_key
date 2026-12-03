@@ -47,3 +47,8 @@ class const ShortcutConflictReport({
     );
   }
 }
+
+typedef ShortcutKeyConflicts = ({
+  List<ShortcutConflict> conflicts,
+  bool isAccessibilityTrusted,
+});

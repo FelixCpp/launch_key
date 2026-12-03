@@ -27,20 +27,20 @@ $RecordShortcutStateCopyWith<RecordShortcutState> get copyWith => _$RecordShortc
 @override
 bool operator ==(Object other) {
   final _this = this as RecordShortcutState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is RecordShortcutState&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.applicationPath, _this.applicationPath) || other.applicationPath == _this.applicationPath)&&(identical(other.key, _this.key) || other.key == _this.key)&&(identical(other.isSaving, _this.isSaving) || other.isSaving == _this.isSaving));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is RecordShortcutState&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.applicationPath, _this.applicationPath) || other.applicationPath == _this.applicationPath)&&(identical(other.key, _this.key) || other.key == _this.key)&&(identical(other.isSaving, _this.isSaving) || other.isSaving == _this.isSaving)&&const DeepCollectionEquality().equals(other.duplicateNames, _this.duplicateNames)&&(identical(other.duplicatesCheckedFor, _this.duplicatesCheckedFor) || other.duplicatesCheckedFor == _this.duplicatesCheckedFor)&&(identical(other.foreignConflicts, _this.foreignConflicts) || other.foreignConflicts == _this.foreignConflicts));
 }
 
 
 @override
 int get hashCode {
   final _this = this as RecordShortcutState;
-  return Object.hash(runtimeType,_this.name,_this.applicationPath,_this.key,_this.isSaving);
+  return Object.hash(runtimeType,_this.name,_this.applicationPath,_this.key,_this.isSaving,const DeepCollectionEquality().hash(_this.duplicateNames),_this.duplicatesCheckedFor,_this.foreignConflicts);
 }
 
 @override
 String toString() {
   final _this = this as RecordShortcutState;
-  return 'RecordShortcutState(name: ${_this.name}, applicationPath: ${_this.applicationPath}, key: ${_this.key}, isSaving: ${_this.isSaving})';
+  return 'RecordShortcutState(name: ${_this.name}, applicationPath: ${_this.applicationPath}, key: ${_this.key}, isSaving: ${_this.isSaving}, duplicateNames: ${_this.duplicateNames}, duplicatesCheckedFor: ${_this.duplicatesCheckedFor}, foreignConflicts: ${_this.foreignConflicts})';
 }
 
 
@@ -51,11 +51,11 @@ abstract mixin class $RecordShortcutStateCopyWith<$Res>  {
   factory $RecordShortcutStateCopyWith(RecordShortcutState value, $Res Function(RecordShortcutState) _then) = _$RecordShortcutStateCopyWithImpl;
 @useResult
 $Res call({
- String name, String applicationPath, ShortcutKey? key, bool isSaving
+ String name, String applicationPath, ShortcutKey? key, bool isSaving, List<String> duplicateNames, ShortcutKey? duplicatesCheckedFor, ForeignConflictCheck? foreignConflicts
 });
 
 
-$ShortcutKeyCopyWith<$Res>? get key;
+$ShortcutKeyCopyWith<$Res>? get key;$ShortcutKeyCopyWith<$Res>? get duplicatesCheckedFor;$ForeignConflictCheckCopyWith<$Res>? get foreignConflicts;
 
 }
 /// @nodoc
@@ -68,13 +68,16 @@ class _$RecordShortcutStateCopyWithImpl<$Res>
 
 /// Create a copy of RecordShortcutState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? applicationPath = null,Object? key = freezed,Object? isSaving = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? applicationPath = null,Object? key = freezed,Object? isSaving = null,Object? duplicateNames = null,Object? duplicatesCheckedFor = freezed,Object? foreignConflicts = freezed,}) {
   return _then(RecordShortcutState(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,applicationPath: null == applicationPath ? _self.applicationPath : applicationPath // ignore: cast_nullable_to_non_nullable
 as String,key: freezed == key ? _self.key : key // ignore: cast_nullable_to_non_nullable
 as ShortcutKey?,isSaving: null == isSaving ? _self.isSaving : isSaving // ignore: cast_nullable_to_non_nullable
-as bool,
+as bool,duplicateNames: null == duplicateNames ? _self.duplicateNames : duplicateNames // ignore: cast_nullable_to_non_nullable
+as List<String>,duplicatesCheckedFor: freezed == duplicatesCheckedFor ? _self.duplicatesCheckedFor : duplicatesCheckedFor // ignore: cast_nullable_to_non_nullable
+as ShortcutKey?,foreignConflicts: freezed == foreignConflicts ? _self.foreignConflicts : foreignConflicts // ignore: cast_nullable_to_non_nullable
+as ForeignConflictCheck?,
   ));
 }
 /// Create a copy of RecordShortcutState
@@ -88,6 +91,30 @@ $ShortcutKeyCopyWith<$Res>? get key {
 
   return $ShortcutKeyCopyWith<$Res>(_self.key!, (value) {
     return _then(_self.copyWith(key: value));
+  });
+}/// Create a copy of RecordShortcutState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$ShortcutKeyCopyWith<$Res>? get duplicatesCheckedFor {
+    if (_self.duplicatesCheckedFor == null) {
+    return null;
+  }
+
+  return $ShortcutKeyCopyWith<$Res>(_self.duplicatesCheckedFor!, (value) {
+    return _then(_self.copyWith(duplicatesCheckedFor: value));
+  });
+}/// Create a copy of RecordShortcutState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$ForeignConflictCheckCopyWith<$Res>? get foreignConflicts {
+    if (_self.foreignConflicts == null) {
+    return null;
+  }
+
+  return $ForeignConflictCheckCopyWith<$Res>(_self.foreignConflicts!, (value) {
+    return _then(_self.copyWith(foreignConflicts: value));
   });
 }
 }
@@ -218,6 +245,340 @@ case _:
 }
 
 /// @nodoc
+mixin _$ForeignConflictCheck {
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is ForeignConflictCheck);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'ForeignConflictCheck()';
+}
+
+
+}
+
+/// @nodoc
+class $ForeignConflictCheckCopyWith<$Res>  {
+$ForeignConflictCheckCopyWith(ForeignConflictCheck _, $Res Function(ForeignConflictCheck) __);
+}
+
+
+/// Adds pattern-matching-related methods to [ForeignConflictCheck].
+extension ForeignConflictCheckPatterns on ForeignConflictCheck {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Checking value)?  checking,TResult Function( _Done value)?  done,TResult Function( _Failed value)?  failed,required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _Checking() when checking != null:
+return checking(_that);case _Done() when done != null:
+return done(_that);case _Failed() when failed != null:
+return failed(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Checking value)  checking,required TResult Function( _Done value)  done,required TResult Function( _Failed value)  failed,}){
+final _that = this;
+switch (_that) {
+case _Checking():
+return checking(_that);case _Done():
+return done(_that);case _Failed():
+return failed(_that);}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Checking value)?  checking,TResult? Function( _Done value)?  done,TResult? Function( _Failed value)?  failed,}){
+final _that = this;
+switch (_that) {
+case _Checking() when checking != null:
+return checking(_that);case _Done() when done != null:
+return done(_that);case _Failed() when failed != null:
+return failed(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( ShortcutKeyConflicts? previous)?  checking,TResult Function( ShortcutKeyConflicts result)?  done,TResult Function()?  failed,required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _Checking() when checking != null:
+return checking(_that.previous);case _Done() when done != null:
+return done(_that.result);case _Failed() when failed != null:
+return failed();case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( ShortcutKeyConflicts? previous)  checking,required TResult Function( ShortcutKeyConflicts result)  done,required TResult Function()  failed,}) {final _that = this;
+switch (_that) {
+case _Checking():
+return checking(_that.previous);case _Done():
+return done(_that.result);case _Failed():
+return failed();}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( ShortcutKeyConflicts? previous)?  checking,TResult? Function( ShortcutKeyConflicts result)?  done,TResult? Function()?  failed,}) {final _that = this;
+switch (_that) {
+case _Checking() when checking != null:
+return checking(_that.previous);case _Done() when done != null:
+return done(_that.result);case _Failed() when failed != null:
+return failed();case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class _Checking implements ForeignConflictCheck {
+  const _Checking({this.previous});
+  
+
+ final  ShortcutKeyConflicts? previous;
+
+/// Create a copy of ForeignConflictCheck
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$CheckingCopyWith<_Checking> get copyWith => __$CheckingCopyWithImpl<_Checking>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Checking&&(identical(other.previous, previous) || other.previous == previous));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,previous);
+}
+
+@override
+String toString() {
+    return 'ForeignConflictCheck.checking(previous: $previous)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$CheckingCopyWith<$Res> implements $ForeignConflictCheckCopyWith<$Res> {
+  factory _$CheckingCopyWith(_Checking value, $Res Function(_Checking) _then) = __$CheckingCopyWithImpl;
+@useResult
+$Res call({
+ ShortcutKeyConflicts? previous
+});
+
+
+
+
+}
+/// @nodoc
+class __$CheckingCopyWithImpl<$Res>
+    implements _$CheckingCopyWith<$Res> {
+  __$CheckingCopyWithImpl(this._self, this._then);
+
+  final _Checking _self;
+  final $Res Function(_Checking) _then;
+
+/// Create a copy of ForeignConflictCheck
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? previous = freezed,}) {
+  return _then(_Checking(
+previous: freezed == previous ? _self.previous : previous // ignore: cast_nullable_to_non_nullable
+as ShortcutKeyConflicts?,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _Done implements ForeignConflictCheck {
+  const _Done(this.result);
+  
+
+ final  ShortcutKeyConflicts result;
+
+/// Create a copy of ForeignConflictCheck
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$DoneCopyWith<_Done> get copyWith => __$DoneCopyWithImpl<_Done>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Done&&(identical(other.result, result) || other.result == result));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,result);
+}
+
+@override
+String toString() {
+    return 'ForeignConflictCheck.done(result: $result)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$DoneCopyWith<$Res> implements $ForeignConflictCheckCopyWith<$Res> {
+  factory _$DoneCopyWith(_Done value, $Res Function(_Done) _then) = __$DoneCopyWithImpl;
+@useResult
+$Res call({
+ ShortcutKeyConflicts result
+});
+
+
+
+
+}
+/// @nodoc
+class __$DoneCopyWithImpl<$Res>
+    implements _$DoneCopyWith<$Res> {
+  __$DoneCopyWithImpl(this._self, this._then);
+
+  final _Done _self;
+  final $Res Function(_Done) _then;
+
+/// Create a copy of ForeignConflictCheck
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? result = null,}) {
+  return _then(_Done(
+null == result ? _self.result : result // ignore: cast_nullable_to_non_nullable
+as ShortcutKeyConflicts,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _Failed implements ForeignConflictCheck {
+  const _Failed();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Failed);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'ForeignConflictCheck.failed()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
 mixin _$RecordShortcutEvent {
 
 
@@ -261,7 +622,7 @@ extension RecordShortcutEventPatterns on RecordShortcutEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _OnRecordingStarted value)?  onRecordingStarted,TResult Function( _OnRecordingStopped value)?  onRecordingStopped,TResult Function( _OnNameChanged value)?  onNameChanged,TResult Function( _OnKeyRecorded value)?  onKeyRecorded,TResult Function( _OnSave value)?  onSave,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _OnRecordingStarted value)?  onRecordingStarted,TResult Function( _OnRecordingStopped value)?  onRecordingStopped,TResult Function( _OnNameChanged value)?  onNameChanged,TResult Function( _OnKeyRecorded value)?  onKeyRecorded,TResult Function( _OnSave value)?  onSave,TResult Function( _OnCancel value)?  onCancel,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case _OnRecordingStarted() when onRecordingStarted != null:
@@ -269,7 +630,8 @@ return onRecordingStarted(_that);case _OnRecordingStopped() when onRecordingStop
 return onRecordingStopped(_that);case _OnNameChanged() when onNameChanged != null:
 return onNameChanged(_that);case _OnKeyRecorded() when onKeyRecorded != null:
 return onKeyRecorded(_that);case _OnSave() when onSave != null:
-return onSave(_that);case _:
+return onSave(_that);case _OnCancel() when onCancel != null:
+return onCancel(_that);case _:
   return orElse();
 
 }
@@ -287,7 +649,7 @@ return onSave(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _OnRecordingStarted value)  onRecordingStarted,required TResult Function( _OnRecordingStopped value)  onRecordingStopped,required TResult Function( _OnNameChanged value)  onNameChanged,required TResult Function( _OnKeyRecorded value)  onKeyRecorded,required TResult Function( _OnSave value)  onSave,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _OnRecordingStarted value)  onRecordingStarted,required TResult Function( _OnRecordingStopped value)  onRecordingStopped,required TResult Function( _OnNameChanged value)  onNameChanged,required TResult Function( _OnKeyRecorded value)  onKeyRecorded,required TResult Function( _OnSave value)  onSave,required TResult Function( _OnCancel value)  onCancel,}){
 final _that = this;
 switch (_that) {
 case _OnRecordingStarted():
@@ -295,7 +657,8 @@ return onRecordingStarted(_that);case _OnRecordingStopped():
 return onRecordingStopped(_that);case _OnNameChanged():
 return onNameChanged(_that);case _OnKeyRecorded():
 return onKeyRecorded(_that);case _OnSave():
-return onSave(_that);}
+return onSave(_that);case _OnCancel():
+return onCancel(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -309,7 +672,7 @@ return onSave(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _OnRecordingStarted value)?  onRecordingStarted,TResult? Function( _OnRecordingStopped value)?  onRecordingStopped,TResult? Function( _OnNameChanged value)?  onNameChanged,TResult? Function( _OnKeyRecorded value)?  onKeyRecorded,TResult? Function( _OnSave value)?  onSave,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _OnRecordingStarted value)?  onRecordingStarted,TResult? Function( _OnRecordingStopped value)?  onRecordingStopped,TResult? Function( _OnNameChanged value)?  onNameChanged,TResult? Function( _OnKeyRecorded value)?  onKeyRecorded,TResult? Function( _OnSave value)?  onSave,TResult? Function( _OnCancel value)?  onCancel,}){
 final _that = this;
 switch (_that) {
 case _OnRecordingStarted() when onRecordingStarted != null:
@@ -317,7 +680,8 @@ return onRecordingStarted(_that);case _OnRecordingStopped() when onRecordingStop
 return onRecordingStopped(_that);case _OnNameChanged() when onNameChanged != null:
 return onNameChanged(_that);case _OnKeyRecorded() when onKeyRecorded != null:
 return onKeyRecorded(_that);case _OnSave() when onSave != null:
-return onSave(_that);case _:
+return onSave(_that);case _OnCancel() when onCancel != null:
+return onCancel(_that);case _:
   return null;
 
 }
@@ -334,14 +698,15 @@ return onSave(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  onRecordingStarted,TResult Function()?  onRecordingStopped,TResult Function( String name)?  onNameChanged,TResult Function( ShortcutKey key)?  onKeyRecorded,TResult Function()?  onSave,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  onRecordingStarted,TResult Function()?  onRecordingStopped,TResult Function( String name)?  onNameChanged,TResult Function( ShortcutKey key)?  onKeyRecorded,TResult Function()?  onSave,TResult Function()?  onCancel,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _OnRecordingStarted() when onRecordingStarted != null:
 return onRecordingStarted();case _OnRecordingStopped() when onRecordingStopped != null:
 return onRecordingStopped();case _OnNameChanged() when onNameChanged != null:
 return onNameChanged(_that.name);case _OnKeyRecorded() when onKeyRecorded != null:
 return onKeyRecorded(_that.key);case _OnSave() when onSave != null:
-return onSave();case _:
+return onSave();case _OnCancel() when onCancel != null:
+return onCancel();case _:
   return orElse();
 
 }
@@ -359,14 +724,15 @@ return onSave();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  onRecordingStarted,required TResult Function()  onRecordingStopped,required TResult Function( String name)  onNameChanged,required TResult Function( ShortcutKey key)  onKeyRecorded,required TResult Function()  onSave,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  onRecordingStarted,required TResult Function()  onRecordingStopped,required TResult Function( String name)  onNameChanged,required TResult Function( ShortcutKey key)  onKeyRecorded,required TResult Function()  onSave,required TResult Function()  onCancel,}) {final _that = this;
 switch (_that) {
 case _OnRecordingStarted():
 return onRecordingStarted();case _OnRecordingStopped():
 return onRecordingStopped();case _OnNameChanged():
 return onNameChanged(_that.name);case _OnKeyRecorded():
 return onKeyRecorded(_that.key);case _OnSave():
-return onSave();}
+return onSave();case _OnCancel():
+return onCancel();}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -380,14 +746,15 @@ return onSave();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  onRecordingStarted,TResult? Function()?  onRecordingStopped,TResult? Function( String name)?  onNameChanged,TResult? Function( ShortcutKey key)?  onKeyRecorded,TResult? Function()?  onSave,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  onRecordingStarted,TResult? Function()?  onRecordingStopped,TResult? Function( String name)?  onNameChanged,TResult? Function( ShortcutKey key)?  onKeyRecorded,TResult? Function()?  onSave,TResult? Function()?  onCancel,}) {final _that = this;
 switch (_that) {
 case _OnRecordingStarted() when onRecordingStarted != null:
 return onRecordingStarted();case _OnRecordingStopped() when onRecordingStopped != null:
 return onRecordingStopped();case _OnNameChanged() when onNameChanged != null:
 return onNameChanged(_that.name);case _OnKeyRecorded() when onKeyRecorded != null:
 return onKeyRecorded(_that.key);case _OnSave() when onSave != null:
-return onSave();case _:
+return onSave();case _OnCancel() when onCancel != null:
+return onCancel();case _:
   return null;
 
 }
@@ -628,6 +995,38 @@ int get hashCode => runtimeType.hashCode;
 @override
 String toString() {
     return 'RecordShortcutEvent.onSave()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class _OnCancel implements RecordShortcutEvent {
+  const _OnCancel();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OnCancel);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'RecordShortcutEvent.onCancel()';
 }
 
 

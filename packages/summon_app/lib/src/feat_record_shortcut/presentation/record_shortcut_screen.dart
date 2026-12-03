@@ -1,8 +1,10 @@
 import 'package:bloc_presentation/bloc_presentation.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../design/summon_animated_reveal.dart';
 import '../../design/summon_back_button.dart';
 import '../../design/summon_bottom_bar.dart';
 import '../../design/summon_key_cap.dart';
@@ -13,6 +15,7 @@ import '../../design/summon_theme.dart';
 import '../../domain_models/shortcut_key.dart';
 import '../../domain_models/shortcut_key_modifier.dart';
 import '../../feat_app_icon/presentation/app_icon.dart';
+import '../../feat_shortcut_conflicts/domain/models/shortcut_conflict.dart';
 import '../../utility/conditional_callback.dart';
 import '../data/datasources/local_record_shortcut_datasource.dart';
 import '../data/repositories/record_shortcut_repository_impl.dart';
@@ -38,6 +41,7 @@ class const RecordShortcutScreen({
       child: BlocProvider(
         create: (context) {
           return RecordShortcutBloc(
+            RepositoryProvider.of(context),
             RepositoryProvider.of(context),
             RepositoryProvider.of(context),
             applicationName: applicationName,
@@ -75,13 +79,9 @@ class const _Content({
         appName: state.name,
         appPath: state.applicationPath,
       ),
-      body: _Body(
-        appName: state.name,
-        appPath: state.applicationPath,
-        shortcutKey: state.key,
-      ),
+      body: _Body(state: state),
       bottomNavigationBar: _RecordShortcutBottomBar(
-        isSaveable: true,
+        isSaveable: state.canSave,
       ),
     );
   }
@@ -105,9 +105,7 @@ class const _RecordShortcutAppBar({
 }
 
 class const _Body({
-  required final String appName,
-  required final String appPath,
-  required final ShortcutKey? shortcutKey,
+  required final RecordShortcutState state,
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -120,17 +118,22 @@ class const _Body({
             spacing: SummonSpacings.l,
             children: [
               AppIcon(
-                path: appPath,
+                path: state.applicationPath,
                 size: 48,
               ),
-              Text(
-                "$appName",
-                style: context.textTheme.titleLarge,
+              Expanded(
+                child: _NameField(
+                  initialName: state.name,
+                  onChanged: (name) {
+                    BlocProvider.of<RecordShortcutBloc>(context)
+                        .add(.onNameChanged(name: name));
+                  },
+                ),
               ),
             ],
           ),
           _RecordingField(
-            shortcutKey: shortcutKey,
+            shortcutKey: state.key,
             onKeyRecorded: (key) {
               BlocProvider.of<RecordShortcutBloc>(context)
                   .add(.onKeyRecorded(key));
@@ -142,6 +145,243 @@ class const _Body({
                     : const .onRecordingStopped(),
               );
             },
+          ),
+          _ConflictSection(
+            duplicateNames: state.duplicateNames,
+            foreignConflicts: state.foreignConflicts,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class const _NameField({
+  required final String initialName,
+  required final ValueChanged<String> onChanged,
+}) extends StatefulWidget {
+  @override
+  State<_NameField> createState() => _NameFieldState();
+}
+
+class _NameFieldState extends State<_NameField> {
+  late final _controller = TextEditingController(text: widget.initialName);
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final isEmpty = _controller.text.trim().isEmpty;
+
+    return TextField(
+      controller: _controller,
+      style: context.textTheme.titleLarge,
+      textInputAction: .done,
+      onChanged: (name) {
+        setState(() {});
+        widget.onChanged(name);
+      },
+      decoration: InputDecoration(
+        isDense: true,
+        hintText: 'Name',
+        errorText: isEmpty ? 'Bitte gib einen Namen ein' : null,
+        suffixIcon: Tooltip(
+          message: 'Name in Summon – die App selbst bleibt unverändert',
+          child: Icon(CupertinoIcons.pencil, size: 18),
+        ),
+      ),
+    );
+  }
+}
+
+class const _ConflictSection({
+  required final List<String> duplicateNames,
+  required final ForeignConflictCheck? foreignConflicts,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final duplicates = duplicateNames;
+    final duplicateNotice = _duplicateNotice(context, duplicates);
+
+    return Column(
+      children: [
+        SummonAnimatedReveal(child: duplicateNotice),
+        SummonAnimatedReveal(
+          child: switch (_foreignNotice(context, duplicates)) {
+            null => null,
+            final notice when duplicateNotice != null => Padding(
+              key: notice.key,
+              padding: const EdgeInsets.only(top: SummonSpacings.s),
+              child: notice,
+            ),
+            final notice => notice,
+          },
+        ),
+      ],
+    );
+  }
+
+  Widget? _duplicateNotice(BuildContext context, List<String> duplicates) {
+    if (duplicates.isEmpty) {
+      return null;
+    }
+
+    final colors = context.colors;
+    return _Notice(
+      key: ValueKey('duplicates-${duplicates.join('|')}'),
+      icon: CupertinoIcons.xmark_octagon,
+      color: colors.error,
+      background: colors.errorContainer,
+      title: duplicates.length == 1
+          ? 'Bereits vergeben an „${duplicates.single}“'
+          : 'Bereits vergeben an ${duplicates.map((name) => '„$name“').join(', ')}',
+      lines: const [
+        'Zwei Summon-Kürzel mit derselben Kombination funktionieren nicht. '
+            'Nimm eine andere auf oder ändere die Sondertasten.',
+      ],
+    );
+  }
+
+  Widget? _foreignNotice(BuildContext context, List<String> duplicates) {
+    final colors = context.colors;
+
+    return foreignConflicts?.when(
+      checking: (previous) => previous != null
+          ? _foreignResult(context, previous, duplicates, isUpdating: true)
+          : _Notice(
+              key: const ValueKey('checking'),
+              icon: CupertinoIcons.search,
+              isUpdating: true,
+              color: colors.onSurfaceVariant,
+              background: colors.surfaceContainerHigh,
+              title: 'Suche nach Konflikten mit anderen Apps …',
+            ),
+      failed: () => _Notice(
+        key: const ValueKey('failed'),
+        icon: CupertinoIcons.question_circle,
+        color: colors.onSurfaceVariant,
+        background: colors.surfaceContainerHigh,
+        title: 'Konflikte konnten nicht geprüft werden',
+      ),
+      done: (result) => _foreignResult(context, result, duplicates),
+    );
+  }
+
+  Widget? _foreignResult(
+    BuildContext context,
+    ShortcutKeyConflicts result,
+    List<String> duplicates, {
+    bool isUpdating = false,
+  }) {
+    final colors = context.colors;
+    final (:conflicts, :isAccessibilityTrusted) = result;
+    const untrustedLine =
+        'Menüs anderer Apps wurden nicht geprüft – der Bedienungshilfen-Zugriff fehlt.';
+
+    if (conflicts.isEmpty) {
+      if (duplicates.isNotEmpty && isAccessibilityTrusted) {
+        return null;
+      }
+      return _Notice(
+        key: ValueKey('clear-$isAccessibilityTrusted'),
+        isUpdating: isUpdating,
+        icon: isAccessibilityTrusted
+            ? CupertinoIcons.checkmark_circle
+            : CupertinoIcons.info_circle,
+        color: isAccessibilityTrusted
+            ? colors.primary
+            : colors.onSurfaceVariant,
+        background: colors.surfaceContainerHigh,
+        title: isAccessibilityTrusted
+            ? 'Keine Konflikte gefunden'
+            : 'Keine Konflikte mit macOS gefunden',
+        lines: [if (!isAccessibilityTrusted) untrustedLine],
+      );
+    }
+
+    final sources = {for (final conflict in conflicts) conflict.sourceName};
+    return _Notice(
+      // Gleicher Inhalt, gleicher Key: dann wird nicht neu animiert.
+      key: ValueKey(
+        [
+          for (final conflict in conflicts)
+            '${conflict.sourceName}|${conflict.action}',
+          '$isAccessibilityTrusted',
+        ].join('\n'),
+      ),
+      isUpdating: isUpdating,
+      icon: CupertinoIcons.exclamationmark_triangle,
+      color: context.colorsExt.warning,
+      background: context.colorsExt.warningContainer,
+      title: 'Auch belegt von ${sources.join(', ')}',
+      lines: [
+        for (final conflict in conflicts.take(5))
+          '${conflict.sourceName}: ${conflict.action}',
+        if (conflicts.length > 5) '… und ${conflicts.length - 5} weitere',
+        'Summon hat Vorrang – dort löst die Kombination dann nichts mehr aus.',
+        if (!isAccessibilityTrusted) untrustedLine,
+      ],
+    );
+  }
+}
+
+class const _Notice({
+  super.key,
+  required final IconData icon,
+  final bool isUpdating = false,
+  required final Color color,
+  required final Color background,
+  required final String title,
+  final List<String> lines = const [],
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: .infinity,
+      padding: SummonSpacings.cardPadding,
+      decoration: BoxDecoration(
+        color: background,
+        borderRadius: SummonRadii.medium,
+      ),
+      child: Row(
+        crossAxisAlignment: .start,
+        spacing: SummonSpacings.m,
+        children: [
+          SizedBox.square(
+            dimension: 18,
+            child: AnimatedSwitcher(
+              duration: const Duration(milliseconds: 150),
+              child: isUpdating
+                  ? CircularProgressIndicator(
+                      key: const ValueKey('updating'),
+                      strokeWidth: 2,
+                      color: color,
+                    )
+                  : Icon(icon, size: 18, color: color),
+            ),
+          ),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: .start,
+              spacing: SummonSpacings.xxs,
+              children: [
+                Text(
+                  title,
+                  style: context.textTheme.titleSmall?.copyWith(color: color),
+                ),
+                for (final line in lines)
+                  Text(
+                    line,
+                    style: context.textTheme.bodySmall?.copyWith(
+                      color: context.colors.onSurfaceVariant,
+                    ),
+                  ),
+              ],
+            ),
           ),
         ],
       ),
@@ -160,7 +400,10 @@ class const _RecordShortcutBottomBar({
         spacing: SummonSpacings.m,
         children: [
           TextButton(
-            onPressed: () {},
+            onPressed: () {
+              BlocProvider.of<RecordShortcutBloc>(context)
+                  .add(const .onCancel());
+            },
             child: const Text('Abbrechen'),
           ),
           FilledButton(

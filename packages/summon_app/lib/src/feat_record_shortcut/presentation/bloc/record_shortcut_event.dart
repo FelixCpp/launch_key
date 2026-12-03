@@ -11,6 +11,7 @@ sealed class RecordShortcutEvent with _$RecordShortcutEvent {
     ShortcutKey key,
   ) = _OnKeyRecorded;
   const factory onSave() = _OnSave;
+  const factory onCancel() = _OnCancel;
 }
 
 @freezed

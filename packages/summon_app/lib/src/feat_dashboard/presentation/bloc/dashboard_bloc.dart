@@ -39,7 +39,12 @@ class DashboardBloc(
           repository.observeShortcuts(),
           onData: (shortcuts) {
             add(const .onScanConflicts());
-            return _applyFilter(state.copyWith(shortcuts: shortcuts));
+            return _applyFilter(
+              state.copyWith(
+                shortcuts: shortcuts,
+                duplicates: .fromShortcuts(shortcuts),
+              ),
+            );
           },
         ),
         emit.forEach(

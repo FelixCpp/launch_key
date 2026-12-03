@@ -5,6 +5,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../design/summon_animated_reveal.dart';
 import '../../design/summon_key_cap.dart';
 import '../../design/summon_search_bottom_bar.dart';
 import '../../design/summon_shapes.dart';
@@ -77,6 +78,7 @@ class const _Content({
       ),
       body: _ShortcutList(
         shortcuts: state.filteredShortcuts,
+        duplicates: state.duplicates,
         applicationStatus: state.applicationStatus,
         conflicts: state.conflicts,
       ),
@@ -193,6 +195,7 @@ class const _DashboardAppBar({
 
 class const _ShortcutList({
   required final List<Shortcut> shortcuts,
+  required final ShortcutDuplicateMap duplicates,
   required final ApplicationStatusMap applicationStatus,
   required final ShortcutConflictReport conflicts,
 }) extends StatelessWidget {
@@ -216,28 +219,46 @@ class const _ShortcutList({
 
         final shortcut = shortcuts[index - offset];
         final status = applicationStatus.of(shortcut);
+        final shortcutDuplicates = duplicates.of(shortcut);
         final shortcutConflicts = conflicts.conflicts.of(shortcut);
 
         return ListTile(
           leading: AppIcon(path: shortcut.applicationPath),
-          title: Text(
-            shortcut.name,
-            maxLines: 1,
-            overflow: .ellipsis,
+          // Der Hinweis steht im Titel statt im `subtitle`-Slot: ListTile
+          // wechselt bei einem Untertitel das Layout, so dagegen bleibt der
+          // Titel zentriert und die Zeile wächst beim Einblenden weich mit.
+          title: Column(
+            mainAxisSize: .min,
+            crossAxisAlignment: .start,
+            children: [
+              Text(
+                shortcut.name,
+                maxLines: 1,
+                overflow: .ellipsis,
+              ),
+              SummonAnimatedReveal(
+                child: switch (status) {
+                  null when shortcutDuplicates.isNotEmpty => _DuplicateHint(
+                    key: const ValueKey('duplicate'),
+                    duplicates: shortcutDuplicates,
+                  ),
+                  null when shortcutConflicts.isNotEmpty => _ConflictHint(
+                    key: const ValueKey('conflict'),
+                    conflicts: shortcutConflicts,
+                  ),
+                  null => null,
+                  final status => _ApplicationStatusHint(
+                    key: ValueKey(status.runtimeType),
+                    status: status,
+                    onDismiss: () {
+                      BlocProvider.of<DashboardBloc>(context)
+                          .add(.onDismissRelocation(shortcut));
+                    },
+                  ),
+                },
+              ),
+            ],
           ),
-          subtitle: switch (status) {
-            null when shortcutConflicts.isNotEmpty => _ConflictHint(
-              conflicts: shortcutConflicts,
-            ),
-            null => null,
-            final status => _ApplicationStatusHint(
-              status: status,
-              onDismiss: () {
-                BlocProvider.of<DashboardBloc>(context)
-                    .add(.onDismissRelocation(shortcut));
-              },
-            ),
-          },
           trailing: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 160),
             child: FittedBox(
@@ -268,6 +289,7 @@ class const _KeyCombo({
 }
 
 class const _ApplicationStatusHint({
+  super.key,
   required final ApplicationStatus status,
   required final VoidCallback onDismiss,
 }) extends StatelessWidget {
@@ -317,7 +339,36 @@ class const _ApplicationStatusHint({
   }
 }
 
+class const _DuplicateHint({
+  super.key,
+  required final List<Shortcut> duplicates,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final names = duplicates.map((shortcut) => '„${shortcut.name}“');
+    final text = duplicates.length == 1
+        ? 'Gleiches Kürzel wie ${names.single} · nur eines löst aus'
+        : 'Gleiches Kürzel wie ${duplicates.length} andere · nur eines löst aus';
+
+    return Tooltip(
+      message: [
+        'Dieselbe Kombination ist mehrfach in Summon vergeben:',
+        ...names,
+      ].join('\n'),
+      child: Text(
+        text,
+        maxLines: 1,
+        overflow: .ellipsis,
+        style: context.textTheme.bodySmall?.copyWith(
+          color: context.colors.error,
+        ),
+      ),
+    );
+  }
+}
+
 class const _ConflictHint({
+  super.key,
   required final List<ShortcutConflict> conflicts,
 }) extends StatelessWidget {
   @override
