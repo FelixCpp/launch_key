@@ -52,7 +52,11 @@ enum ShortcutConflictScanner {
     let wanted = Dictionary(grouping: queries, by: \.combo)
     guard !wanted.isEmpty else { return [] }
 
-    var foreign = systemShortcuts()
+    // Die Text-Input-Source-API (Tastaturlayout) ist nur auf dem Main Thread erlaubt –
+    // abseits davon beendet macOS die App per `dispatch_assert_queue`.
+    let lettersByKeyCode = await MainActor.run { currentLayoutLettersByKeyCode() }
+
+    var foreign = systemShortcuts(lettersByKeyCode: lettersByKeyCode)
     if isTrusted {
       foreign += await menuShortcutsOfRunningApps()
     }
@@ -268,7 +272,7 @@ enum ShortcutConflictScanner {
     (nil, KeyCombo(letter: "q", modifiers: UInt32(cmdKey | shiftKey)), "Abmelden"),
   ]
 
-  private static func systemShortcuts() -> [ForeignShortcut] {
+  private static func systemShortcuts(lettersByKeyCode: [Int: String]) -> [ForeignShortcut] {
     let raw =
       CFPreferencesCopyAppValue(
         "AppleSymbolicHotKeys" as CFString, "com.apple.symbolichotkeys" as CFString)
@@ -276,7 +280,6 @@ enum ShortcutConflictScanner {
 
     var result: [ForeignShortcut] = []
     var configuredIds = Set<Int>()
-    let lettersByKeyCode = currentLayoutLettersByKeyCode()
 
     for (key, value) in raw {
       guard let id = Int(key), let entry = value as? [String: Any] else { continue }
@@ -324,6 +327,7 @@ enum ShortcutConflictScanner {
   }
 
   /// Umkehrung von `KeyCodeResolver`: Keycode -> Buchstabe im aktuellen Layout.
+  @MainActor
   private static func currentLayoutLettersByKeyCode() -> [Int: String] {
     var map: [Int: String] = [:]
     for scalar in UnicodeScalar("a").value...UnicodeScalar("z").value {
