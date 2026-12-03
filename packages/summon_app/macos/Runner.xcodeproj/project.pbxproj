@@ -29,6 +29,7 @@
 		5A0000012F00000100000005 /* HotKeysApi.g.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A0000012F00000100000006 /* HotKeysApi.g.swift */; };
 		5A0000012F00000100000003 /* HotKeyChannel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A0000012F00000100000004 /* HotKeyChannel.swift */; };
 		5A0000012F00000100000001 /* HotKeyCenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A0000012F00000100000002 /* HotKeyCenter.swift */; };
+		5A0000012F00000100000025 /* HotKeyEventTap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A0000012F00000100000026 /* HotKeyEventTap.swift */; };
 		5A0000012F00000100000007 /* InstalledAppsApi.g.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A0000012F00000100000008 /* InstalledAppsApi.g.swift */; };
 		5A0000012F00000100000009 /* InstalledAppsChannel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A0000012F0000010000000A /* InstalledAppsChannel.swift */; };
 		5A0000012F0000010000000B /* AppIconsApi.g.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A0000012F0000010000000C /* AppIconsApi.g.swift */; };
@@ -90,6 +91,7 @@
 		5A0000012F00000100000006 /* HotKeysApi.g.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotKeysApi.g.swift; sourceTree = "<group>"; };
 		5A0000012F00000100000004 /* HotKeyChannel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotKeyChannel.swift; sourceTree = "<group>"; };
 		5A0000012F00000100000002 /* HotKeyCenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotKeyCenter.swift; sourceTree = "<group>"; };
+		5A0000012F00000100000026 /* HotKeyEventTap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotKeyEventTap.swift; sourceTree = "<group>"; };
 		5A0000012F00000100000008 /* InstalledAppsApi.g.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstalledAppsApi.g.swift; sourceTree = "<group>"; };
 		5A0000012F0000010000000A /* InstalledAppsChannel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstalledAppsChannel.swift; sourceTree = "<group>"; };
 		5A0000012F0000010000000C /* AppIconsApi.g.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppIconsApi.g.swift; sourceTree = "<group>"; };
@@ -204,6 +206,7 @@
 				5A0000012F00000100000006 /* HotKeysApi.g.swift */,
 				5A0000012F00000100000004 /* HotKeyChannel.swift */,
 				5A0000012F00000100000002 /* HotKeyCenter.swift */,
+				5A0000012F00000100000026 /* HotKeyEventTap.swift */,
 				5A0000012F00000100000008 /* InstalledAppsApi.g.swift */,
 				5A0000012F0000010000000A /* InstalledAppsChannel.swift */,
 				5A0000012F0000010000000C /* AppIconsApi.g.swift */,
@@ -408,6 +411,7 @@
 				5A0000012F00000100000005 /* HotKeysApi.g.swift in Sources */,
 				5A0000012F00000100000003 /* HotKeyChannel.swift in Sources */,
 				5A0000012F00000100000001 /* HotKeyCenter.swift in Sources */,
+				5A0000012F00000100000025 /* HotKeyEventTap.swift in Sources */,
 				5A0000012F00000100000007 /* InstalledAppsApi.g.swift in Sources */,
 				5A0000012F00000100000009 /* InstalledAppsChannel.swift in Sources */,
 				5A0000012F0000010000000B /* AppIconsApi.g.swift in Sources */,

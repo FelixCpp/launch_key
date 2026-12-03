@@ -16,8 +16,13 @@ enum HotKeyError: Equatable {
   case osStatus(OSStatus)
 }
 
-/// Registriert systemweite Hotkeys über Carbon `RegisterEventHotKey` und startet beim
-/// Auslösen die hinterlegte App. Funktioniert ohne Bedienungshilfen-Freigabe und in der Sandbox.
+/// Registriert systemweite Hotkeys und startet beim Auslösen die hinterlegte App.
+///
+/// Zwei Wege, die sich ergänzen:
+/// - `HotKeyEventTap`: hat Vorrang vor anderen Apps, braucht aber die Freigabe unter
+///   Bedienungshilfen und ist bei Secure Input blind.
+/// - Carbon `RegisterEventHotKey`: funktioniert immer, löst bei gleicher Kombination aber
+///   zusätzlich zu anderen Apps aus (oder gar nicht, wenn eine andere App sie exklusiv hält).
 /// Alle Methoden müssen auf dem Main-Thread aufgerufen werden.
 final class HotKeyCenter {
   static let shared = HotKeyCenter()
@@ -45,7 +50,16 @@ final class HotKeyCenter {
   private var isSuspended = false
   private var handlerRef: EventHandlerRef?
 
+  private let eventTap = HotKeyEventTap()
+
+  /// Schutz gegen doppeltes Auslösen, falls Tap und Carbon-Hotkey denselben Tastendruck sehen.
+  private static let duplicateWindow: TimeInterval = 0.3
+  private var lastTrigger: (id: UInt32, date: Date)?
+
   private init() {
+    eventTap.onMatch = { [weak self] id in self?.handleHotKey(id: id) }
+    eventTap.start()
+
     // Wechselt der Nutzer das Tastaturlayout (z.B. DE <-> US), liegen Buchstaben auf anderen
     // Tasten. Dann alles mit den neuen Keycodes neu abgleichen.
     DistributedNotificationCenter.default().addObserver(
@@ -116,6 +130,18 @@ final class HotKeyCenter {
         errors[id] = .osStatus(status)
       }
     }
+
+    // Der Tap fängt dieselben Kombinationen ab wie die Carbon-Hotkeys. Bei Duplikaten gewinnt –
+    // wie oben – der Shortcut mit der kleineren ID.
+    eventTap.lookup = Dictionary(
+      registered.map { id, registration in
+        (
+          HotKeyEventTap.Combo(keyCode: registration.keyCode, modifiers: registration.spec.modifiers),
+          id
+        )
+      },
+      uniquingKeysWith: min)
+
     return errors
   }
 
@@ -146,6 +172,15 @@ final class HotKeyCenter {
   private func handleHotKey(id: UInt32) {
     // Stumm: Das Event gilt trotzdem als behandelt und wird damit geschluckt.
     guard !isMuted, let spec = registered[id]?.spec else { return }
+
+    let now = Date()
+    if let lastTrigger, lastTrigger.id == id,
+      now.timeIntervalSince(lastTrigger.date) < Self.duplicateWindow
+    {
+      return
+    }
+    lastTrigger = (id, now)
+
     launchApplication(atPath: spec.applicationPath)
     onHotKeyPressed?(Int(id))
   }
