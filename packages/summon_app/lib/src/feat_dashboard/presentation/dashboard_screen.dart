@@ -12,6 +12,7 @@ import '../../design/summon_spacings.dart';
 import '../../design/summon_theme.dart';
 import '../../domain_models/shortcut.dart';
 import '../../feat_app_icon/presentation/app_icon.dart';
+import '../../feat_shortcut_conflicts/domain/models/shortcut_conflict.dart';
 import '../../feat_shortcut_validation/domain/models/application_status.dart';
 import '../../navigation/summon_routes.dart';
 import '../data/datasources/local_dashboard_datasource.dart';
@@ -33,6 +34,7 @@ class const DashboardScreen({super.key}) extends StatelessWidget {
       child: BlocProvider(
         create: (context) {
           return DashboardBloc(
+            RepositoryProvider.of(context),
             RepositoryProvider.of(context),
             RepositoryProvider.of(context),
             RepositoryProvider.of(context),
@@ -75,6 +77,7 @@ class const _Content({
       body: _ShortcutList(
         shortcuts: state.filteredShortcuts,
         applicationStatus: state.applicationStatus,
+        conflicts: state.conflicts,
       ),
       bottomNavigationBar: SummonSearchBottomBar(
         searchHint: 'Kürzel durchsuchen',
@@ -167,15 +170,30 @@ class const _DashboardAppBar({
 class const _ShortcutList({
   required final List<Shortcut> shortcuts,
   required final ApplicationStatusMap applicationStatus,
+  required final ShortcutConflictReport conflicts,
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    // PROTOTYP: Ohne Bedienungshilfen sind nur Systemkürzel geprüft.
+    final showAccessibilityHint = !conflicts.isAccessibilityTrusted;
+    final offset = showAccessibilityHint ? 1 : 0;
+
     return ListView.builder(
       padding: SummonSpacings.listPadding,
-      itemCount: shortcuts.length,
+      itemCount: shortcuts.length + offset,
       itemBuilder: (context, index) {
-        final shortcut = shortcuts[index];
+        if (showAccessibilityHint && index == 0) {
+          return _AccessibilityHint(
+            onRequest: () {
+              BlocProvider.of<DashboardBloc>(context)
+                  .add(const .onRequestAccessibility());
+            },
+          );
+        }
+
+        final shortcut = shortcuts[index - offset];
         final status = applicationStatus.of(shortcut);
+        final shortcutConflicts = conflicts.conflicts.of(shortcut);
 
         return ListTile(
           leading: AppIcon(path: shortcut.applicationPath),
@@ -185,6 +203,9 @@ class const _ShortcutList({
             overflow: .ellipsis,
           ),
           subtitle: switch (status) {
+            null when shortcutConflicts.isNotEmpty => _ConflictHint(
+              conflicts: shortcutConflicts,
+            ),
             null => null,
             final status => _ApplicationStatusHint(
               status: status,
@@ -269,6 +290,59 @@ class const _ApplicationStatusHint({
           ],
         );
       },
+    );
+  }
+}
+
+class const _ConflictHint({
+  required final List<ShortcutConflict> conflicts,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final sources = {for (final conflict in conflicts) conflict.sourceName};
+    final text = sources.length == 1
+        ? 'Konflikt mit ${sources.single} · ${conflicts.first.action}'
+        : 'Konflikt mit ${sources.length} Apps · ${sources.take(3).join(', ')}'
+              '${sources.length > 3 ? ' …' : ''}';
+
+    return Tooltip(
+      message: [
+        for (final conflict in conflicts)
+          '${conflict.sourceName}: ${conflict.action}',
+      ].join('\n'),
+      child: Text(
+        text,
+        maxLines: 1,
+        overflow: .ellipsis,
+        style: context.textTheme.bodySmall?.copyWith(
+          color: context.colorsExt.warning,
+        ),
+      ),
+    );
+  }
+}
+
+class const _AccessibilityHint({
+  required final VoidCallback onRequest,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return ListTile(
+      leading: Icon(
+        CupertinoIcons.exclamationmark_shield,
+        color: context.colorsExt.warning,
+      ),
+      title: Text('Konflikterkennung eingeschränkt'),
+      subtitle: Text(
+        'Für Kürzel anderer Apps braucht Summon die Freigabe unter Bedienungshilfen.',
+        style: context.textTheme.bodySmall?.copyWith(
+          color: context.colors.onSurfaceVariant,
+        ),
+      ),
+      trailing: TextButton(
+        onPressed: onRequest,
+        child: Text('Freigeben'),
+      ),
     );
   }
 }

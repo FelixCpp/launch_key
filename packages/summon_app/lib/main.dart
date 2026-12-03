@@ -20,6 +20,9 @@ import 'src/feat_record_shortcut/presentation/record_shortcut_screen.dart';
 import 'src/feat_app_library/domain/models/installed_app.dart';
 import 'src/feat_app_library/presentation/app_library_screen.dart';
 import 'src/feat_dashboard/presentation/dashboard_screen.dart';
+import 'src/feat_shortcut_conflicts/data/datasources/platform_shortcut_conflicts_datasource.dart';
+import 'src/feat_shortcut_conflicts/data/repositories/shortcut_conflicts_repository_impl.dart';
+import 'src/feat_shortcut_conflicts/domain/repositories/shortcut_conflicts_repository.dart';
 import 'src/feat_shortcut_sync/data/datasources/local_shortcut_sync_datasource.dart';
 import 'src/feat_shortcut_sync/data/datasources/platform_shortcut_sync_datasource.dart';
 import 'src/feat_shortcut_sync/data/repositories/shortcut_sync_repository_impl.dart';
@@ -86,6 +89,14 @@ class _SummonAppState extends State<_SummonApp> {
           lazy: false,
           create: (context) {
             return MenuBarRepositoryImpl(PlatformMenuBarDatasource());
+          },
+          dispose: (repository) => repository.close(),
+        ),
+        RepositoryProvider<ShortcutConflictsRepository>(
+          create: (context) {
+            return ShortcutConflictsRepositoryImpl(
+              PlatformShortcutConflictsDatasource(),
+            );
           },
           dispose: (repository) => repository.close(),
         ),

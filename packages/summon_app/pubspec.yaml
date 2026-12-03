@@ -51,6 +51,7 @@ dependencies:
 
   cupertino_ui: any
   file: ^7.0.1
+  path_provider: ^2.1.6
 dev_dependencies:
   flutter_test:
     sdk: flutter

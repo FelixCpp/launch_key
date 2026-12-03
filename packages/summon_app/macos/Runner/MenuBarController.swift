@@ -31,6 +31,7 @@ final class MenuBarController: NSObject, NSMenuDelegate {
   private let menuBarChannel: MenuBarChannel
   private let appActivityChannel: AppActivityChannel
   private let applicationLocatorChannel: ApplicationLocatorChannel
+  private let shortcutConflictsChannel: ShortcutConflictsChannel
 
   /// Anzahl der gerade offenen eigenen Systemdialoge.
   private var systemDialogCount = 0
@@ -60,6 +61,7 @@ final class MenuBarController: NSObject, NSMenuDelegate {
     menuBarChannel = MenuBarChannel(binaryMessenger: binaryMessenger)
     appActivityChannel = AppActivityChannel(binaryMessenger: binaryMessenger)
     applicationLocatorChannel = ApplicationLocatorChannel(binaryMessenger: binaryMessenger)
+    shortcutConflictsChannel = ShortcutConflictsChannel(binaryMessenger: binaryMessenger)
 
     engine.run(withEntrypoint: nil)
     RegisterGeneratedPlugins(registry: engine)

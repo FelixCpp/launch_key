@@ -9,6 +9,8 @@ import '../../../feat_app_activity/domain/repositories/app_activity_repository.d
 import '../../../feat_app_activity/domain/usecases/toggle_activity_interactor.dart';
 import '../../../feat_menu_bar/domain/repositories/menu_bar_repository.dart';
 import '../../../feat_menu_bar/domain/usecases/quit_app_interactor.dart';
+import '../../../feat_shortcut_conflicts/domain/models/shortcut_conflict.dart';
+import '../../../feat_shortcut_conflicts/domain/repositories/shortcut_conflicts_repository.dart';
 import '../../../feat_shortcut_validation/domain/models/application_status.dart';
 import '../../../feat_shortcut_validation/domain/repositories/shortcut_validation_repository.dart';
 import '../../domain/repositories/dashboard_repository.dart';
@@ -23,6 +25,7 @@ class DashboardBloc(
   final MenuBarRepository menuBarRepository,
   final AppActivityRepository activityRepository,
   final ShortcutValidationRepository validationRepository,
+  final ShortcutConflictsRepository conflictsRepository,
 ) extends Bloc<DashboardEvent, DashboardState>
     with BlocPresentationMixin<DashboardState, DashboardUiEvent> {
   final remove = RemoveShortcutInteractor(repository);
@@ -35,8 +38,21 @@ class DashboardBloc(
         emit.forEach(
           repository.observeShortcuts(),
           onData: (shortcuts) {
+            add(const .onScanConflicts());
             return _applyFilter(state.copyWith(shortcuts: shortcuts));
           },
+        ),
+        emit.forEach(
+          conflictsRepository.observeReport(),
+          onData: (report) => state.copyWith(conflicts: report),
+        ),
+        // Beim Öffnen des Panels neu scannen: inzwischen können Apps gestartet
+        // oder die Bedienungshilfen freigegeben worden sein.
+        emit.onEach(
+          menuBarRepository.observePanelVisibility().where((isVisible) {
+            return isVisible;
+          }),
+          onData: (_) => add(const .onScanConflicts()),
         ),
         emit.forEach(
           activityRepository.observeIsActive(),
@@ -66,6 +82,14 @@ class DashboardBloc(
         event.shortcut.applicationId,
       );
     });
+
+    on<_OnScanConflicts>((event, emit) {
+      return conflictsRepository.scan(state.shortcuts);
+    }, transformer: sequential());
+
+    on<_OnRequestAccessibility>((event, emit) {
+      return conflictsRepository.requestAccessibility();
+    }, transformer: droppable());
 
     on<_OnFilterChanged>((event, emit) {
       emit(_applyFilter(state.copyWith(filterText: event.filter)));

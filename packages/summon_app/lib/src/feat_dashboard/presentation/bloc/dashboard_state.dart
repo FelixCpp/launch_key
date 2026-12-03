@@ -7,14 +7,16 @@ class const DashboardState({
   required final String filterText,
   required final bool isAppActive,
   required final ApplicationStatusMap applicationStatus,
+  required final ShortcutConflictReport conflicts,
 }) with _$DashboardState {
   factory initial() {
-    return const .new(
+    return .new(
       shortcuts: [],
       filteredShortcuts: [],
       filterText: '',
       isAppActive: true,
       applicationStatus: ApplicationStatusMap({}),
+      conflicts: .initial(),
     );
   }
 }
