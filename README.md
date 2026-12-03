@@ -21,26 +21,6 @@ Built with Flutter and a thin native Swift layer, Summon lives quietly in the me
 - **Pause / resume** – Mute all shortcuts with one click. The hotkeys stay reserved but do nothing until you resume.
 - **Persistent storage** – Shortcuts are stored locally in a SQLite database (via [drift](https://pub.dev/packages/drift)).
 
-## Screenshots
-
-### Dashboard
-
-All active shortcuts at a glance. The header shows how many shortcuts are active and whether Summon is listening. The power button pauses Summon.
-
-<img src="assets/Screenshot_Dashboard.png" alt="Dashboard" width="420">
-
-### Add an app – Step 1: pick the application
-
-Browse installed applications, search by name, or open a `.app` bundle from any folder.
-
-<img src="assets/Screenshot_App_Library.png" alt="App library" width="420">
-
-### Add an app – Step 2: record the shortcut
-
-Press the combination you want to use. Active modifiers are highlighted. Record again or save the shortcut.
-
-<img src="assets/Screenshot_Key_Recording.png" alt="Shortcut recording" width="420">
-
 ## Requirements
 
 | | |
