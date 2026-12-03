@@ -2,6 +2,7 @@ import 'dart:async';
 
 import '../../../domain_models/shortcut.dart';
 import '../../../platform_models/shortcut_conflicts_api.g.dart';
+import '../../../utility/latest_only.dart';
 import '../../domain/models/shortcut_conflict.dart';
 import '../../domain/repositories/shortcut_conflicts_repository.dart';
 import '../datasources/platform_shortcut_conflicts_datasource.dart';
@@ -12,20 +13,22 @@ final class ShortcutConflictsRepositoryImpl(
   final _reportController =
       StreamController<ShortcutConflictReport>.broadcast();
   var _report = ShortcutConflictReport.initial();
-  var _generation = 0;
+  final _latestScan = LatestOnly();
 
   @override
   Future<void> scan(List<Shortcut> shortcuts) async {
-    final generation = ++_generation;
+    final result = await _latestScan.run(() async {
+      final isTrusted = await platformDatasource.isAccessibilityTrusted();
+      final dtos = await platformDatasource.scan(
+        shortcuts.map((shortcut) => shortcut.toConflictQuery()).toList(),
+      );
+      return (isTrusted: isTrusted, dtos: dtos);
+    });
 
-    final isTrusted = await platformDatasource.isAccessibilityTrusted();
-    final dtos = await platformDatasource.scan(
-      shortcuts.map((shortcut) => shortcut.toConflictQuery()).toList(),
-    );
-
-    if (generation != _generation) {
+    if (result == null) {
       return;
     }
+    final (:isTrusted, :dtos) = result;
 
     final conflicts = <ShortcutId, List<ShortcutConflict>>{};
     for (final dto in dtos) {
